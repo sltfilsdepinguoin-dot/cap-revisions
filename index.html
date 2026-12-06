@@ -4,105 +4,146 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172554">
-<meta name="description" content="Organise gratuitement tes révisions et prépare tes examens avec Cap Révisions.">
+<meta name="description" content="Cap Révisions : organise tes révisions, crée ton planning et suis tes progrès gratuitement.">
 <title>Cap Révisions</title>
 <style>
+:root{
+ --blue:#3157d5;--dark:#172554;--bg:#f3f5fa;--line:#e1e6ef;
+ --text:#172033;--muted:#667085;--green:#16845b;--red:#c03939;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#172033}
-header{background:#172554;color:white;padding:22px;text-align:center}
-main{max-width:950px;margin:25px auto;padding:0 15px 50px}
-section{background:white;padding:20px;margin-bottom:18px;border-radius:14px;box-shadow:0 2px 8px #0000000a}
-h1,h2{margin-top:0}
-input,select,button{padding:10px;border:1px solid #d5dbea;border-radius:8px;font-size:14px}
-input,select{width:100%;margin:5px 0 12px}
-button{background:#3157d5;color:white;border:0;cursor:pointer;font-weight:bold}
-button:hover{background:#2446b7}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#eef2ff;padding:14px;border-radius:10px;text-align:center}
-.stat strong{display:block;font-size:24px}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
-.day{background:#f7f8fc;border:1px solid #e1e5ef;border-radius:9px;padding:8px;min-height:110px;min-width:0}
-.day.today{border:2px solid #3157d5}
-.day small{display:block;color:#667085}
-.day button{padding:4px 7px;font-size:12px;margin-top:5px}
-.daytask{font-size:11px;background:#e5ebff;padding:5px;border-radius:5px;margin-top:5px;overflow-wrap:anywhere}
-.task{border:1px solid #e1e5ef;padding:12px;border-radius:9px;margin:8px 0;display:flex;gap:10px;align-items:center}
-.task.done{opacity:.55;text-decoration:line-through}
-.task input{width:auto;margin:0}
-.taskinfo{flex:1;min-width:0;overflow-wrap:anywhere}
-.delete{background:#c03939;padding:7px}
-.muted{color:#667085;font-size:13px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--dark);color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#d4defa;font-size:14px}
+main{max-width:1000px;margin:25px auto;padding:0 15px 50px}
+section{background:white;padding:20px;margin-bottom:18px;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px #00000008}
+h2{font-size:19px;margin:0 0 8px}
+h3{font-size:15px;margin:15px 0 8px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:600;margin:9px 0 4px}
+input,select,textarea,button{font:inherit;border-radius:8px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d5dbea;background:white;color:var(--text)}
+textarea{min-height:75px;resize:vertical}
+button{border:0;background:var(--blue);color:white;padding:10px 14px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.93)}
+button.secondary{background:#eaf0ff;color:#2446b7}
+button.danger{background:var(--red)}
+button.small{font-size:12px;padding:7px 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+.stat{background:#eef2ff;border-radius:10px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:23px;margin-bottom:3px}
+.stat span{font-size:12px;color:#526078}
 .progress{height:10px;background:#e8ebf2;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:#3157d5;width:0}
-.week-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.week-controls button{padding:8px 12px}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.filters button{padding:7px 12px}
-@media(max-width:650px){
+.progress div{height:100%;background:var(--blue);width:0;transition:width .2s}
+.week-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.day{min-width:0;min-height:115px;padding:8px;background:#f8f9fc;border:1px solid var(--line);border-radius:9px}
+.day.today{border:2px solid var(--blue);background:#f5f7ff}
+.day small{display:block;color:var(--muted);font-size:11px}
+.day strong{font-size:15px}
+.daytask{font-size:11px;background:#e5ebff;padding:5px;border-radius:5px;margin-top:5px;overflow-wrap:anywhere}
+.daytask.done{background:#e5f5ec;color:#24724f;text-decoration:line-through}
+.day button{font-size:11px;padding:5px;margin-top:7px}
+.task{border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.task.done{opacity:.6}
+.task-check{width:19px;height:19px;flex-shrink:0}
+.taskinfo{flex:1;min-width:0;overflow-wrap:anywhere}
+.taskinfo strong{display:block}
+.taskinfo small{display:block;color:var(--muted);margin-top:4px}
+.task-actions{display:flex;gap:5px;flex-wrap:wrap}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.filters button{font-size:12px;padding:7px 11px}
+.subject-row{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.subject-row strong{font-size:14px;overflow-wrap:anywhere}
+.subject-stat{padding:12px;border:1px solid var(--line);border-radius:10px;margin:9px 0}
+.subject-stat-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.subject-stat .progress{margin-top:9px}
+.message{font-size:13px;margin-top:10px;color:var(--green)}
+.warning{color:var(--red)}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:700px){
+ .week{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .grid{grid-template-columns:1fr}
- .week{grid-template-columns:repeat(2,1fr)}
- .stats{grid-template-columns:1fr 1fr}
+ .subject-row{grid-template-columns:1fr 115px}
 }
 </style>
 </head>
 <body>
+
 <header>
 <h1>Cap Révisions</h1>
-<p>Organise tes révisions et prépare tes examens.</p>
+<p>Organise tes révisions. Progresse à ton rythme.</p>
 </header>
+
 <main>
 
 <section>
 <h2>Mon examen</h2>
-<label>Date de l'examen</label>
+<label for="examDate">Date de l'examen</label>
 <input type="date" id="examDate">
 <p id="countdown" class="muted">Choisis la date de ton examen.</p>
 </section>
 
 <section>
-<h2>Mon avancement</h2>
+<h2>Mon avancement général</h2>
 <div class="stats">
-<div class="stat"><strong id="total">0</strong><small>Tâches prévues</small></div>
-<div class="stat"><strong id="completed">0</strong><small>Terminées</small></div>
-<div class="stat"><strong id="hours">0 h</strong><small>Temps prévu</small></div>
+<div class="stat"><strong id="total">0</strong><span>Tâches prévues</span></div>
+<div class="stat"><strong id="completed">0</strong><span>Tâches terminées</span></div>
+<div class="stat"><strong id="hours">0 h</strong><span>Temps planifié</span></div>
+<div class="stat"><strong id="percent">0 %</strong><span>Progression</span></div>
 </div>
-<p class="muted">Progression générale</p>
+<p class="muted">Progression de toutes tes révisions</p>
 <div class="progress"><div id="progressBar"></div></div>
-<p id="progressText" class="muted">0 % terminé</p>
 </section>
 
 <section>
-<h2>Mon calendrier hebdomadaire</h2>
+<h2>Mon calendrier</h2>
 <div class="week-controls">
-<button id="previousWeek">←</button>
+<button class="secondary" id="previousWeek">←</button>
 <strong id="weekLabel"></strong>
-<button id="nextWeek">→</button>
+<button class="secondary" id="nextWeek">→</button>
 </div>
-<button id="currentWeek">Cette semaine</button>
+<button class="secondary small" id="currentWeek">Revenir à cette semaine</button>
 <div class="week" id="calendar" style="margin-top:12px"></div>
 <p class="muted" id="weekSummary"></p>
 </section>
 
 <section>
-<h2>Générateur automatique de planning</h2>
-<p class="muted">Indique tes matières et ton temps disponible. Cap Révisions répartira les séances jusqu'à ton examen.</p>
+<h2>Mes matières et mes difficultés</h2>
+<p class="muted">Ajoute tes matières et indique celles qui te posent le plus de difficultés. Le planning utilisera ces niveaux.</p>
+<div class="grid">
+<div>
+<label for="newSubject">Ajouter une matière</label>
+<input id="newSubject" placeholder="Ex : Mathématiques">
+</div>
+<div style="display:flex;align-items:end">
+<button id="addSubject" style="width:100%">Ajouter la matière</button>
+</div>
+</div>
+<div id="subjectLevels"></div>
+<p class="muted">Difficulté élevée : davantage de séances seront attribuées. Tu peux modifier les niveaux à tout moment.</p>
+</section>
 
-<label>Matières à réviser (séparées par des virgules)</label>
-<input id="planSubjects" placeholder="Mathématiques, Physique, Anglais">
+<section>
+<h2>Planning intelligent</h2>
+<p class="muted">Crée automatiquement des séances jusqu'à ton examen. Les matières difficiles seront davantage travaillées et les séances seront espacées.</p>
 
-<label>Temps disponible par jour (minutes)</label>
+<label for="planMinutes">Temps maximum de révision par jour (minutes)</label>
 <input id="planMinutes" type="number" min="15" max="600" value="60">
 
-<label>Durée d'une séance</label>
+<label for="sessionMinutes">Durée d'une séance</label>
 <select id="sessionMinutes">
 <option value="30">30 minutes</option>
 <option value="45">45 minutes</option>
 <option value="60">60 minutes</option>
 </select>
 
-<label>Jours de révision</label>
-<p class="muted">Décoche les jours où tu ne peux pas réviser.</p>
+<label>Jours où tu peux réviser</label>
 <div class="grid" id="studyDays">
 <label><input type="checkbox" value="1" checked style="width:auto"> Lundi</label>
 <label><input type="checkbox" value="2" checked style="width:auto"> Mardi</label>
@@ -113,32 +154,34 @@ button:hover{background:#2446b7}
 <label><input type="checkbox" value="0" checked style="width:auto"> Dimanche</label>
 </div>
 
-<button id="generatePlan">Générer mon planning</button>
-<p id="planMessage" class="muted"></p>
+<button id="generatePlan" style="margin-top:12px">Générer mon planning</button>
+<button id="removeFuturePlan" class="danger" style="margin-top:12px">Supprimer les séances automatiques à venir</button>
+<p id="planMessage" class="message"></p>
 </section>
 
 <section>
-<h2>Ajouter une révision</h2>
+<h2>Ajouter une révision manuellement</h2>
 <form id="taskForm">
 <div class="grid">
 <div>
-<label>Matière</label>
-<input id="subject" required placeholder="Ex : Mathématiques">
+<label for="subject">Matière</label>
+<input id="subject" list="subjectSuggestions" required placeholder="Ex : Mathématiques">
+<datalist id="subjectSuggestions"></datalist>
 </div>
 <div>
-<label>Date prévue</label>
+<label for="taskDate">Date prévue</label>
 <input id="taskDate" type="date" required>
 </div>
 <div>
-<label>Travail à effectuer</label>
+<label for="taskName">Travail à effectuer</label>
 <input id="taskName" required placeholder="Ex : Réviser le chapitre 2">
 </div>
 <div>
-<label>Durée estimée (minutes)</label>
-<input id="duration" type="number" min="1" value="30" required>
+<label for="duration">Durée (minutes)</label>
+<input id="duration" type="number" min="1" max="600" value="30" required>
 </div>
 <div>
-<label>Priorité</label>
+<label for="priority">Priorité</label>
 <select id="priority">
 <option>Normale</option>
 <option>Importante</option>
@@ -146,7 +189,7 @@ button:hover{background:#2446b7}
 </select>
 </div>
 </div>
-<button type="submit">Ajouter la tâche</button>
+<button type="submit" style="margin-top:12px">Ajouter la tâche</button>
 </form>
 </section>
 
@@ -162,88 +205,267 @@ button:hover{background:#2446b7}
 </section>
 
 <section>
-<h2>Sauvegarde</h2>
-<button id="export">Exporter mes données</button>
-<button id="clear" style="background:#c03939">Tout effacer</button>
-<p class="muted">Tes données sont enregistrées dans le navigateur de cet appareil. Pense à exporter tes données pour en garder une copie.</p>
+<h2>Statistiques par matière</h2>
+<p class="muted">Consulte le nombre de séances terminées et le temps prévu dans chaque matière.</p>
+<div id="subjectStats"></div>
+</section>
+
+<section>
+<h2>Sauvegarde de mes données</h2>
+<p class="muted">Télécharge une copie de tes données pour pouvoir les récupérer plus tard, même en changeant d'appareil.</p>
+<button id="export">Télécharger ma sauvegarde</button>
+<hr>
+<label for="importFile">Restaurer une sauvegarde</label>
+<input type="file" id="importFile" accept=".json,application/json">
+<button id="importButton" class="secondary">Importer mes données</button>
+<p id="backupMessage" class="muted"></p>
+<hr>
+<button id="clear" class="danger">Effacer toutes mes données</button>
 </section>
 
 </main>
+
 <script>
-const KEY="cap-revisions-v1";
-let tasks=[];
-try{tasks=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(tasks))tasks=[];}catch(e){tasks=[];}
-let filter="all";
-let weekDate=new Date();
+"use strict";
+
+const TASK_KEY="cap-revisions-v1";
+const EXAM_KEY="cap-exam-date";
+const LEVEL_KEY="cap-revisions-difficulties-v1";
 
 const $=id=>document.getElementById(id);
+
+function readTasks(){
+ try{
+  const value=JSON.parse(localStorage.getItem(TASK_KEY)||"[]");
+  return Array.isArray(value)?value.filter(t=>t&&typeof t==="object"):[];
+ }catch(e){return [];}
+}
+function readLevels(){
+ try{
+  const value=JSON.parse(localStorage.getItem(LEVEL_KEY)||"{}");
+  return value&&typeof value==="object"?value:{};
+ }catch(e){return {};}
+}
+
+let tasks=readTasks();
+let levels=readLevels();
+let filter="all";
+let weekDate=new Date();
 
 function todayString(){
  const d=new Date();
  return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
-function dateFormat(s){
+function dateString(d){
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function formatDate(s){
  if(!s)return "";
  return new Date(s+"T12:00:00").toLocaleDateString("fr-FR");
 }
-function save(){
- localStorage.setItem(KEY,JSON.stringify(tasks));
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function saveTasks(){
+ localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
  render();
 }
-function renderCountdown(){
- const date=$("examDate").value;
- if(!date){$("countdown").textContent="Choisis la date de ton examen.";return;}
- const diff=Math.ceil((new Date(date+"T00:00:00")-new Date(todayString()+"T00:00:00"))/86400000);
- $("countdown").textContent=diff>0?diff+" jours avant ton examen.":diff===0?"C'est aujourd'hui !":"Cette date est passée.";
+function saveLevels(){
+ localStorage.setItem(LEVEL_KEY,JSON.stringify(levels));
+ renderSubjects();
+ renderSuggestions();
+ renderSubjectStats();
 }
-$("examDate").value=localStorage.getItem("cap-exam-date")||"";
+function getSubjects(){
+ const names=new Set(Object.keys(levels));
+ tasks.forEach(t=>{if(t.subject)names.add(String(t.subject).trim());});
+ return [...names].filter(Boolean).sort((a,b)=>a.localeCompare(b,"fr"));
+}
+function ensureSubject(name){
+ const clean=String(name||"").trim();
+ if(!clean)return "";
+ if(!levels[clean])levels[clean]="medium";
+ return clean;
+}
+
+$("examDate").value=localStorage.getItem(EXAM_KEY)||"";
 $("examDate").addEventListener("change",()=>{
- localStorage.setItem("cap-exam-date",$("examDate").value);
+ localStorage.setItem(EXAM_KEY,$("examDate").value);
  renderCountdown();
 });
 
+function renderCountdown(){
+ const exam=$("examDate").value;
+ if(!exam){
+  $("countdown").textContent="Choisis la date de ton examen.";
+  return;
+ }
+ const diff=Math.ceil((new Date(exam+"T00:00:00")-new Date(todayString()+"T00:00:00"))/86400000);
+ if(diff>0)$("countdown").textContent=diff+" jour(s) avant ton examen.";
+ else if(diff===0)$("countdown").textContent="Ton examen est aujourd'hui.";
+ else $("countdown").textContent="La date de ton examen est passée.";
+}
+
 function renderStats(){
  const done=tasks.filter(t=>t.done).length;
- const minutes=tasks.reduce((a,t)=>a+Number(t.duration||0),0);
+ const minutes=tasks.reduce((sum,t)=>sum+Number(t.duration||0),0);
+ const percent=tasks.length?Math.round(done/tasks.length*100):0;
  $("total").textContent=tasks.length;
  $("completed").textContent=done;
  $("hours").textContent=(minutes/60).toFixed(1)+" h";
- const percent=tasks.length?Math.round(done/tasks.length*100):0;
+ $("percent").textContent=percent+" %";
  $("progressBar").style.width=percent+"%";
- $("progressText").textContent=percent+" % terminé";
+}
+
+function renderSubjects(){
+ const container=$("subjectLevels");
+ container.innerHTML="";
+ const subjects=getSubjects();
+
+ if(subjects.length===0){
+  container.innerHTML='<p class="muted">Aucune matière ajoutée pour le moment.</p>';
+  return;
+ }
+
+ subjects.forEach(name=>{
+  ensureSubject(name);
+  const row=document.createElement("div");
+  row.className="subject-row";
+
+  const title=document.createElement("strong");
+  title.textContent=name;
+
+  const select=document.createElement("select");
+  select.setAttribute("aria-label","Difficulté pour "+name);
+  [
+   ["easy","Facile"],
+   ["medium","Moyenne"],
+   ["hard","Difficile"]
+  ].forEach(([value,label])=>{
+   const option=document.createElement("option");
+   option.value=value;
+   option.textContent=label;
+   select.append(option);
+  });
+  select.value=levels[name];
+  select.onchange=()=>{
+   levels[name]=select.value;
+   localStorage.setItem(LEVEL_KEY,JSON.stringify(levels));
+  };
+
+  row.append(title,select);
+  container.append(row);
+ });
+ localStorage.setItem(LEVEL_KEY,JSON.stringify(levels));
+}
+function renderSuggestions(){
+ const list=$("subjectSuggestions");
+ list.innerHTML="";
+ getSubjects().forEach(name=>{
+  const option=document.createElement("option");
+  option.value=name;
+  list.append(option);
+ });
+}
+$("addSubject").onclick=()=>{
+ const name=$("newSubject").value.trim();
+ if(!name){
+  alert("Écris le nom d'une matière.");
+  return;
+ }
+ if(levels[name]){
+  alert("Cette matière existe déjà.");
+  return;
+ }
+ levels[name]="medium";
+ $("newSubject").value="";
+ saveLevels();
+};
+function renderSubjectStats(){
+ const container=$("subjectStats");
+ container.innerHTML="";
+ const subjects=getSubjects();
+ if(subjects.length===0){
+  container.innerHTML='<p class="muted">Les statistiques apparaîtront lorsque tu ajouteras des matières ou des révisions.</p>';
+  return;
+ }
+ subjects.forEach(name=>{
+  const own=tasks.filter(t=>String(t.subject||"").trim()===name);
+  const done=own.filter(t=>t.done).length;
+  const total=own.length;
+  const minutes=own.reduce((sum,t)=>sum+Number(t.duration||0),0);
+  const percent=total?Math.round(done/total*100):0;
+  const box=document.createElement("div");
+  box.className="subject-stat";
+  const top=document.createElement("div");
+  top.className="subject-stat-top";
+  const title=document.createElement("strong");
+  title.textContent=name;
+  const count=document.createElement("span");
+  count.className="muted";
+  count.textContent=done+"/"+total+" terminée(s)";
+  top.append(title,count);
+  const detail=document.createElement("p");
+  detail.className="muted";
+  detail.textContent=(minutes/60).toFixed(1)+" heure(s) planifiée(s) • Difficulté : "+({easy:"Facile",medium:"Moyenne",hard:"Difficile"}[levels[name]||"medium"]);
+  const bar=document.createElement("div");
+  bar.className="progress";
+  const fill=document.createElement("div");
+  fill.style.width=percent+"%";
+  bar.append(fill);
+  box.append(top,detail,bar);
+  container.append(box);
+ });
 }
 
 function renderTasks(){
  const list=$("taskList");
  list.innerHTML="";
- const visible=tasks.filter(t=>filter==="all"||(filter==="done"&&t.done)||(filter==="todo"&&!t.done));
+ const visible=tasks.filter(t=>
+  filter==="all"||
+  (filter==="done"&&t.done)||
+  (filter==="todo"&&!t.done)
+ );
+ visible.sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
  $("empty").style.display=visible.length?"none":"block";
- visible.sort((a,b)=>a.date.localeCompare(b.date));
+
  visible.forEach(t=>{
   const el=document.createElement("div");
   el.className="task"+(t.done?" done":"");
+
   const check=document.createElement("input");
   check.type="checkbox";
+  check.className="task-check";
   check.checked=!!t.done;
-  check.onchange=()=>{t.done=check.checked;save();};
+  check.setAttribute("aria-label","Marquer comme terminée");
+  check.onchange=()=>{
+   t.done=check.checked;
+   saveTasks();
+  };
+
   const info=document.createElement("div");
   info.className="taskinfo";
   const title=document.createElement("strong");
-  title.textContent=t.subject+" — "+t.name;
-  const detail=document.createElement("div");
-  detail.className="muted";
-  detail.textContent=dateFormat(t.date)+" • "+t.duration+" min • "+t.priority;
+  title.textContent=(t.subject||"Matière")+" — "+(t.name||"Révision");
+  const detail=document.createElement("small");
+  detail.textContent=formatDate(t.date)+" • "+Number(t.duration||0)+" min • "+(t.priority||"Normale")+(t.autoGenerated?" • Planning automatique":"");
   info.append(title,detail);
+
+  const actions=document.createElement("div");
+  actions.className="task-actions";
   const del=document.createElement("button");
-  del.className="delete";
+  del.className="danger small";
   del.textContent="Supprimer";
   del.onclick=()=>{
    if(confirm("Supprimer cette tâche ?")){
     tasks=tasks.filter(x=>x.id!==t.id);
-    save();
+    saveTasks();
    }
   };
-  el.append(check,info,del);
+  actions.append(del);
+  el.append(check,info,actions);
   list.append(el);
  });
 }
@@ -259,51 +481,47 @@ function renderCalendar(){
  const end=new Date(start);
  end.setDate(end.getDate()+6);
  $("weekLabel").textContent=start.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" – "+end.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
+
  const calendar=$("calendar");
  calendar.innerHTML="";
  const names=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
- let weekTasks=0;
- let weekMinutes=0;
+ let count=0,minutes=0;
 
  for(let i=0;i<7;i++){
   const d=new Date(start);
   d.setDate(d.getDate()+i);
-  const date=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const date=dateString(d);
   const dayTasks=tasks.filter(t=>t.date===date);
-  weekTasks+=dayTasks.length;
-  weekMinutes+=dayTasks.reduce((a,t)=>a+Number(t.duration||0),0);
+  count+=dayTasks.length;
+  minutes+=dayTasks.reduce((sum,t)=>sum+Number(t.duration||0),0);
+
   const card=document.createElement("div");
   card.className="day"+(date===todayString()?" today":"");
-  const top=document.createElement("div");
-  const dayName=document.createElement("small");
-  dayName.textContent=names[i];
-  const dayNumber=document.createElement("strong");
-  dayNumber.textContent=d.getDate();
-  top.append(dayName,dayNumber);
+  const small=document.createElement("small");
+  small.textContent=names[i];
+  const strong=document.createElement("strong");
+  strong.textContent=" "+d.getDate();
+  card.append(small,strong);
+
+  dayTasks.forEach(t=>{
+   const item=document.createElement("div");
+   item.className="daytask"+(t.done?" done":"");
+   item.textContent=(t.done?"✓ ":"")+(t.subject||"")+" : "+(t.name||"Révision");
+   card.append(item);
+  });
+
   const add=document.createElement("button");
+  add.className="secondary";
   add.textContent="+ Ajouter";
   add.onclick=()=>{
    $("taskDate").value=date;
-   $("subject").focus();
    $("taskForm").scrollIntoView({behavior:"smooth"});
+   $("subject").focus();
   };
-  card.append(top,add);
-
-  if(dayTasks.length===0){
-   const empty=document.createElement("p");
-   empty.className="muted";
-   empty.textContent="Aucune tâche";
-   card.append(empty);
-  }
-  dayTasks.forEach(t=>{
-   const item=document.createElement("div");
-   item.className="daytask";
-   item.textContent=(t.done?"✓ ":"")+t.subject+" : "+t.name;
-   card.append(item);
-  });
+  card.append(add);
   calendar.append(card);
  }
- $("weekSummary").textContent=weekTasks+" tâche(s) prévue(s) • "+(weekMinutes/60).toFixed(1)+" heure(s) de révision";
+ $("weekSummary").textContent=count+" tâche(s) • "+(minutes/60).toFixed(1)+" heure(s) planifiée(s) cette semaine.";
 }
 
 function render(){
@@ -311,25 +529,10 @@ function render(){
  renderTasks();
  renderCalendar();
  renderCountdown();
+ renderSubjects();
+ renderSuggestions();
+ renderSubjectStats();
 }
-
-$("taskDate").value=todayString();
-$("taskForm").addEventListener("submit",e=>{
- e.preventDefault();
- tasks.push({
-  id:Date.now(),
-  subject:$("subject").value.trim(),
-  name:$("taskName").value.trim(),
-  date:$("taskDate").value,
-  duration:Number($("duration").value),
-  priority:$("priority").value,
-  done:false
- });
- save();
- $("taskForm").reset();
- $("duration").value=30;
- $("taskDate").value=todayString();
-});
 
 $("previousWeek").onclick=()=>{
  weekDate.setDate(weekDate.getDate()-7);
@@ -344,111 +547,230 @@ $("currentWeek").onclick=()=>{
  renderCalendar();
 };
 
-document.querySelectorAll(".filters button").forEach(b=>{
- b.onclick=()=>{
-  filter=b.dataset.filter;
-  document.querySelectorAll(".filters button").forEach(x=>x.style.opacity=x===b?"1":".55");
+document.querySelectorAll(".filters button").forEach(button=>{
+ button.onclick=()=>{
+  filter=button.dataset.filter;
+  document.querySelectorAll(".filters button").forEach(b=>{
+   b.style.opacity=b===button?"1":".55";
+  });
   renderTasks();
  };
 });
 
-$("generatePlan").onclick=()=>{
- const subjects=$("planSubjects").value.split(",").map(s=>s.trim()).filter(Boolean);
- const dailyLimit=Number($("planMinutes").value);
- const session=Number($("sessionMinutes").value);
- const exam=$("examDate").value;
- const start=new Date(todayString()+"T12:00:00");
- const selectedDays=[...document.querySelectorAll("#studyDays input:checked")].map(x=>Number(x.value));
-
- if(!subjects.length){
-  $("planMessage").textContent="Indique au moins une matière.";
+$("taskDate").value=todayString();
+$("taskForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const subject=ensureSubject($("subject").value);
+ if(!subject)return;
+ const task={
+  id:"manual-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
+  subject,
+  name:$("taskName").value.trim(),
+  date:$("taskDate").value,
+  duration:Number($("duration").value),
+  priority:$("priority").value,
+  done:false,
+  autoGenerated:false
+ };
+ if(!task.name||!task.date||task.duration<1||task.duration>600){
+  alert("Vérifie les informations de ta tâche.");
   return;
  }
- if(!exam||new Date(exam+"T12:00:00")<=start){
-  $("planMessage").textContent="Indique une date d'examen future.";
+ tasks.push(task);
+ $("taskForm").reset();
+ $("duration").value=30;
+ $("taskDate").value=todayString();
+ saveTasks();
+});
+
+function difficultyWeight(name){
+ return {easy:1,medium:2,hard:3}[levels[name]||"medium"];
+}
+
+/* Génération d'un planning avec répartition pondérée et espacement */
+$("generatePlan").onclick=()=>{
+ const subjects=getSubjects();
+ const exam=$("examDate").value;
+ const dailyLimit=Number($("planMinutes").value);
+ const session=Number($("sessionMinutes").value);
+ const selectedDays=[...document.querySelectorAll("#studyDays input:checked")].map(x=>Number(x.value));
+ const start=todayString();
+
+ if(!exam||exam<=start){
+  $("planMessage").textContent="Indique d'abord une date d'examen future.";
+  $("planMessage").className="message warning";
+  return;
+ }
+ if(subjects.length===0){
+  $("planMessage").textContent="Ajoute au moins une matière avant de créer ton planning.";
+  $("planMessage").className="message warning";
   return;
  }
  if(!Number.isFinite(dailyLimit)||dailyLimit<session||dailyLimit>600){
-  $("planMessage").textContent="Choisis un temps quotidien compris entre la durée d'une séance et 600 minutes.";
+  $("planMessage").textContent="Le temps quotidien doit être supérieur à la durée d'une séance et ne pas dépasser 600 minutes.";
+  $("planMessage").className="message warning";
   return;
  }
  if(selectedDays.length===0){
   $("planMessage").textContent="Sélectionne au moins un jour de révision.";
+  $("planMessage").className="message warning";
   return;
  }
 
- const days=[];
- const d=new Date(start);
- d.setDate(d.getDate()+1);
- while(d.toISOString().slice(0,10)<exam){
-  if(selectedDays.includes(d.getDay())){
-   days.push(d.toISOString().slice(0,10));
-  }
-  d.setDate(d.getDate()+1);
+ /* On remplace seulement les anciennes séances automatiques non terminées à venir. */
+ tasks=tasks.filter(t=>!(t.autoGenerated&&!t.done&&t.date>=start));
+
+ const dates=[];
+ const cursor=new Date(start+"T12:00:00");
+ cursor.setDate(cursor.getDate()+1);
+ while(dateString(cursor)<exam){
+  if(selectedDays.includes(cursor.getDay()))dates.push(dateString(cursor));
+  cursor.setDate(cursor.getDate()+1);
  }
- if(days.length===0){
-  $("planMessage").textContent="Aucun jour disponible avant ton examen avec ces réglages.";
+ if(dates.length===0){
+  $("planMessage").textContent="Aucun jour de révision disponible avant ton examen.";
+  $("planMessage").className="message warning";
+  saveTasks();
   return;
  }
 
- const existing=tasks.filter(t=>!t.done);
- const occupied=new Set(existing.map(t=>t.date));
- const freeDays=days.filter(date=>!occupied.has(date));
- if(freeDays.length===0){
-  $("planMessage").textContent="Tous les jours disponibles ont déjà des tâches. Supprime ou déplace des tâches pour générer un planning.";
-  return;
- }
+ const counts={};
+ const lastDate={};
+ subjects.forEach(s=>{counts[s]=0;lastDate[s]="";});
 
- let created=0;
- let subjectIndex=0;
+ /* Les tâches déjà présentes sont prises en compte dans le temps quotidien. */
  const newTasks=[];
+ let created=0;
+ let serial=0;
 
- freeDays.forEach(date=>{
-  let remaining=dailyLimit;
+ dates.forEach(date=>{
+  const already=tasks.filter(t=>t.date===date&&!t.done);
+  let remaining=dailyLimit-already.reduce((sum,t)=>sum+Number(t.duration||0),0);
+
+  const usedToday=new Set(already.map(t=>t.subject));
+
   while(remaining>=session){
-   const subject=subjects[subjectIndex%subjects.length];
+   let best=null;
+   let bestScore=-Infinity;
+
+   subjects.forEach((name,index)=>{
+    if(usedToday.has(name))return;
+    const weight=difficultyWeight(name);
+    const balance=weight/(counts[name]+1);
+    const gap=lastDate[name]?Math.max(1,(new Date(date+"T12:00:00")-new Date(lastDate[name]+"T12:00:00"))/86400000):99;
+    const spacing=gap<=1?0.12:gap===2?0.7:1;
+    const tie=(subjects.length-index)*0.0001;
+    const score=balance*spacing+tie;
+    if(score>bestScore){bestScore=score;best=name;}
+   });
+
+   if(!best)break;
+
+   serial++;
    newTasks.push({
-    id:Date.now()+created,
-    subject,
-    name:"Séance de révision planifiée automatiquement",
+    id:"auto-"+Date.now()+"-"+serial,
+    subject:best,
+    name:"Séance de révision espacée",
     date,
     duration:session,
-    priority:"Importante",
-    done:false
+    priority:levels[best]==="hard"?"Urgente":"Importante",
+    done:false,
+    autoGenerated:true
    });
-   created++;
-   subjectIndex++;
+   counts[best]++;
+   lastDate[best]=date;
+   usedToday.add(best);
    remaining-=session;
+   created++;
   }
  });
- if(created===0){
-  $("planMessage").textContent="Impossible de créer des séances avec ces réglages.";
-  return;
- }
+
  tasks.push(...newTasks);
- save();
- $("planMessage").textContent=created+" séances ajoutées sur "+freeDays.length+" jours libres. Les tâches existantes ont été conservées.";
+ saveTasks();
+
+ $("planMessage").className="message";
+ $("planMessage").textContent=created+" séance(s) créées. Les matières difficiles sont davantage privilégiées. Les tâches manuelles et les séances déjà terminées ont été conservées.";
 };
 
+$("removeFuturePlan").onclick=()=>{
+ const before=tasks.length;
+ tasks=tasks.filter(t=>!(t.autoGenerated&&!t.done&&t.date>=todayString()));
+ const removed=before-tasks.length;
+ saveTasks();
+ $("planMessage").className="message";
+ $("planMessage").textContent=removed+" séance(s) automatiques à venir supprimées. Tes tâches manuelles et terminées sont conservées.";
+};
+
+/* Exportation de toutes les données */
 $("export").onclick=()=>{
- const data=JSON.stringify({tasks,examDate:$("examDate").value},null,2);
- const blob=new Blob([data],{type:"application/json"});
+ const backup={
+  app:"Cap Révisions",
+  version:4,
+  exportedAt:new Date().toISOString(),
+  examDate:$("examDate").value,
+  tasks,
+  levels
+ };
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;
  a.download="cap-revisions-sauvegarde.json";
+ document.body.append(a);
  a.click();
+ a.remove();
  URL.revokeObjectURL(url);
+ $("backupMessage").textContent="Sauvegarde téléchargée.";
+};
+
+/* Importation avec vérification avant remplacement */
+$("importButton").onclick=()=>{
+ const file=$("importFile").files[0];
+ if(!file){
+  $("backupMessage").textContent="Choisis d'abord un fichier de sauvegarde.";
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data||!Array.isArray(data.tasks)||typeof data.levels!=="object"||data.levels===null){
+    throw new Error("Format invalide");
+   }
+   const validTasks=data.tasks.filter(t=>
+    t&&typeof t==="object"&&
+    typeof t.subject==="string"&&
+    typeof t.name==="string"&&
+    typeof t.date==="string"
+   );
+   if(!confirm("Importer cette sauvegarde et remplacer les données actuelles ? Télécharge d'abord une sauvegarde actuelle si tu veux la conserver."))return;
+   tasks=validTasks;
+   levels=data.levels||{};
+   localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
+   localStorage.setItem(LEVEL_KEY,JSON.stringify(levels));
+   if(typeof data.examDate==="string"){
+    $("examDate").value=data.examDate;
+    localStorage.setItem(EXAM_KEY,data.examDate);
+   }
+   render();
+   $("backupMessage").textContent="Sauvegarde importée avec succès.";
+  }catch(e){
+   $("backupMessage").textContent="Fichier invalide ou illisible. Aucune donnée n'a été remplacée.";
+  }
+ };
+ reader.readAsText(file);
 };
 
 $("clear").onclick=()=>{
- if(confirm("Effacer toutes les tâches et la date d'examen ?")){
-  tasks=[];
-  localStorage.removeItem(KEY);
-  localStorage.removeItem("cap-exam-date");
-  $("examDate").value="";
-  save();
- }
+ if(!confirm("Attention : toutes tes tâches, matières et ta date d'examen seront effacées. Continuer ?"))return;
+ tasks=[];
+ levels={};
+ localStorage.removeItem(TASK_KEY);
+ localStorage.removeItem(LEVEL_KEY);
+ localStorage.removeItem(EXAM_KEY);
+ $("examDate").value="";
+ $("planMessage").textContent="";
+ render();
 };
 
 render();
