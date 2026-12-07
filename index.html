@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6258d8">
-<title>Cap Révisions — V11</title>
+<title>Cap Révisions — V12</title>
 <style>
 :root{--p:#6258d8;--pd:#5046c2;--bg:#f5f6fb;--card:#fff;--txt:#25263a;--muted:#85879a;--line:#e9eaf2;--green:#1c9b70;--red:#dc5c6b;--orange:#dc963e;--shadow:0 5px 24px #2020440a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -70,7 +69,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:15px;ma
   <div class="card c3"><div class="iconbox">✓</div><div class="metric" id="doneTasks">0</div><div class="muted">Tâches terminées</div></div>
   <div class="card c3"><div class="iconbox">▱</div><div class="metric" id="dueCards">0</div><div class="muted">Flashcards à revoir</div></div>
   <div class="card c3"><div class="iconbox">★</div><div class="metric" id="xp">0 XP</div><div class="muted">Expérience gagnée</div></div>
-  <div class="card c8"><div class="head"><h3>Vue d'ensemble des matières</h3><button class="btn secondary small" data-page="priorities">Détails</button></div><div class="grid" id="dashboardSubjects"></div></div>
+  <div class="card c8"><div class="head"><h3>Vue d'ensemble des matières</h3><button class="btn secondary small" data-page="priorities">Détails</button></div><div class="grid" id="dashboardSubjects"></div><div class="empty" id="noSubjectsDash" style="display:none"><strong>Aucune matière pour le moment</strong>Crée tes propres matières pour commencer.<button class="btn" data-action="add-subject">+ Créer ma première matière</button></div></div>
   <div class="card c4"><h3>Objectif quotidien</h3><div class="metric" id="goalPercent">0%</div><div class="progress"><span id="goalBar" style="width:0%"></span></div><p class="note" id="goalText"></p><hr><h3>À faire aujourd'hui</h3><div id="todayTasks"></div></div>
   <div class="card c6"><div class="head"><h3>Prochaines échéances</h3><button class="btn secondary small" data-page="planning">Planning</button></div><div id="upcomingTasks"></div></div>
   <div class="card c6"><div class="head"><h3>Révisions du jour</h3><button class="btn secondary small" data-page="flashcards">Réviser</button></div><div id="duePreview"></div></div>
@@ -79,7 +78,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:15px;ma
 </section>
 <section class="page" id="page-priorities">
  <div class="grid">
-  <div class="card c12"><div class="head"><div><h3>Diagnostic des matières</h3><p class="muted">Les résultats de tes quiz complètent ton auto-évaluation.</p></div><button class="btn" data-action="add-subject">+ Matière</button></div><div class="grid" id="subjectList"></div></div>
+  <div class="card c12"><div class="head"><div><h3>Diagnostic des matières</h3><p class="muted">Les résultats de tes quiz complètent ton auto-évaluation.</p></div><button class="btn" data-action="add-subject">+ Matière</button></div><div class="grid" id="subjectList"></div><div class="empty" id="noSubjects" style="display:none"><strong>Aucune matière créée</strong>Ajoute les matières que tu étudies.<button class="btn" data-action="add-subject">+ Créer une matière</button></div></div>
   <div class="card c12"><h3>Plan de travail intelligent</h3><div id="smartPlan"></div></div>
  </div>
 </section>
@@ -99,7 +98,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:15px;ma
    <div class="card c5"><h3>Ajouter une leçon</h3><form id="courseForm">
     <div class="field"><label>Titre de la leçon</label><input class="input" name="title" required maxlength="120" placeholder="Ex. Les fonctions"></div>
     <div class="field"><label>Matière</label><select class="select" name="subject" id="courseSubject"></select></div>
-    <div class="field"><label>Contenu du cours</label><textarea class="area" name="content" id="courseContent" required maxlength="50000" placeholder="Colle ton cours ici ou importe un fichier ci-dessous..."></textarea></div>
+    <div class="field"><label>Contenu du cours</label><textarea class="area" name="content" id="courseContent" required maxlength="500000" placeholder="Colle ton cours complet ici (jusqu’à 500 000 caractères) ou importe un fichier ci-dessous..."></textarea></div>
     <div class="field"><label>Importer une leçon (PDF, TXT ou Markdown)</label><input class="input" type="file" id="lessonFile" accept=".pdf,.txt,.md,text/plain,application/pdf"></div>
     <div class="actions"><button type="button" class="btn secondary" id="importLesson">Importer le fichier</button><button class="btn">Enregistrer la leçon</button></div>
     <p class="note" id="importStatus">Les PDF sont convertis en texte dans ton navigateur. Vérifie le contenu extrait avant de l'enregistrer.</p>
@@ -107,9 +106,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:15px;ma
    <div class="card c7"><div class="head"><h3>Ma bibliothèque de leçons</h3><input class="input" id="courseSearch" placeholder="Rechercher..." style="max-width:190px"></div><div id="courseList"></div></div>
    <div class="card c12"><div class="head"><div><h3>Flashcards générées par l’IA</h3><p class="muted">Envoie une leçon : l’IA crée directement les questions et les réponses à mémoriser.</p></div><span class="tag">IA connectée</span></div>
     <div class="field"><label>Leçon enregistrée</label><select class="select" id="kitCourse"><option value="">Choisir une leçon enregistrée</option></select></div>
-    <div class="field"><label>Ou colle / modifie directement ta leçon</label><textarea class="area" id="kitText" maxlength="25000" placeholder="Colle ici le contenu de ta leçon..."></textarea></div>
+    <div class="field"><label>Ou colle / modifie directement ta leçon</label><textarea class="area" id="kitText" maxlength="500000" placeholder="Colle ici le contenu complet de ta leçon (jusqu’à 500 000 caractères)..."></textarea></div>
     <div class="actions"><button class="btn" id="generateKit" type="button">Créer les flashcards avec l’IA</button><button class="btn secondary" id="saveKitCourse" type="button">Enregistrer cette leçon</button></div>
-    <p class="note" id="kitStatus">L’IA s’appuie uniquement sur le contenu de ta leçon. Les cartes seront ajoutées automatiquement à ta bibliothèque.</p>
+    <p class="note" id="kitStatus">Le cours est découpé automatiquement en passages adaptés à l’IA. Les flashcards sont ajoutées à ta bibliothèque au fur et à mesure.</p>
     <div id="studyKitResult" style="display:none;margin-top:18px"><hr><h3>Flashcards créées</h3><div class="actions"><span class="tag green" id="kitCardCount">0 flashcard créée</span></div><div id="kitPreview" style="margin-top:12px"></div><div class="actions"><button class="btn secondary" id="openKitCards" type="button">Réviser mes flashcards</button></div></div>
    </div>
   </div>
@@ -138,7 +137,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:15px;ma
    <div class="field"><label>Matière</label><select class="select" id="aiSubject"></select></div>
    <div class="field"><label>Niveau</label><select class="select" id="aiLevel"><option>Seconde</option><option>Première</option><option selected>Terminale</option><option>Post-bac</option></select></div>
    <div class="field"><label>Difficulté</label><select class="select" id="aiDifficulty"><option value="facile">Facile</option><option value="moyenne" selected>Moyenne</option><option value="difficile">Difficile</option></select></div>
-   <div class="field"><label>Contenu du cours</label><textarea class="area" id="aiCourse" maxlength="25000" placeholder="Colle ton cours ici..."></textarea></div>
+   <div class="field"><label>Contenu du cours</label><textarea class="area" id="aiCourse" maxlength="500000" placeholder="Colle ton cours complet ici (jusqu’à 500 000 caractères)..."></textarea></div>
    <button class="btn secondary" id="aiGenerate">Générer un quiz avec l'IA</button><p class="note" id="aiStatus"></p>
   </div>
   <div class="card c7"><div class="head"><h3>Zone d'entraînement</h3><span class="tag" id="quizStatus">En attente</span></div><div id="quizArea" class="empty"><strong>Prêt à t'entraîner ?</strong>Lance un quiz pour tester tes connaissances.</div></div>
@@ -203,13 +202,14 @@ header{display:flex;justify-content:space-between;align-items:center;gap:15px;ma
 <section class="page" id="page-settings">
  <div class="grid">
   <div class="card c6"><h3>Objectif quotidien</h3><div class="field"><label>Minutes de révision par jour</label><input class="input" type="number" min="5" max="600" id="dailyGoal"></div><button class="btn" data-action="save-settings">Enregistrer</button><hr><h3>Sauvegarde</h3><p class="note">Tes données sont stockées dans ce navigateur. Exporte régulièrement une sauvegarde JSON.</p><div class="actions"><button class="btn secondary" data-action="export">Exporter</button><label class="btn light" for="importFile">Importer</label><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
-  <div class="card c6"><h3>Mes matières</h3><div id="settingsSubjects"></div><hr><button class="btn danger" data-action="reset">Réinitialiser les données</button></div>
-  <div class="card c12"><h3>Cap Révisions V11</h3><p class="note">Plateforme de révision personnelle avec flashcards IA, répétition espacée, quiz, examens chronométrés, planification et suivi de progression.</p><span class="tag">Version 11.0</span></div>
+  <div class="card c6"><div class="head"><h3>Mes matières</h3><button class="btn small" data-action="add-subject">+ Matière</button></div><div id="settingsSubjects"></div><hr><button class="btn danger" data-action="reset">Réinitialiser les données</button></div>
+  <div class="card c12"><h3>Cap Révisions V12</h3><p class="note">Plateforme de révision personnelle avec flashcards IA, répétition espacée, quiz, examens chronométrés, planification et suivi de progression.</p><span class="tag">Version 12.0</span></div>
  </div>
 </section>
 </main>
 <div id="modalRoot"></div><div id="toastRoot"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 "use strict";
 const KEY="cap-revisions-v11";
@@ -223,23 +223,17 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||0));
 const dateOK=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))?v:today();
 const dateText=v=>{const d=new Date(v+"T12:00:00");return isNaN(d)?"Date inconnue":d.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})};
-const defaults=[
- {id:"math",name:"Mathématiques",level:3,color:"#6258d8"},
- {id:"sti",name:"Enseignement technologique",level:3,color:"#438bdc"},
- {id:"phys",name:"Physique-chimie",level:3,color:"#1c9b70"},
- {id:"fr",name:"Français",level:3,color:"#dc963e"},
- {id:"eng",name:"Anglais",level:3,color:"#db718b"}
-];
-function fresh(){return{version:11,subjects:defaults.map(x=>({...x})),tasks:[],courses:[],cards:[],questions:[],quizResults:[],exams:[],errors:[],sessions:[],goal:60,xp:0,focusSessions:0}}
+function fresh(){return{version:12,subjects:[],tasks:[],courses:[],cards:[],questions:[],quizResults:[],exams:[],errors:[],sessions:[],goal:60,xp:0,focusSessions:0}}
 function parse(raw){try{let x=JSON.parse(raw);return x&&typeof x==="object"&&!Array.isArray(x)?x:null}catch{return null}}
 function normalize(x){
  const d=fresh();if(!x||typeof x!=="object")return d;
  const arr=(v,n=10000)=>Array.isArray(v)?v.slice(0,n):[];
- const subs=arr(x.subjects,100).filter(s=>s&&typeof s.name==="string").map(s=>({id:String(s.id||uid()),name:s.name.slice(0,80),level:clamp(s.level??3,1,5),color:/^#[0-9a-f]{6}$/i.test(s.color||"")?s.color:"#6258d8"}));
- d.subjects=subs.length?subs:d.subjects;
- const sid=id=>d.subjects.some(s=>s.id===id)?id:d.subjects[0].id;
+ const builtins={math:"Mathématiques",sti:"Enseignement technologique",phys:"Physique-chimie",fr:"Français",eng:"Anglais"};
+ const subs=arr(x.subjects,100).filter(s=>s&&typeof s.name==="string").filter(s=>!(builtins[s.id]===s.name)).map(s=>({id:String(s.id||uid()),name:s.name.slice(0,80),level:clamp(s.level??3,1,5),color:/^#[0-9a-f]{6}$/i.test(s.color||"")?s.color:"#6258d8"}));
+ d.subjects=subs;
+ const sid=id=>d.subjects.some(s=>s.id===id)?id:"";
  d.tasks=arr(x.tasks).filter(t=>t&&typeof t.title==="string").map(t=>({id:String(t.id||uid()),title:t.title.slice(0,120),subject:sid(t.subject),date:dateOK(t.date),duration:clamp(t.duration??30,5,600),priority:["normal","high","urgent"].includes(t.priority)?t.priority:"normal",done:!!t.done}));
- d.courses=arr(x.courses).filter(c=>c&&typeof c.title==="string").map(c=>({id:String(c.id||uid()),title:c.title.slice(0,120),subject:sid(c.subject),content:String(c.content||"").slice(0,50000),createdAt:c.createdAt||new Date().toISOString()}));
+ d.courses=arr(x.courses).filter(c=>c&&typeof c.title==="string").map(c=>({id:String(c.id||uid()),title:c.title.slice(0,120),subject:sid(c.subject),content:String(c.content||"").slice(0,500000),createdAt:c.createdAt||new Date().toISOString()}));
  d.cards=arr(x.cards).filter(c=>c&&typeof c.front==="string"&&typeof c.back==="string").map(c=>({id:String(c.id||uid()),subject:sid(c.subject),front:c.front.slice(0,2000),back:c.back.slice(0,3000),due:dateOK(c.due),interval:clamp(c.interval??0,0,3650),repetitions:clamp(c.repetitions??0,0,10000)}));
  d.questions=arr(x.questions).filter(q=>q&&typeof q.question==="string"&&Array.isArray(q.options)&&q.options.length>=2).map(q=>({id:String(q.id||uid()),subject:sid(q.subject),question:q.question.slice(0,500),options:q.options.slice(0,4).map(v=>String(v).slice(0,300)),correct:clamp(q.correct??0,0,Math.min(3,q.options.length-1)),explanation:String(q.explanation||"").slice(0,1000)}));
  d.quizResults=arr(x.quizResults).filter(q=>q&&Number.isFinite(Number(q.score))).slice(-500);
@@ -277,7 +271,8 @@ function notify(msg){const root=$("#toastRoot");root.innerHTML="";const n=docume
 function subject(id){return db.subjects.find(s=>s.id===id)?.name||"Sans matière"}
 function setSelect(id,value){
  const el=$(id);if(!el)return;const old=value||el.value;
- el.innerHTML=db.subjects.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+ el.innerHTML=(db.subjects.length?"":'<option value="">Crée d’abord une matière</option>')+db.subjects.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+ el.disabled=!db.subjects.length;
  if(db.subjects.some(s=>s.id===old))el.value=old;
 }
 function selects(){
@@ -300,7 +295,7 @@ function dashboard(){
  const mins=minutesToday(),dueList=due();
  $("#todayTime").textContent=mins+" min";$("#doneTasks").textContent=db.tasks.filter(t=>t.done&&t.date===today()).length;$("#dueCards").textContent=dueList.length;$("#xp").textContent=db.xp+" XP";
  const percent=Math.min(100,Math.round(mins/db.goal*100));$("#goalPercent").textContent=percent+"%";$("#goalBar").style.width=percent+"%";$("#goalText").textContent=percent>=100?"Objectif atteint.":`Encore ${db.goal-mins} minutes pour atteindre ton objectif.`;
- $("#dashboardSubjects").innerHTML=db.subjects.map(s=>{const a=avgFor(s.id);return `<div class="c6"><div class="subject"><div class="subject-top"><span class="subject-name">${esc(s.name)}</span><b>${a===null?"—":a+"%"}</b></div><div class="progress"><span style="width:${a??s.level*20}%;background:${esc(s.color)}"></span></div><div class="muted" style="margin-top:7px">${a===null?"Niveau à évaluer":"Moyenne des quiz"}</div></div></div>`}).join("");
+ $("#noSubjectsDash").style.display=db.subjects.length?"none":"block";$("#dashboardSubjects").innerHTML=db.subjects.map(s=>{const a=avgFor(s.id);return `<div class="c6"><div class="subject"><div class="subject-top"><span class="subject-name">${esc(s.name)}</span><b>${a===null?"—":a+"%"}</b></div><div class="progress"><span style="width:${a??s.level*20}%;background:${esc(s.color)}"></span></div><div class="muted" style="margin-top:7px">${a===null?"Niveau à évaluer":"Moyenne des quiz"}</div></div></div>`}).join("");
  const tasksToday=db.tasks.filter(t=>t.date===today()&&!t.done).slice(0,5);
  $("#todayTasks").innerHTML=tasksToday.length?tasksToday.map(t=>`<div class="item"><div class="item-main"><div class="item-title">${esc(t.title)}</div><div class="item-sub">${esc(subject(t.subject))}</div></div><button class="btn secondary small" data-action="task-done" data-id="${esc(t.id)}">Fait</button></div>`).join(""):'<div class="empty">Aucune tâche prévue aujourd’hui.</div>';
  const upcoming=db.tasks.filter(t=>!t.done&&t.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
@@ -354,12 +349,12 @@ function stats(){
 }
 function settings(){
  $("#dailyGoal").value=db.goal;
- $("#settingsSubjects").innerHTML=db.subjects.map(s=>`<div class="item"><div class="item-main"><div class="item-title">${esc(s.name)}</div></div><button class="btn danger small" data-action="subject-delete" data-id="${esc(s.id)}">Supprimer</button></div>`).join("");
+ $("#settingsSubjects").innerHTML=db.subjects.length?db.subjects.map(s=>`<div class="item"><div class="item-main"><div class="item-title">${esc(s.name)}</div></div><button class="btn secondary small" data-action="subject-edit" data-id="${esc(s.id)}">Renommer</button><button class="btn danger small" data-action="subject-delete" data-id="${esc(s.id)}">Supprimer</button></div>`).join(""):'<div class="empty">Aucune matière créée.</div>';
 }
 
 /* Formulaires */
 $("#taskForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);db.tasks.push({id:uid(),title:String(f.get("title")).trim(),subject:String(f.get("subject")),date:dateOK(f.get("date")),duration:clamp(f.get("duration"),5,600),priority:String(f.get("priority")),done:false});save();e.target.reset();e.target.querySelector('[name="date"]').value=today();render();notify("Tâche ajoutée.");});
-$("#courseForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);db.courses.push({id:uid(),title:String(f.get("title")).trim(),subject:String(f.get("subject")),content:String(f.get("content")).trim(),createdAt:new Date().toISOString()});save();e.target.reset();render();$("#kitCourse").value=db.courses.at(-1)?.id||"";$("#kitText").value=db.courses.at(-1)?.content||"";notify("Leçon enregistrée.");});
+$("#courseForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);db.courses.push({id:uid(),title:String(f.get("title")).trim(),subject:String(f.get("subject")),content:String(f.get("content")).trim().slice(0,500000),createdAt:new Date().toISOString()});save();e.target.reset();render();$("#kitCourse").value=db.courses.at(-1)?.id||"";$("#kitText").value=db.courses.at(-1)?.content||"";notify("Leçon enregistrée.");});
 $("#cardForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);db.cards.push({id:uid(),subject:String(f.get("subject")),front:String(f.get("front")).trim(),back:String(f.get("back")).trim(),due:today(),interval:0,repetitions:0});save();e.target.reset();cardIndex=0;cardFlipped=false;render();notify("Flashcard créée.");});
 $("#questionForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);db.questions.push({id:uid(),subject:String(f.get("subject")),question:String(f.get("question")).trim(),options:["a","b","c","d"].map(k=>String(f.get(k)).trim()),correct:Number(f.get("correct")),explanation:String(f.get("explanation")||"").trim()});save();e.target.reset();render();notify("Question ajoutée.");});
 $("#errorForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);db.errors.push({id:uid(),subject:String(f.get("subject")),mistake:String(f.get("mistake")).trim(),correction:String(f.get("correction")).trim(),done:false});save();e.target.reset();render();notify("Erreur enregistrée.");});
@@ -472,7 +467,7 @@ function focusReset(){
 function focusComplete(){
  focus.running=false;stopFocus();const duration=Number($("#focusDuration").value);
  const label=$("#focusLabel").value.trim()||"Session de concentration";
- db.sessions.push({date:today(),minutes:duration,label,subject:db.subjects[0].id});
+ db.sessions.push({date:today(),minutes:duration,label,subject:db.subjects[0]?.id||""});
  db.xp+=duration;db.focusSessions++;save();$("#focusCount").textContent=db.focusSessions;
  focus.remaining=0;$("#focusTimer").textContent="00:00";$("#focusStatus").textContent="Session terminée et enregistrée.";
  notify(duration+" minutes de travail enregistrées.");render();
@@ -482,11 +477,12 @@ function focusComplete(){
 function modal(title,html){$("#modalRoot").innerHTML=`<div class="modalback" data-action="modal-close"><div class="modal" role="dialog" aria-modal="true"><button class="btn light small" data-action="modal-close" style="float:right">Fermer</button><h2>${esc(title)}</h2>${html}</div></div>`}
 function closeModal(){$("#modalRoot").innerHTML=""}
 function addSubject(){modal("Ajouter une matière",`<form id="newSubject"><div class="field"><label>Nom</label><input class="input" name="name" required maxlength="80"></div><div class="field"><label>Niveau estimé</label><select class="select" name="level"><option value="1">1 — Très fragile</option><option value="2">2 — Fragile</option><option value="3" selected>3 — Moyen</option><option value="4">4 — Bon</option><option value="5">5 — Très bon</option></select></div><button class="btn">Créer</button></form>`)}
+function editSubject(id){const s=db.subjects.find(x=>x.id===id);if(!s)return;modal("Renommer la matière",`<form id="editSubjectForm" data-id="${esc(id)}"><div class="field"><label>Nom de la matière</label><input class="input" name="name" required maxlength="80" value="${esc(s.name)}"></div><button class="btn">Enregistrer</button></form>`)}
 function levelModal(id){const s=db.subjects.find(x=>x.id===id);if(!s)return;modal("Évaluer "+s.name,`<form id="levelForm" data-id="${esc(id)}"><div class="field"><label>Niveau actuel</label><select class="select" name="level">${[1,2,3,4,5].map(n=>`<option value="${n}" ${s.level===n?"selected":""}>${n}/5</option>`).join("")}</select></div><button class="btn">Enregistrer</button></form>`)}
 function viewCourse(id){const c=db.courses.find(x=>x.id===id);if(!c)return;modal(c.title,`<span class="tag">${esc(subject(c.subject))}</span><div style="white-space:pre-wrap;line-height:1.7;font-size:13px;margin-top:15px">${esc(c.content)}</div><div class="actions"><button class="btn secondary" data-action="course-ai" data-id="${esc(c.id)}">Créer des flashcards IA</button></div>`)}
 function editCourse(id){
  const c=db.courses.find(x=>x.id===id);if(!c)return;
- modal("Modifier la leçon",`<form id="editCourseForm" data-id="${esc(id)}"><div class="field"><label>Titre</label><input class="input" name="title" required maxlength="120" value="${esc(c.title)}"></div><div class="field"><label>Matière</label><select class="select" name="subject">${db.subjects.map(s=>`<option value="${esc(s.id)}" ${s.id===c.subject?"selected":""}>${esc(s.name)}</option>`).join("")}</select></div><div class="field"><label>Contenu</label><textarea class="area" name="content" required maxlength="50000">${esc(c.content)}</textarea></div><button class="btn">Enregistrer les modifications</button></form>`);
+ modal("Modifier la leçon",`<form id="editCourseForm" data-id="${esc(id)}"><div class="field"><label>Titre</label><input class="input" name="title" required maxlength="120" value="${esc(c.title)}"></div><div class="field"><label>Matière</label><select class="select" name="subject">${db.subjects.map(s=>`<option value="${esc(s.id)}" ${s.id===c.subject?"selected":""}>${esc(s.name)}</option>`).join("")}</select></div><div class="field"><label>Contenu</label><textarea class="area" name="content" required maxlength="500000">${esc(c.content)}</textarea></div><button class="btn">Enregistrer les modifications</button></form>`);
 }
 function remove(collection,id){db[collection]=db[collection].filter(x=>x.id!==id);save();render()}
 function exportData(){
@@ -538,7 +534,8 @@ function action(name,el){
  case"save-settings":db.goal=clamp($("#dailyGoal").value,5,600);save();render();notify("Objectif enregistré.");break;
  case"export":exportData();break;
  case"reset":if(confirm("Supprimer définitivement toutes les données de Cap Révisions sur cet appareil ?")){localStorage.removeItem(KEY);db=fresh();quiz=null;exam=null;save();render();notify("Données réinitialisées.")}break;
- case"subject-delete":if(db.subjects.length<=1){notify("Il faut conserver au moins une matière.");break}if(confirm("Supprimer cette matière ? Les éléments associés seront transférés à la première matière restante.")){const replacement=db.subjects.find(s=>s.id!==id);["tasks","courses","cards","questions","quizResults","exams","errors","sessions"].forEach(k=>db[k].forEach(x=>{if(x.subject===id)x.subject=replacement.id}));db.subjects=db.subjects.filter(s=>s.id!==id);save();render()}break;
+ case"subject-delete":if(confirm("Supprimer cette matière ? Les contenus associés seront conservés sans matière.")){["tasks","courses","cards","questions","quizResults","exams","errors","sessions"].forEach(k=>db[k].forEach(x=>{if(x.subject===id)x.subject=""}));db.subjects=db.subjects.filter(s=>s.id!==id);save();render();notify("Matière supprimée. Les contenus ont été conservés.");}break;
+  case"subject-edit":editSubject(id);break;
  case"modal-close":if(el.classList.contains("modalback")||el.dataset.action==="modal-close")closeModal();break;
  }
 }
@@ -553,6 +550,12 @@ document.addEventListener("submit",e=>{
   if(db.subjects.some(s=>s.name.toLowerCase()===name.toLowerCase())){notify("Cette matière existe déjà.");return}
   db.subjects.push({id:uid(),name,level:Number(f.get("level")),color:"#6258d8"});save();closeModal();render();notify("Matière ajoutée.");
  }
+ if(e.target.id==="editSubjectForm"){
+  e.preventDefault();const s=db.subjects.find(x=>x.id===e.target.dataset.id),name=String(new FormData(e.target).get("name")).trim();
+  if(!name){notify("Saisis un nom.");return}
+  if(db.subjects.some(x=>x.id!==e.target.dataset.id&&x.name.toLowerCase()===name.toLowerCase())){notify("Cette matière existe déjà.");return}
+  if(s){s.name=name;save();closeModal();render();notify("Matière renommée.")}
+ }
  if(e.target.id==="editCourseForm"){
   e.preventDefault();const c=db.courses.find(x=>x.id===e.target.dataset.id);if(c){const f=new FormData(e.target);c.title=String(f.get("title")).trim();c.subject=String(f.get("subject"));c.content=String(f.get("content")).trim();save();closeModal();render();notify("Leçon modifiée.")}
  }
@@ -565,64 +568,89 @@ $("#focusDuration").addEventListener("change",()=>{if(!focus.running){focus.rema
 window.addEventListener("beforeunload",()=>{save();stopFocus()});
 setInterval(examTick,500);
 
-/* Assistant IA : génération directe de flashcards à partir d'une leçon */
+/* IA : découpage automatique des cours longs */
+const AI_CHUNK_SIZE=14000;
+function splitCourse(text,max=AI_CHUNK_SIZE){
+ const clean=String(text||"").replace(/\r\n/g,"\n").trim(),chunks=[];let rest=clean;
+ while(rest.length>max){let cut=Math.max(rest.lastIndexOf("\n\n",max),rest.lastIndexOf("\n",max),rest.lastIndexOf(". ",max));if(cut<max*.55)cut=max;else cut+=rest[cut]==="\n"?2:1;chunks.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim()}
+ if(rest)chunks.push(rest);return chunks;
+}
 function parseAIFlashcards(payload){
- let list=Array.isArray(payload)?payload:payload.flashcards||payload.cards||payload.data||[];
+ let list=Array.isArray(payload)?payload:payload?.flashcards||payload?.cards||payload?.data||[];
  if(typeof payload==="string"){const m=payload.match(/\[[\s\S]*\]/);if(m){try{list=JSON.parse(m[0])}catch{}}}
- if(!Array.isArray(list)&&typeof payload.text==="string")return parseAIFlashcards(payload.text);
- if(!Array.isArray(list)&&typeof payload.result==="string")return parseAIFlashcards(payload.result);
+ if(!Array.isArray(list)&&typeof payload?.text==="string")return parseAIFlashcards(payload.text);
+ if(!Array.isArray(list)&&typeof payload?.result==="string")return parseAIFlashcards(payload.result);
  if(!Array.isArray(list))return [];
  return list.map(x=>({front:String(x.front||x.question||x.recto||x.term||"").trim().slice(0,2000),back:String(x.back||x.answer||x.reponse||x.verso||x.definition||"").trim().slice(0,3000)})).filter(x=>x.front&&x.back);
 }
-function buildKitPreview(cards){
- const root=$("#kitPreview");
- root.innerHTML=cards.slice(0,12).map((c,i)=>`<div class="item"><div class="item-main"><div class="item-title">${i+1}. ${esc(c.front)}</div><div class="item-sub" style="white-space:pre-wrap">${esc(c.back)}</div></div></div>`).join("")+(cards.length>12?`<p class="note">Et ${cards.length-12} autres cartes ont été enregistrées.</p>`:"");
+function parseAIQuestions(payload,sid){
+ let list=Array.isArray(payload)?payload:payload?.questions||payload?.quiz||payload?.data||[];
+ if(!Array.isArray(list)&&typeof payload?.text==="string"){const m=payload.text.match(/\[[\s\S]*\]/);if(m){try{list=JSON.parse(m[0])}catch{}}}
+ if(!Array.isArray(list))return [];
+ return list.map(q=>({id:uid(),subject:sid,question:String(q.question||q.prompt||"").slice(0,500),options:(q.options||q.choices||[]).slice(0,4).map(v=>String(v).slice(0,300)),correct:Number(q.answerIndex??q.correct??q.correctIndex??0),explanation:String(q.explanation||"").slice(0,1000)})).filter(q=>q.question&&q.options.length>=2&&q.correct>=0&&q.correct<q.options.length);
 }
-async function requestAIFlashcards(course,sid){
- const response=await fetch(WORKER+"/flashcards",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({course,subject:subject(sid),level:"Terminale"})});
+function buildKitPreview(cards){
+ const root=$("#kitPreview");root.innerHTML=cards.slice(0,12).map((c,i)=>`<div class="item"><div class="item-main"><div class="item-title">${i+1}. ${esc(c.front)}</div><div class="item-sub" style="white-space:pre-wrap">${esc(c.back)}</div></div></div>`).join("")+(cards.length>12?`<p class="note">Et ${cards.length-12} autres cartes ont été enregistrées.</p>`:"");
+}
+async function postAI(endpoint,body){
+ const response=await fetch(WORKER+endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
  const raw=await response.text();let payload;try{payload=JSON.parse(raw)}catch{throw new Error("Réponse du service IA illisible.")};
- if(!response.ok)throw new Error(payload.error||payload.message||"Service IA indisponible ("+response.status+").");
- const list=parseAIFlashcards(payload);if(!list.length)throw new Error("L'IA n'a renvoyé aucune flashcard exploitable.");
- return list;
+ if(!response.ok||payload.success===false)throw new Error(payload.error||payload.message||"Service IA indisponible ("+response.status+").");return payload;
+}
+async function requestAIFlashcards(course,sid,onProgress=()=>{},onCards=()=>{}){
+ const chunks=splitCourse(course),all=[];
+ for(let i=0;i<chunks.length;i++){
+  onProgress(i+1,chunks.length);
+  const payload=await postAI("/flashcards",{course:chunks[i],subject:subject(sid),level:"Terminale"});
+  const cards=parseAIFlashcards(payload);
+  if(cards.length){all.push(...cards);onCards(cards)}
+ }
+ if(!all.length)throw new Error("L’IA n’a renvoyé aucune flashcard exploitable.");return all;
+}
+async function requestAIQuiz(course,sid,level,difficulty,count,onProgress=()=>{}){
+ const chunks=splitCourse(course),wanted=Math.min(chunks.length,Math.ceil(count/3)),chosen=[];
+ for(let i=0;i<wanted;i++){const index=wanted===1?0:Math.round(i*(chunks.length-1)/(wanted-1));chosen.push(chunks[index])}
+ const all=[];
+ for(let i=0;i<chosen.length;i++){onProgress(i+1,chosen.length);const payload=await postAI("/quiz",{course:chosen[i],subject:subject(sid),level,difficulty,count:Math.min(20,Math.max(3,Math.ceil(count/chosen.length)))});all.push(...parseAIQuestions(payload,sid))}
+ if(!all.length)throw new Error("L’IA n’a renvoyé aucune question exploitable.");return all.slice(0,count);
 }
 async function generateStudyKit(){
- const button=$("#generateKit"),status=$("#kitStatus");
- let selected=$("#kitCourse").value,c=db.courses.find(x=>x.id===selected);
- const course=$("#kitText").value.trim()||(c?.content||"");
- let sid=c?.subject||$("#courseSubject").value||db.subjects[0].id;
+ const button=$("#generateKit"),status=$("#kitStatus");let selected=$("#kitCourse").value,c=db.courses.find(x=>x.id===selected);
+ const course=($("#kitText").value||c?.content||"").trim(),sid=c?.subject||$("#courseSubject").value||db.subjects[0]?.id||"";
+ if(!sid){status.textContent="Crée d’abord une matière.";addSubject();return}
  if(course.length<50){status.textContent="La leçon doit contenir au moins 50 caractères.";return}
- if(course.length>25000){status.textContent="La leçon dépasse la limite de 25 000 caractères. Réduis le texte avant de relancer.";return}
- if(!c){
-  const title=$("#courseForm [name=title]").value.trim()||( "Leçon importée du "+dateText(today()));
-  c={id:uid(),title:title.slice(0,120),subject:sid,content:course.slice(0,50000),createdAt:new Date().toISOString()};
-  db.courses.push(c);selected=c.id;save();render();$("#kitCourse").value=selected;$("#kitText").value=course;
- }
- button.disabled=true;button.textContent="Création des flashcards…";status.textContent="L’IA lit ta leçon et rédige directement les questions et réponses…";
+ if(course.length>500000){status.textContent="La leçon dépasse la limite de 500 000 caractères.";return}
+ if(!c){const title=$("#courseForm [name=title]").value.trim()||("Leçon importée du "+dateText(today()));c={id:uid(),title:title.slice(0,120),subject:sid,content:course,createdAt:new Date().toISOString()};db.courses.push(c);selected=c.id;save();render();$("#kitCourse").value=selected}
+ else if(c.content!==course){c.content=course;save()}
+ button.disabled=true;button.textContent="Génération…";$("#saveKitCourse").disabled=true;$("#studyKitResult").style.display="none";
  try{
-  const generated=await requestAIFlashcards(course,sid);
-  const created=generated.map(x=>({id:uid(),subject:sid,front:x.front,back:x.back,due:today(),interval:0,repetitions:0}));
-  db.cards.push(...created);db.xp+=created.length*2;save();render();
-  $("#kitCardCount").textContent=created.length+" flashcards créées et enregistrées";
-  $("#studyKitResult").style.display="block";buildKitPreview(created);
-  status.textContent="Terminé : les flashcards sont enregistrées dans ta bibliothèque. Aucun quiz n’a été généré.";
-  notify("Flashcards IA créées.");
- }catch(err){status.textContent=(err.message||"Erreur inconnue")+" Vérifie le Worker Cloudflare et réessaie."}
- finally{button.disabled=false;button.textContent="Créer les flashcards avec l’IA"}
+  const created=[];
+  await requestAIFlashcards(course,sid,(n,total)=>status.textContent=`Analyse du cours : partie ${n}/${total}. ${created.length} flashcard(s) déjà enregistrée(s)…`,batch=>{
+   const rows=batch.map(x=>({id:uid(),subject:sid,front:x.front,back:x.back,due:today(),interval:0,repetitions:0}));
+   created.push(...rows);db.cards.push(...rows);db.xp+=rows.length*2;save();
+  });
+  render();$("#kitCardCount").textContent=created.length+" flashcards créées et enregistrées";$("#studyKitResult").style.display="block";buildKitPreview(created);
+  status.textContent=`Terminé : ${created.length} flashcards créées à partir de ${splitCourse(course).length} partie(s) du cours.`;notify("Flashcards IA créées.");
+ }catch(err){status.textContent=(err.message||"Erreur inconnue")+(db.cards.length?" Les flashcards déjà générées ont été conservées.":"")+" Vérifie le Worker Cloudflare et réessaie."}
+ finally{button.disabled=false;button.textContent="Créer les flashcards avec l’IA";$("#saveKitCourse").disabled=false}
 }
 $("#generateKit").addEventListener("click",generateStudyKit);
 $("#openKitCards").addEventListener("click",()=>{go("flashcards");cardIndex=0;cardFlipped=false;render()});
 $("#kitCourse").addEventListener("change",()=>{const c=db.courses.find(x=>x.id===$("#kitCourse").value);if(c){$("#kitText").value=c.content;$("#courseSubject").value=c.subject}});
 $("#saveKitCourse").addEventListener("click",()=>{
  const content=$("#kitText").value.trim();if(content.length<20){notify("Ajoute d'abord le contenu de la leçon.");return}
+ if(content.length>500000){notify("Limite : 500 000 caractères.");return}
+ const selectedSubject=$("#courseSubject").value||db.subjects[0]?.id||"";
+ if(!selectedSubject){notify("Crée d’abord une matière.");addSubject();return}
  const c=db.courses.find(x=>x.id===$("#kitCourse").value);
  if(c){c.content=content;save();render();notify("Leçon mise à jour.");}
- else{const title=prompt("Titre de cette leçon :");if(!title)return;db.courses.push({id:uid(),title:title.slice(0,120),subject:$("#courseSubject").value||db.subjects[0].id,content,createdAt:new Date().toISOString()});save();render();notify("Leçon enregistrée.");}
+ else{const title=prompt("Titre de cette leçon :");if(!title)return;db.courses.push({id:uid(),title:title.slice(0,120),subject:selectedSubject,content,createdAt:new Date().toISOString()});save();render();notify("Leçon enregistrée.");}
 });
 /* Import de fichiers de cours */
 async function importLessonFile(){
  const file=$("#lessonFile").files?.[0],status=$("#importStatus");
  if(!file){status.textContent="Choisis d'abord un fichier PDF, TXT ou Markdown.";return}
- if(file.size>15*1024*1024){status.textContent="Fichier trop volumineux (maximum 15 Mo).";return}
+ if(file.size>20*1024*1024){status.textContent="Fichier trop volumineux (maximum 20 Mo).";return}
  status.textContent="Lecture du fichier…";
  try{
   let text="";
@@ -634,10 +662,12 @@ async function importLessonFile(){
    text=parts.join("\n\n");
   }else text=await file.text();
   text=text.replace(/\u0000/g,"").trim();
+  const extractedLength=text.length;
+  if(text.length>500000)text=text.slice(0,500000);
   if(text.length<30)throw new Error("Aucun texte exploitable trouvé. Pour un PDF scanné, utilise un PDF avec texte sélectionnable ou colle le cours manuellement.");
-  $("#courseContent").value=text.slice(0,50000);
+  $("#courseContent").value=text.slice(0,500000);
   const title=file.name.replace(/\.[^.]+$/,"").slice(0,120);$("#courseForm [name=title]").value=title;
-  $("#kitText").value=text.slice(0,25000);$("#importStatus").textContent=`${file.name} importé : ${text.length.toLocaleString("fr-FR")} caractères extraits. Vérifie puis enregistre la leçon.`;
+  $("#kitText").value=text.slice(0,500000);$("#importStatus").textContent=`${file.name} importé : ${extractedLength.toLocaleString("fr-FR")} caractères extraits${extractedLength>500000?" (texte limité aux 500 000 premiers caractères)":""}. Vérifie puis enregistre la leçon.`;
   $("#kitStatus").textContent="Le cours importé est prêt pour la génération du kit IA.";
  }catch(err){status.textContent=err.message||"Impossible de lire ce fichier."}
 }
@@ -646,15 +676,21 @@ $("#importLesson").addEventListener("click",importLessonFile);
 async function generateAI(){
  const button=$("#aiGenerate"),status=$("#aiStatus"),course=$("#aiCourse").value.trim(),sid=$("#aiSubject").value;
  if(course.length<50){status.textContent="Ajoute un cours d'au moins 50 caractères.";return}
- if(course.length>25000){status.textContent="Le cours dépasse 25 000 caractères.";return}
+ if(course.length>500000){status.textContent="Le cours dépasse 500 000 caractères.";return}
  button.disabled=true;button.textContent="Génération en cours…";status.textContent="Transmission au générateur IA…";
  try{
-  const list=await requestAIQuiz(course,sid,$("#aiLevel").value,$("#aiDifficulty").value,Number($("#quizCount").value));
+  if(!sid)throw new Error("Crée d’abord une matière.");
+  const list=await requestAIQuiz(course,sid,$("#aiLevel").value,$("#aiDifficulty").value,Number($("#quizCount").value),(n,total)=>status.textContent=`Génération : partie ${n}/${total}…`);
   db.questions.push(...list);save();render();status.textContent=list.length+" questions ajoutées à la banque.";notify("Quiz IA généré.");startQuiz(list,sid);
  }catch(err){status.textContent=(err.message||"Erreur inconnue")+" Vérifie le service IA et réessaie."}
  finally{button.disabled=false;button.textContent="Générer un quiz avec l'IA"}
 }
 $("#aiGenerate").addEventListener("click",generateAI);
+document.addEventListener("submit",e=>{
+ if(["taskForm","courseForm","cardForm","questionForm","errorForm"].includes(e.target.id)&&!db.subjects.length){
+  e.preventDefault();notify("Crée d’abord une matière pour organiser tes révisions.");addSubject();
+ }
+},true);
 /* Initialisation */
 function init(){
  $("#taskForm [name=date]").value=today();$("#focusTimer").textContent=clock(focus.remaining);$("#focusCount").textContent=db.focusSessions;
