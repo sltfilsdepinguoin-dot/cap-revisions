@@ -129,6 +129,7 @@ button {
 }
 button:hover {filter:brightness(.96);transform:translateY(-1px)}
 button:active {transform:scale(.98)}
+button:disabled {opacity:.55;cursor:not-allowed;transform:none}
 button.secondary {background:#eff1ff;color:#5a70c9;box-shadow:none}
 button.secondary:hover {background:#e5e9ff}
 button.danger {background:#fff0f1;color:#d15e6b;box-shadow:none}
@@ -275,6 +276,105 @@ button.small {font-size:12px;padding:8px 11px}
 hr {border:0;border-top:1px solid var(--line);margin:18px 0}
 .hidden {display:none!important}
 footer {text-align:center;color:var(--muted);font-size:12px;padding:10px 15px 25px}
+
+/* Quiz IA */
+.ai-intro {
+  background:linear-gradient(120deg,#f0f2ff,#f9f1ff);
+  padding:14px;
+  border-radius:13px;
+  margin-bottom:15px;
+  font-size:13px;
+}
+.ai-status {
+  padding:12px;
+  border-radius:11px;
+  margin-top:12px;
+  font-size:13px;
+  display:none;
+}
+.ai-status.info {display:block;background:#eff1ff;color:#536dce}
+.ai-status.success {display:block;background:#edf9f4;color:#32846a}
+.ai-status.error {display:block;background:#fff0f1;color:#c34e5d}
+.quiz-card {
+  margin-top:17px;
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#fcfcff;
+}
+.quiz-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-bottom:14px;
+}
+.quiz-counter {
+  color:var(--blue-dark);
+  font-size:13px;
+  font-weight:800;
+}
+.quiz-question {
+  font-size:17px;
+  font-weight:800;
+  margin:10px 0 16px;
+  overflow-wrap:anywhere;
+}
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:8px 0;
+  padding:12px 14px;
+  background:white;
+  color:var(--text);
+  border:1px solid #e5e6f0;
+  font-weight:600;
+  white-space:normal;
+}
+.quiz-option:hover:not(:disabled) {
+  background:#f0f2ff;
+  border-color:var(--blue);
+}
+.quiz-option.correct {
+  background:#e6f6ef;
+  border-color:#68b99b;
+  color:#28795f;
+}
+.quiz-option.incorrect {
+  background:#fff0f1;
+  border-color:#e49aa4;
+  color:#b84e5a;
+}
+.quiz-explanation {
+  padding:13px;
+  border-radius:11px;
+  background:#f0f2ff;
+  font-size:13px;
+  margin-top:13px;
+  overflow-wrap:anywhere;
+}
+.quiz-actions {
+  display:flex;
+  gap:9px;
+  margin-top:15px;
+}
+.quiz-actions button {flex:1}
+.quiz-result {
+  text-align:center;
+  padding:20px 10px;
+}
+.quiz-result strong {
+  display:block;
+  font-size:34px;
+  color:var(--blue-dark);
+}
+.quiz-result p {color:var(--muted);font-size:14px}
+.ai-small {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:8px;
+}
 @media(max-width:700px) {
   header {padding:29px 16px 35px;border-radius:0 0 24px 24px}
   main {margin:18px auto;padding:0 12px 35px}
@@ -285,6 +385,7 @@ footer {text-align:center;color:var(--muted);font-size:12px;padding:10px 15px 25
   .task {align-items:flex-start;flex-wrap:wrap}
   .task-actions {margin-left:29px}
   .subject-row {grid-template-columns:1fr 115px}
+  .quiz-actions {flex-direction:column}
 }
 @media(max-width:380px) {
   .stat strong {font-size:23px}
@@ -363,6 +464,72 @@ footer {text-align:center;color:var(--muted);font-size:12px;padding:10px 15px 25
   </div>
   <div id="subjectLevels"></div>
   <p class="muted">Les matières difficiles recevront davantage de séances dans ton planning.</p>
+</section>
+
+<!-- Nouvelle fonctionnalité : quiz IA -->
+<section>
+  <div class="section-heading">
+    <div class="section-icon">🤖</div>
+    <h2>Créer un quiz avec l'IA</h2>
+  </div>
+
+  <div class="ai-intro">
+    Colle ton cours : l'intelligence artificielle va créer des questions à partir de son contenu. Tu pourras ensuite répondre au QCM et obtenir ta correction.
+  </div>
+
+  <label for="quizSubject">Matière</label>
+  <select id="quizSubject">
+    <option value="">Choisir une matière</option>
+  </select>
+
+  <label for="quizLevel">Niveau scolaire</label>
+  <select id="quizLevel">
+    <option value="Collège">Collège</option>
+    <option value="Seconde">Seconde</option>
+    <option value="Première">Première</option>
+    <option value="Terminale" selected>Terminale</option>
+    <option value="Études supérieures">Études supérieures</option>
+    <option value="Autre">Autre</option>
+  </select>
+
+  <label for="quizDifficulty">Difficulté du quiz</label>
+  <select id="quizDifficulty">
+    <option value="facile">Facile</option>
+    <option value="moyenne" selected>Moyenne</option>
+    <option value="difficile">Difficile</option>
+  </select>
+
+  <label for="quizCount">Nombre de questions</label>
+  <select id="quizCount">
+    <option value="5">5 questions</option>
+    <option value="10" selected>10 questions</option>
+    <option value="15">15 questions</option>
+    <option value="20">20 questions</option>
+  </select>
+
+  <label for="quizCourse">Contenu de ton cours</label>
+  <textarea id="quizCourse" maxlength="25000" style="min-height:190px" placeholder="Colle ici ton cours, tes notes ou une partie de ton chapitre..."></textarea>
+  <p class="ai-small"><span id="quizCharCount">0</span> / 25 000 caractères. Minimum : 50 caractères.</p>
+
+  <button id="generateQuiz" style="width:100%;margin-top:12px">✨ Générer mon quiz</button>
+  <div id="quizStatus" class="ai-status" role="status" aria-live="polite"></div>
+
+  <div id="quizArea" class="hidden">
+    <div class="quiz-card">
+      <div id="quizProgress" class="progress"><div id="quizProgressBar"></div></div>
+      <div class="quiz-top" style="margin-top:13px">
+        <span id="quizCounter" class="quiz-counter"></span>
+        <span id="quizScore" class="muted"></span>
+      </div>
+      <div id="quizQuestion" class="quiz-question"></div>
+      <div id="quizOptions"></div>
+      <div id="quizExplanation" class="quiz-explanation hidden"></div>
+      <div class="quiz-actions">
+        <button id="nextQuestion" class="hidden">Question suivante →</button>
+        <button id="restartQuiz" class="secondary hidden">Recommencer ce quiz</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -480,6 +647,7 @@ footer {text-align:center;color:var(--muted);font-size:12px;padding:10px 15px 25
 const TASK_KEY="cap-revisions-v1";
 const EXAM_KEY="cap-exam-date";
 const LEVEL_KEY="cap-revisions-difficulties-v1";
+const AI_ENDPOINT="https://cap-revisions-ai.sltfilsdepinguoin.workers.dev";
 const $=id=>document.getElementById(id);
 
 function readTasks(){
@@ -520,6 +688,7 @@ function saveLevels(){
   renderSubjects();
   renderSuggestions();
   renderSubjectStats();
+  renderQuizSubjects();
 }
 function getSubjects(){
   const names=new Set(Object.keys(levels));
@@ -608,6 +777,25 @@ function renderSuggestions(){
     option.value=name;
     list.append(option);
   });
+}
+
+function renderQuizSubjects(){
+  const select=$("quizSubject");
+  const previous=select.value;
+  select.innerHTML="";
+  const placeholder=document.createElement("option");
+  placeholder.value="";
+  placeholder.textContent="Choisir une matière";
+  select.append(placeholder);
+
+  getSubjects().forEach(name=>{
+    const option=document.createElement("option");
+    option.value=name;
+    option.textContent=name;
+    select.append(option);
+  });
+
+  if(getSubjects().includes(previous))select.value=previous;
 }
 
 $("addSubject").onclick=()=>{
@@ -780,6 +968,7 @@ function render(){
   renderSubjects();
   renderSuggestions();
   renderSubjectStats();
+  renderQuizSubjects();
 }
 
 $("previousWeek").onclick=()=>{
@@ -945,6 +1134,251 @@ $("removeFuturePlan").onclick=()=>{
   $("planMessage").className="message";
   $("planMessage").textContent=removed+" séance(s) automatiques à venir supprimées. Tes tâches manuelles et terminées sont conservées.";
 };
+
+/* Compteur de caractères du cours */
+$("quizCourse").addEventListener("input",()=>{
+  $("quizCharCount").textContent=$("quizCourse").value.length.toLocaleString("fr-FR");
+});
+
+/* Gestion du quiz généré par l'IA */
+let quizQuestions=[];
+let quizIndex=0;
+let quizScore=0;
+let quizAnswered=false;
+let quizFinished=false;
+
+function showQuizStatus(message,type){
+  const status=$("quizStatus");
+  status.textContent=message;
+  status.className="ai-status "+type;
+}
+
+function hideQuizStatus(){
+  $("quizStatus").textContent="";
+  $("quizStatus").className="ai-status";
+}
+
+function resetQuizDisplay(){
+  $("quizArea").classList.add("hidden");
+  $("quizQuestion").textContent="";
+  $("quizOptions").innerHTML="";
+  $("quizExplanation").textContent="";
+  $("quizExplanation").classList.add("hidden");
+  $("nextQuestion").classList.add("hidden");
+  $("restartQuiz").classList.add("hidden");
+}
+
+function validateQuizQuestions(data){
+  if(!data||!Array.isArray(data.questions)||data.questions.length===0){
+    throw new Error("L'IA n'a pas renvoyé de questions exploitables. Essaie avec un autre cours.");
+  }
+
+  const valid=data.questions.filter(q=>
+    q&&
+    typeof q.question==="string"&&
+    Array.isArray(q.options)&&
+    q.options.length===4&&
+    q.options.every(option=>typeof option==="string")&&
+    Number.isInteger(q.answerIndex)&&
+    q.answerIndex>=0&&
+    q.answerIndex<=3
+  );
+
+  if(valid.length===0){
+    throw new Error("Le format des questions générées est incorrect. Relance la génération.");
+  }
+
+  return valid;
+}
+
+async function generateQuiz(){
+  const subject=$("quizSubject").value;
+  const level=$("quizLevel").value;
+  const difficulty=$("quizDifficulty").value;
+  const count=Number($("quizCount").value);
+  const course=$("quizCourse").value.trim();
+  const button=$("generateQuiz");
+
+  if(!subject){
+    showQuizStatus("Choisis d'abord une matière.","error");
+    return;
+  }
+  if(course.length<50){
+    showQuizStatus("Ton cours est trop court. Colle au moins 50 caractères.","error");
+    return;
+  }
+  if(course.length>25000){
+    showQuizStatus("Ton cours dépasse la limite de 25 000 caractères.","error");
+    return;
+  }
+
+  resetQuizDisplay();
+  button.disabled=true;
+  button.textContent="Génération en cours...";
+  showQuizStatus("L'IA analyse ton cours et prépare les questions. Cela peut prendre quelques secondes.","info");
+
+  try{
+    const response=await fetch(AI_ENDPOINT+"/quiz",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        course,
+        subject,
+        level,
+        difficulty,
+        count
+      })
+    });
+
+    let data;
+    try{
+      data=await response.json();
+    }catch(error){
+      throw new Error("Le serveur a renvoyé une réponse illisible.");
+    }
+
+    if(!response.ok){
+      const serverMessage=data&&data.error?data.error:"Erreur du serveur ("+response.status+").";
+      throw new Error(serverMessage);
+    }
+
+    if(data&&data.success===false){
+      throw new Error(data.error||"La génération du quiz a échoué.");
+    }
+
+    quizQuestions=validateQuizQuestions(data);
+    quizIndex=0;
+    quizScore=0;
+    quizAnswered=false;
+    quizFinished=false;
+
+    hideQuizStatus();
+    $("quizArea").classList.remove("hidden");
+    displayQuizQuestion();
+    $("quizArea").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+    console.error("Erreur quiz IA :",error);
+    let message=error.message||"Une erreur inconnue est survenue.";
+
+    if(error instanceof TypeError){
+      message="Impossible de contacter le serveur. Vérifie ta connexion et l'adresse du Worker Cloudflare.";
+    }
+
+    showQuizStatus(message,"error");
+  }finally{
+    button.disabled=false;
+    button.textContent="✨ Générer mon quiz";
+  }
+}
+
+function displayQuizQuestion(){
+  const question=quizQuestions[quizIndex];
+  quizAnswered=false;
+
+  $("quizCounter").textContent="Question "+(quizIndex+1)+" / "+quizQuestions.length;
+  $("quizScore").textContent="Score : "+quizScore;
+  $("quizProgressBar").style.width=((quizIndex/quizQuestions.length)*100)+"%";
+  $("quizQuestion").textContent=question.question;
+  $("quizOptions").innerHTML="";
+  $("quizExplanation").textContent="";
+  $("quizExplanation").classList.add("hidden");
+  $("nextQuestion").classList.add("hidden");
+  $("restartQuiz").classList.add("hidden");
+
+  question.options.forEach((option,index)=>{
+    const button=document.createElement("button");
+    button.className="quiz-option";
+    button.textContent=String.fromCharCode(65+index)+". "+option;
+    button.addEventListener("click",()=>answerQuiz(index));
+    $("quizOptions").append(button);
+  });
+}
+
+function answerQuiz(selectedIndex){
+  if(quizAnswered||quizFinished)return;
+  quizAnswered=true;
+
+  const question=quizQuestions[quizIndex];
+  const buttons=[...$("quizOptions").querySelectorAll("button")];
+  const isCorrect=selectedIndex===question.answerIndex;
+
+  if(isCorrect)quizScore++;
+
+  buttons.forEach((button,index)=>{
+    button.disabled=true;
+    if(index===question.answerIndex){
+      button.classList.add("correct");
+    }else if(index===selectedIndex){
+      button.classList.add("incorrect");
+    }
+  });
+
+  const explanation=question.explanation||"Aucune explication n'a été fournie pour cette question.";
+  $("quizExplanation").textContent=(isCorrect?"Bonne réponse ! ":"Réponse incorrecte. ")+"Explication : "+explanation;
+  $("quizExplanation").classList.remove("hidden");
+  $("quizScore").textContent="Score : "+quizScore;
+  $("quizProgressBar").style.width=(((quizIndex+1)/quizQuestions.length)*100)+"%";
+
+  $("nextQuestion").textContent=quizIndex===quizQuestions.length-1?"Voir mon résultat":"Question suivante →";
+  $("nextQuestion").classList.remove("hidden");
+}
+
+function finishQuiz(){
+  quizFinished=true;
+  $("quizCounter").textContent="Quiz terminé";
+  $("quizScore").textContent="Résultat final";
+  $("quizProgressBar").style.width="100%";
+  $("quizQuestion").textContent="";
+  $("quizOptions").innerHTML="";
+  $("quizExplanation").classList.add("hidden");
+  $("nextQuestion").classList.add("hidden");
+
+  const percentage=Math.round((quizScore/quizQuestions.length)*100);
+  const result=document.createElement("div");
+  result.className="quiz-result";
+
+  const score=document.createElement("strong");
+  score.textContent=quizScore+" / "+quizQuestions.length;
+
+  const detail=document.createElement("p");
+  detail.textContent="Tu as obtenu "+percentage+" % de bonnes réponses.";
+
+  const assessment=document.createElement("p");
+  if(percentage===100){
+    assessment.textContent="Excellent : toutes les réponses sont correctes.";
+  }else if(percentage>=75){
+    assessment.textContent="Très bon résultat. Continue à réviser pour consolider tes connaissances.";
+  }else if(percentage>=50){
+    assessment.textContent="Résultat correct. Revois les erreurs pour progresser.";
+  }else{
+    assessment.textContent="Il reste des notions à travailler. Relis ton cours et réessaie.";
+  }
+
+  result.append(score,detail,assessment);
+  $("quizOptions").append(result);
+  $("restartQuiz").classList.remove("hidden");
+}
+
+$("generateQuiz").addEventListener("click",generateQuiz);
+
+$("nextQuestion").addEventListener("click",()=>{
+  if(!quizAnswered)return;
+  if(quizIndex>=quizQuestions.length-1){
+    finishQuiz();
+  }else{
+    quizIndex++;
+    displayQuizQuestion();
+  }
+});
+
+$("restartQuiz").addEventListener("click",()=>{
+  if(!quizQuestions.length)return;
+  quizIndex=0;
+  quizScore=0;
+  quizAnswered=false;
+  quizFinished=false;
+  displayQuizQuestion();
+});
 
 /* Exportation des données */
 $("export").onclick=()=>{
