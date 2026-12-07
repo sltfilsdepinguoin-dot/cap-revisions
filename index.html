@@ -1,841 +1,981 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#635bdb">
-<title>Cap Révisions — V6</title>
+<meta name="theme-color" content="#6259dc">
+<title>Cap Révisions — Réussir autrement</title>
 <style>
 :root{
- --primary:#635bdb;--primary2:#8179ed;--bg:#f5f6fb;--surface:#fff;
- --text:#25263a;--muted:#777b91;--border:#e9eaf2;--green:#16a477;
- --red:#e45d70;--orange:#e99a42;--shadow:0 8px 28px rgba(35,38,70,.06);
- --radius:17px
+ --primary:#6259dc;--primary-dark:#4e46bd;--bg:#f5f6fb;
+ --surface:#fff;--text:#25263a;--muted:#777b91;
+ --border:#e9eaf2;--green:#249d75;--red:#df5c68;
+ --orange:#e99b43;--blue:#438bdc;--shadow:0 8px 28px rgba(35,38,70,.06);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Arial,sans-serif}
-button,input,select,textarea{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .app{display:flex;min-height:100vh}
 .sidebar{width:245px;background:#fff;border-right:1px solid var(--border);padding:24px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20}
-.brand{font-size:23px;font-weight:850;letter-spacing:-1px;padding:8px 12px 25px;color:var(--primary)}
-.brand span{color:var(--text)}
-.nav-label{font-size:10px;font-weight:800;color:#a1a3b3;letter-spacing:1.3px;padding:15px 12px 8px}
-.nav-btn{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;color:#686b80;font-weight:650;font-size:13px;margin:2px 0;display:flex;gap:12px;align-items:center}
+.logo{font-size:22px;font-weight:850;letter-spacing:-1px;padding:8px 12px 25px;color:var(--primary)}
+.logo span{color:var(--text)}
+.nav-label{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#a0a2b3;padding:17px 12px 8px}
+.nav-btn{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#686b80;font-weight:650;font-size:13px;margin:2px 0;display:flex;gap:11px;align-items:center}
 .nav-btn:hover{background:#f5f4ff;color:var(--primary)}
 .nav-btn.active{background:#efeeff;color:var(--primary)}
-.nav-icon{width:20px;text-align:center;font-size:16px}
-.main{margin-left:245px;width:calc(100% - 245px);padding:30px 38px 70px;max-width:1600px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
-.topbar small{color:var(--muted)}
-.top-actions{display:flex;gap:9px;align-items:center}
-.avatar{width:38px;height:38px;border-radius:13px;background:#eeedff;color:var(--primary);display:grid;place-items:center;font-weight:800}
-h1{font-size:27px;margin:0 0 7px;letter-spacing:-.7px}
-h2{font-size:19px;margin:0 0 16px}
-h3{font-size:15px;margin:0 0 10px}
-p{line-height:1.55}
-.muted{color:var(--muted);font-size:13px}
-.page{display:none;animation:fade .2s ease}
-.page.active{display:block}
-@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
-.grid{display:grid;gap:17px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);min-width:0}
-.hero{background:linear-gradient(120deg,#625bd6,#8880ee);color:#fff;border:0;padding:27px 30px;margin-bottom:18px}
-.hero h1{font-size:25px}
-.hero p{color:#eeedff;margin-bottom:0}
-.stat{font-size:27px;font-weight:850;letter-spacing:-1px;margin:9px 0 2px}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:30px 36px 60px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;gap:15px}
+.topbar h1{font-size:25px;margin:0;letter-spacing:-.7px}
+.topbar p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.user-pill{background:#fff;border:1px solid var(--border);border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:17px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}
+.hero{background:linear-gradient(120deg,#6259dc,#8179ee);color:#fff;border:0;padding:27px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff12;right:-60px;top:-100px;pointer-events:none}
+.hero h2{font-size:23px;margin:0 0 9px}.hero p{font-size:13px;opacity:.9;max-width:600px;line-height:1.6;margin:0 0 19px}
+.hero .btn{background:#fff;color:var(--primary)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
+.section-head h2,.card h2{font-size:16px;margin:0;font-weight:800}
+.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.stat{font-size:27px;font-weight:850;letter-spacing:-1px;margin:10px 0 4px}
 .stat-label{font-size:12px;color:var(--muted)}
-.stat-icon{font-size:21px;margin-bottom:10px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 13px}
-.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13px;background:var(--primary);color:#fff;transition:.15s}
-.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
-.btn.secondary{background:#efeeff;color:var(--primary)}
-.btn.light{background:#f1f2f7;color:#51546b}
+.stat-icon{width:35px;height:35px;border-radius:11px;background:#f0efff;color:var(--primary);display:grid;place-items:center;font-size:17px}
+.progress{height:8px;background:#eeeef5;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress>span{display:block;height:100%;background:var(--primary);border-radius:20px;transition:width .25s}
+.btn{border:0;background:var(--primary);color:#fff;padding:10px 15px;border-radius:9px;font-weight:750;font-size:12px}
+.btn:hover{background:var(--primary-dark)}
+.btn.secondary{background:#f0efff;color:var(--primary)}
+.btn.light{background:#f3f4f8;color:#55596d}
 .btn.danger{background:#fff0f1;color:var(--red)}
-.btn.success{background:#e8f8f2;color:#13845f}
-.btn.small{padding:7px 10px;font-size:12px}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);outline:none;font-size:13px}
-input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #635bdb18}
-textarea{min-height:110px;resize:vertical}
-label{font-size:12px;font-weight:700;display:block;margin:12px 0 6px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
-.progress{height:8px;background:#eeeef5;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;background:var(--primary);border-radius:20px;transition:width .3s}
-.progress.green span{background:var(--green)}
-.item{padding:13px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.item:last-child{border-bottom:0}
-.item-main{min-width:0;flex:1}
-.item-title{font-size:13px;font-weight:750;overflow-wrap:anywhere}
-.item-sub{font-size:11px;color:var(--muted);margin-top:4px}
-.pill{display:inline-block;font-size:10px;font-weight:750;padding:5px 8px;border-radius:20px;background:#f0efff;color:var(--primary)}
-.pill.green{background:#e8f8f2;color:#13845f}
-.pill.orange{background:#fff4e5;color:#b87925}
-.pill.red{background:#fff0f1;color:var(--red)}
-.empty{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}
-.empty strong{display:block;color:var(--text);margin-bottom:5px}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.two-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:17px}
-.choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--border);padding:13px;border-radius:11px;margin:9px 0;font-size:13px}
-.choice:hover{border-color:var(--primary);background:#faf9ff}
-.choice.selected{border-color:var(--primary);background:#f0efff}
-.choice.correct{border-color:var(--green);background:#edfaf5}
-.choice.wrong{border-color:var(--red);background:#fff1f2}
-.question{font-size:17px;font-weight:750;line-height:1.5;margin:18px 0}
-.timer{font-size:52px;font-weight:850;letter-spacing:-2px;text-align:center;margin:15px 0}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
-.tab{padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--muted);font-size:12px;font-weight:700}
-.tab.active{background:#efeeff;color:var(--primary);border-color:#d9d6ff}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#25263a;color:white;padding:12px 18px;border-radius:11px;font-size:13px;z-index:100;box-shadow:var(--shadow);display:none;max-width:90vw}
-.mobile-head{display:none}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--border)}
-th{color:var(--muted);font-weight:700}
-.big-number{font-size:35px;font-weight:850;text-align:center;margin:10px}
-.modal-back{position:fixed;inset:0;background:#17172c88;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}
-.modal-back.open{display:flex}
-.modal{background:#fff;border-radius:18px;padding:24px;width:min(540px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0003}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.close{border:0;background:#f1f2f7;border-radius:9px;width:32px;height:32px;font-size:18px}
-.notice{background:#f2f1ff;border-radius:12px;padding:13px;color:#514bb6;font-size:12px;line-height:1.5}
-@media(max-width:1050px){.g4{grid-template-columns:repeat(2,1fr)}.main{padding:25px}}
-@media(max-width:760px){
- .sidebar{width:100%;height:65px;inset:auto 0 0 0;border-right:0;border-top:1px solid var(--border);padding:5px 6px;display:flex;overflow-x:auto;gap:3px}
- .brand,.nav-label{display:none}
- .nav-btn{min-width:65px;width:auto;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:7px 6px;margin:0;font-size:9px;text-align:center}
- .nav-icon{font-size:17px}
- .main{margin:0;width:100%;padding:20px 15px 90px}
- .topbar{margin-bottom:18px}
- .mobile-head{display:block}
- .g3,.g2,.g4,.two-col{grid-template-columns:1fr}
+.btn.success{background:#e8f7f1;color:var(--green)}
+.btn.small{padding:7px 10px;font-size:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}
+.field input,.field textarea,.field select,input,textarea,select{width:100%;border:1px solid var(--border);background:#fff;border-radius:9px;padding:11px 12px;color:var(--text);outline:none}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary)}
+.list{display:flex;flex-direction:column;gap:9px}
+.item{border:1px solid var(--border);border-radius:12px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.item-main{min-width:0}.item-title{font-size:13px;font-weight:800}.item-sub{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+.tag{display:inline-block;background:#f0efff;color:var(--primary);border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800}
+.tag.green{background:#e8f7f1;color:var(--green)}.tag.orange{background:#fff4e7;color:#bd7a25}.tag.red{background:#fff0f1;color:var(--red)}
+.empty{text-align:center;padding:27px 12px;color:var(--muted);font-size:12px;line-height:1.6}
+.empty strong{display:block;color:var(--text);font-size:14px;margin-bottom:5px}
+.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.task:last-child{border-bottom:0}
+.task input{width:17px;height:17px;accent-color:var(--primary)}
+.task.done .item-title{text-decoration:line-through;color:#999}
+.question{font-size:16px;font-weight:800;line-height:1.5;margin:15px 0}
+.answer{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--border);padding:12px;border-radius:10px;margin:8px 0;font-size:13px}
+.answer:hover{border-color:var(--primary);background:#f8f7ff}
+.answer.selected{border-color:var(--primary);background:#f0efff;color:var(--primary)}
+.answer.correct{border-color:var(--green);background:#e8f7f1}
+.answer.wrong{border-color:var(--red);background:#fff0f1}
+.timer{font-size:54px;font-weight:850;text-align:center;letter-spacing:-2px;margin:20px 0}
+.chart-bars{display:flex;gap:10px;align-items:end;height:145px;padding-top:15px}
+.bar-col{flex:1;text-align:center;min-width:0}
+.bar{background:#8279e8;border-radius:6px 6px 0 0;min-height:3px}
+.bar-label{font-size:10px;color:var(--muted);margin-top:7px}
+.toast{position:fixed;bottom:20px;right:20px;background:#25263a;color:white;padding:13px 17px;border-radius:10px;font-size:12px;z-index:100;box-shadow:var(--shadow);display:none;max-width:90vw}
+.mobile-menu{display:none}
+.footer-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}
+@media(max-width:1050px){
+ .main{padding:25px 22px}.span-3{grid-column:span 6}
+}
+@media(max-width:720px){
+ .sidebar{width:265px;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%;padding:20px 14px 45px}
+ .mobile-menu{display:inline-block}
+ .topbar h1{font-size:21px}
+ .span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
+ .span-3{grid-column:span 6}
+ .card{padding:16px}
  .hero{padding:22px}
- h1{font-size:23px}
- .card{padding:17px}
- .timer{font-size:44px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
- <div class="brand">Cap <span>Révisions.</span></div>
+<aside class="sidebar" id="sidebar">
+ <div class="logo">CAP <span>RÉVISIONS</span></div>
  <div class="nav-label">ESPACE PERSONNEL</div>
  <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Accueil</button>
- <button class="nav-btn" data-page="path"><span class="nav-icon">◈</span>Mon parcours</button>
- <button class="nav-btn" data-page="courses"><span class="nav-icon">▤</span>Cours</button>
- <button class="nav-btn" data-page="cards"><span class="nav-icon">▧</span>Fiches</button>
+ <button class="nav-btn" data-page="path"><span class="nav-icon">◎</span>Mon parcours</button>
+ <button class="nav-btn" data-page="courses"><span class="nav-icon">▤</span>Mes cours</button>
  <button class="nav-btn" data-page="planning"><span class="nav-icon">▦</span>Planning</button>
- <button class="nav-btn" data-page="homework"><span class="nav-icon">✓</span>Devoirs</button>
+ <button class="nav-btn" data-page="diagnostic"><span class="nav-icon">◈</span>Diagnostic</button>
  <div class="nav-label">APPRENTISSAGE</div>
- <button class="nav-btn" data-page="quiz"><span class="nav-icon">✳</span>Quiz</button>
- <button class="nav-btn" data-page="placement"><span class="nav-icon">◎</span>Positionnement</button>
- <button class="nav-btn" data-page="exams"><span class="nav-icon">▣</span>Examens</button>
- <button class="nav-btn" data-page="errors"><span class="nav-icon">↻</span>Carnet d'erreurs</button>
- <button class="nav-btn" data-page="flash"><span class="nav-icon">▱</span>Flashcards</button>
- <button class="nav-btn" data-page="oral"><span class="nav-icon">◉</span>Entraînement oral</button>
- <div class="nav-label">SUIVI</div>
- <button class="nav-btn" data-page="focus"><span class="nav-icon">◷</span>Concentration</button>
+ <button class="nav-btn" data-page="quiz"><span class="nav-icon">✎</span>Quiz IA</button>
+ <button class="nav-btn" data-page="flashcards"><span class="nav-icon">▣</span>Flashcards</button>
+ <button class="nav-btn" data-page="errors"><span class="nav-icon">⚑</span>Carnet d'erreurs</button>
+ <button class="nav-btn" data-page="exams"><span class="nav-icon">◷</span>Examens blancs</button>
+ <div class="nav-label">OUTILS</div>
+ <button class="nav-btn" data-page="focus"><span class="nav-icon">◉</span>Concentration</button>
  <button class="nav-btn" data-page="stats"><span class="nav-icon">▥</span>Statistiques</button>
  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Paramètres</button>
 </aside>
 
 <main class="main">
-<div class="topbar">
- <div><small id="todayLabel">Ton espace de révision</small><div class="mobile-head"><strong>Cap Révisions</strong></div></div>
- <div class="top-actions"><span class="pill" id="levelPill">Niveau 1</span><div class="avatar">CR</div></div>
-</div>
-
-<section class="page active" id="page-home">
- <div class="hero card">
-  <h1 id="greeting">Prêt à progresser ?</h1>
-  <p id="heroSubtitle">Chaque session te rapproche de tes objectifs.</p>
-  <div class="form-actions"><button class="btn" style="background:white;color:#5d55d0" data-go="path">Voir mon parcours</button><button class="btn" style="background:#ffffff25;color:white" data-go="focus">Lancer une session</button></div>
- </div>
- <div class="grid g4" id="homeStats"></div>
- <div class="two-col" style="margin-top:18px">
-  <div class="card"><div class="section-head" style="margin-top:0"><h2>Ta journée</h2><span class="pill" id="dailyCount">0 tâche</span></div><div id="todayTasks"></div></div>
-  <div class="card"><h2>Ton objectif quotidien</h2><div class="big-number" id="goalPercent">0%</div><div class="progress"><span id="goalBar" style="width:0%"></span></div><p class="muted" id="goalText">0 / 30 minutes</p><div class="section-head"><h3>À réviser en priorité</h3></div><div id="homePriority"></div></div>
- </div>
- <div class="section-head"><h2>Accès rapide</h2></div>
- <div class="grid g3">
-  <div class="card"><div class="stat-icon">▤</div><h3>Ajouter un cours</h3><p class="muted">Enregistre tes cours et tes notions.</p><button class="btn secondary small" data-go="courses">Ouvrir les cours</button></div>
-  <div class="card"><div class="stat-icon">✳</div><h3>Tester tes connaissances</h3><p class="muted">Entraîne-toi avec des questions.</p><button class="btn secondary small" data-go="quiz">Faire un quiz</button></div>
-  <div class="card"><div class="stat-icon">▱</div><h3>Mémoriser</h3><p class="muted">Révise tes flashcards programmées.</p><button class="btn secondary small" data-go="flash">Réviser maintenant</button></div>
- </div>
-</section>
-
-<section class="page" id="page-path">
- <h1>Mon parcours</h1><p class="muted">Un parcours construit à partir de tes cours et de tes résultats.</p>
- <div class="grid g3" id="pathStats" style="margin:18px 0"></div>
- <div class="card"><div class="section-head" style="margin-top:0"><h2>État de tes matières</h2><button class="btn small" data-go="placement">Faire le test initial</button></div><div id="subjectProgress"></div></div>
- <div class="card" style="margin-top:17px"><h2>Prochaines étapes recommandées</h2><div id="pathRecommendations"></div></div>
-</section>
-
-<section class="page" id="page-courses">
- <div class="section-head" style="margin-top:0"><div><h1>Mes cours</h1><p class="muted">Centralise tes matières et tes chapitres.</p></div><button class="btn" id="addCourse">+ Ajouter un cours</button></div>
- <div class="grid g3" id="courseList"></div>
-</section>
-
-<section class="page" id="page-cards">
- <div class="section-head" style="margin-top:0"><div><h1>Mes fiches</h1><p class="muted">Des synthèses pour retenir l'essentiel.</p></div><button class="btn" id="addNote">+ Nouvelle fiche</button></div>
- <div class="grid g2" id="noteList"></div>
-</section>
-
-<section class="page" id="page-planning">
- <div class="section-head" style="margin-top:0"><div><h1>Planning</h1><p class="muted">Organise tes prochaines sessions.</p></div><button class="btn" id="addTask">+ Ajouter une tâche</button></div>
- <div class="card"><div class="section-head" style="margin-top:0"><h2>À faire</h2><span class="pill" id="taskCount">0 tâches</span></div><div id="taskList"></div></div>
-</section>
-
-<section class="page" id="page-homework">
- <div class="section-head" style="margin-top:0"><div><h1>Devoirs</h1><p class="muted">Ne perds plus de vue tes échéances.</p></div><button class="btn" id="addHomework">+ Ajouter un devoir</button></div>
- <div class="grid g3" id="homeworkList"></div>
-</section>
-
-<section class="page" id="page-quiz">
- <h1>Quiz</h1><p class="muted">Teste tes connaissances et identifie tes lacunes.</p>
- <div class="grid g2" style="margin-top:18px">
-  <div class="card"><h2>Quiz à partir de tes cours</h2><p class="muted">Choisis un cours pour générer des questions avec ton assistant IA.</p>
-   <label>Cours</label><select id="quizCourse"></select>
-   <div class="form-row"><div><label>Nombre de questions</label><select id="quizCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div><div><label>Difficulté</label><select id="quizDifficulty"><option>Facile</option><option selected>Moyenne</option><option>Difficile</option></select></div></div>
-   <button class="btn" id="generateQuiz" style="margin-top:15px;width:100%">Générer le quiz IA</button><p class="muted" id="quizStatus"></p>
+ <header class="topbar">
+  <div>
+   <button class="btn light mobile-menu" data-action="menu">☰</button>
+   <h1 id="pageTitle">Tableau de bord</h1>
+   <p id="pageSubtitle">Ton espace de travail pour progresser efficacement.</p>
   </div>
-  <div class="card"><h2>Quiz manuel</h2><p class="muted">Crée un quiz rapide pour réviser une notion.</p>
-   <label>Question</label><input id="manualQuestion" placeholder="Écris ta question">
-   <label>Bonne réponse</label><input id="manualAnswer" placeholder="La réponse attendue">
-   <label>Autres réponses (séparées par ;)</label><input id="manualWrong" placeholder="Réponse 2; Réponse 3; Réponse 4">
-   <button class="btn secondary" id="addManualQuestion" style="margin-top:13px">Ajouter à mes questions</button>
+  <div class="user-pill" id="levelPill">Niveau 1 · 0 XP</div>
+ </header>
+
+ <section class="page active" id="page-home">
+  <div class="grid">
+   <div class="card hero span-12">
+    <h2 id="welcomeTitle">Prêt à progresser aujourd'hui ?</h2>
+    <p id="welcomeText">Chaque session compte. Suis ton parcours et avance étape par étape vers tes objectifs.</p>
+    <button class="btn" data-page="path">Voir mon parcours →</button>
+   </div>
+   <div class="card span-3"><div class="stat-icon">⚡</div><div class="stat" id="homeXp">0</div><div class="stat-label">XP accumulés</div></div>
+   <div class="card span-3"><div class="stat-icon">◷</div><div class="stat" id="homeMinutes">0 min</div><div class="stat-label">Temps de travail</div></div>
+   <div class="card span-3"><div class="stat-icon">✓</div><div class="stat" id="homeTasks">0</div><div class="stat-label">Missions terminées</div></div>
+   <div class="card span-3"><div class="stat-icon">▣</div><div class="stat" id="homeCards">0</div><div class="stat-label">Fiches à réviser</div></div>
+   <div class="card span-7">
+    <div class="section-head"><div><h2>Ta mission du jour</h2><p>Un objectif simple pour garder le rythme.</p></div><span class="tag" id="dailyProgress">0 / 3</span></div>
+    <div id="homeMission"></div>
+   </div>
+   <div class="card span-5">
+    <div class="section-head"><div><h2>Recommandation</h2><p>La prochaine action utile.</p></div></div>
+    <div id="recommendation"></div>
+   </div>
+   <div class="card span-6">
+    <div class="section-head"><h2>Mes matières</h2><button class="btn secondary small" data-page="courses">Gérer</button></div>
+    <div id="homeSubjects"></div>
+   </div>
+   <div class="card span-6">
+    <div class="section-head"><h2>Activité récente</h2><button class="btn secondary small" data-page="stats">Tout voir</button></div>
+    <div id="homeActivity"></div>
+   </div>
   </div>
- </div>
- <div class="card" style="margin-top:17px"><div class="section-head" style="margin-top:0"><h2>Questions enregistrées</h2><span class="pill" id="questionCount">0</span></div><div id="questionBank"></div></div>
- <div class="card" id="quizPlayer" style="display:none;margin-top:17px"></div>
-</section>
+ </section>
 
-<section class="page" id="page-placement">
- <h1>Test de positionnement</h1><p class="muted">Évalue ton niveau pour construire un parcours de révision plus pertinent.</p>
- <div class="card" style="margin-top:18px" id="placementIntro">
-  <h2>Comment ça fonctionne ?</h2><p class="muted">Choisis une matière et réponds à une série de questions. Ton résultat sera utilisé pour estimer ta maîtrise de cette matière. Tu peux refaire le test plus tard.</p>
-  <label>Matière</label><select id="placementSubject"></select>
-  <button class="btn" id="startPlacement" style="margin-top:14px">Commencer le test</button>
- </div>
- <div class="card" id="placementPlayer" style="display:none;margin-top:18px"></div>
- <div class="card" id="placementResult" style="display:none;margin-top:18px"></div>
-</section>
+ <section class="page" id="page-path">
+  <div class="grid">
+   <div class="card span-12">
+    <div class="section-head"><div><h2>Ton parcours personnalisé</h2><p>Les étapes à suivre pour construire une progression régulière.</p></div></div>
+    <div id="pathContent"></div>
+   </div>
+   <div class="card span-6"><h2>Priorités de révision</h2><div id="priorities" class="list" style="margin-top:14px"></div></div>
+   <div class="card span-6"><h2>Objectif d'examen</h2><div id="examCountdown" style="margin-top:14px"></div></div>
+  </div>
+ </section>
 
-<section class="page" id="page-exams">
- <h1>Mode examen</h1><p class="muted">Simule une épreuve chronométrée et mesure tes résultats.</p>
- <div class="grid g2" style="margin-top:18px">
-  <div class="card"><h2>Nouvel examen blanc</h2><label>Matière</label><select id="examSubject"></select><label>Durée</label><select id="examDuration"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option></select><label>Nombre de questions</label><select id="examCount"><option>5</option><option selected>10</option><option>15</option></select><button class="btn" id="startExam" style="margin-top:15px">Démarrer l'examen</button></div>
-  <div class="card"><h2>Historique</h2><div id="examHistory"></div></div>
- </div>
- <div class="card" id="examPlayer" style="display:none;margin-top:17px"></div>
-</section>
+ <section class="page" id="page-courses">
+  <div class="grid">
+   <div class="card span-5">
+    <h2>Ajouter un cours</h2>
+    <form id="courseForm">
+     <div class="field"><label>Matière</label><input name="subject" required placeholder="Ex : Histoire-Géographie"></div>
+     <div class="field"><label>Titre du chapitre</label><input name="title" required placeholder="Ex : La mondialisation"></div>
+     <div class="field"><label>Contenu du cours</label><textarea name="content" required placeholder="Colle ici ton cours..."></textarea></div>
+     <button class="btn" type="submit">Enregistrer le cours</button>
+    </form>
+   </div>
+   <div class="card span-7">
+    <div class="section-head"><h2>Bibliothèque de cours</h2><span class="tag" id="courseCount">0 cours</span></div>
+    <div id="courseList" class="list"></div>
+   </div>
+  </div>
+ </section>
 
-<section class="page" id="page-errors">
- <h1>Carnet d'erreurs</h1><p class="muted">Chaque erreur devient une occasion de progresser.</p>
- <div class="card" style="margin-top:18px"><div class="section-head" style="margin-top:0"><h2>Notions à retravailler</h2><span class="pill" id="errorCount">0 erreur</span></div><div id="errorList"></div></div>
-</section>
+ <section class="page" id="page-planning">
+  <div class="grid">
+   <div class="card span-5">
+    <h2>Créer une tâche</h2>
+    <form id="taskForm">
+     <div class="field"><label>Intitulé</label><input name="title" required placeholder="Ex : Réviser les définitions"></div>
+     <div class="field"><label>Matière</label><input name="subject" placeholder="Matière concernée"></div>
+     <div class="field"><label>Date</label><input name="date" type="date" required></div>
+     <div class="field"><label>Durée prévue (minutes)</label><input name="minutes" type="number" min="5" max="300" value="30"></div>
+     <button class="btn" type="submit">Ajouter au planning</button>
+    </form>
+   </div>
+   <div class="card span-7">
+    <div class="section-head"><h2>Mon planning</h2><button class="btn secondary small" data-action="generate-plan">Créer un planning automatique</button></div>
+    <div id="taskList" class="list"></div>
+   </div>
+  </div>
+ </section>
 
-<section class="page" id="page-flash">
- <div class="section-head" style="margin-top:0"><div><h1>Flashcards</h1><p class="muted">Mémorise avec des rappels espacés.</p></div><button class="btn" id="addFlash">+ Créer une carte</button></div>
- <div class="grid g2">
-  <div class="card"><h2>Session de révision</h2><div id="flashSession"></div></div>
-  <div class="card"><h2>Mes cartes</h2><div id="flashList"></div></div>
- </div>
-</section>
+ <section class="page" id="page-diagnostic">
+  <div class="grid">
+   <div class="card span-5">
+    <h2>Évalue tes connaissances</h2>
+    <p class="item-sub">Le diagnostic permet de repérer les chapitres que tu maîtrises et ceux qui nécessitent davantage de travail.</p>
+    <div class="field"><label>Matière</label><select id="diagnosticSubject"></select></div>
+    <div class="field"><label>Nombre de questions</label><select id="diagnosticCount"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option></select></div>
+    <button class="btn" data-action="start-diagnostic">Commencer le diagnostic</button>
+   </div>
+   <div class="card span-7"><h2>Résultats précédents</h2><div id="diagnosticHistory" class="list" style="margin-top:14px"></div></div>
+   <div class="card span-12" id="diagnosticPlay" style="display:none"></div>
+  </div>
+ </section>
 
-<section class="page" id="page-oral">
- <h1>Entraînement oral</h1><p class="muted">Entraîne-toi à expliquer une notion clairement.</p>
- <div class="card" style="margin-top:18px"><label>Choisir un cours</label><select id="oralCourse"></select><button class="btn" id="oralPrompt" style="margin-top:12px">Obtenir une consigne</button><div id="oralOutput" style="margin-top:18px"></div></div>
-</section>
+ <section class="page" id="page-quiz">
+  <div class="grid">
+   <div class="card span-5">
+    <h2>Générateur de quiz IA</h2>
+    <p class="item-sub">Génère des questions à partir de tes propres cours.</p>
+    <div class="field"><label>Choisir un cours</label><select id="quizCourse"></select></div>
+    <div class="field"><label>Difficulté</label><select id="quizDifficulty"><option>Facile</option><option selected>Intermédiaire</option><option>Difficile</option></select></div>
+    <div class="field"><label>Nombre de questions</label><select id="quizCount"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select></div>
+    <button class="btn" data-action="generate-quiz" id="generateQuizBtn">Générer mon quiz</button>
+    <p class="footer-note">La génération nécessite que le service IA associé soit disponible. Le diagnostic manuel reste utilisable indépendamment.</p>
+   </div>
+   <div class="card span-7"><h2>Derniers résultats</h2><div id="quizHistory" class="list" style="margin-top:14px"></div></div>
+   <div class="card span-12" id="quizPlay" style="display:none"></div>
+  </div>
+ </section>
 
-<section class="page" id="page-focus">
- <h1>Concentration</h1><p class="muted">Travaille sans distraction pendant une durée définie.</p>
- <div class="card" style="max-width:650px;margin:22px auto;text-align:center">
-  <h2>Session de travail</h2><label style="text-align:left">Matière travaillée</label><select id="focusSubject"></select>
-  <div class="tabs" style="justify-content:center;margin-top:18px"><button class="tab active" data-minutes="25">25 min</button><button class="tab" data-minutes="45">45 min</button><button class="tab" data-minutes="60">60 min</button></div>
-  <div class="timer" id="timerDisplay">25:00</div><p class="muted" id="timerStatus">Prêt à commencer</p>
-  <div class="form-actions" style="justify-content:center"><button class="btn" id="timerStart">Démarrer</button><button class="btn light" id="timerPause" disabled>Pause</button><button class="btn danger" id="timerStop">Arrêter</button></div>
- </div>
-</section>
+ <section class="page" id="page-flashcards">
+  <div class="grid">
+   <div class="card span-5">
+    <h2>Créer une flashcard</h2>
+    <form id="cardForm">
+     <div class="field"><label>Matière</label><input name="subject" required placeholder="Ex : Philosophie"></div>
+     <div class="field"><label>Question / Recto</label><textarea name="front" required placeholder="Quelle est la définition de... ?"></textarea></div>
+     <div class="field"><label>Réponse / Verso</label><textarea name="back" required placeholder="La réponse est..."></textarea></div>
+     <button class="btn" type="submit">Créer la fiche</button>
+    </form>
+   </div>
+   <div class="card span-7">
+    <div class="section-head"><h2>Mes flashcards</h2><span class="tag" id="cardCount">0 fiches</span></div>
+    <div id="cardList" class="list"></div>
+   </div>
+   <div class="card span-12" id="reviewBox"></div>
+  </div>
+ </section>
 
-<section class="page" id="page-stats">
- <h1>Statistiques</h1><p class="muted">Analyse tes efforts et tes progrès.</p>
- <div class="grid g4" id="statsOverview" style="margin:18px 0"></div>
- <div class="grid g2"><div class="card"><h2>Temps par matière</h2><div id="timeBySubject"></div></div><div class="card"><h2>Résultats des évaluations</h2><div id="scoreHistory"></div></div></div>
-</section>
+ <section class="page" id="page-errors">
+  <div class="card">
+   <div class="section-head"><div><h2>Carnet d'erreurs</h2><p>Les notions à retravailler après les quiz et diagnostics.</p></div><span class="tag red" id="errorCount">0 erreurs</span></div>
+   <div id="errorList" class="list"></div>
+  </div>
+ </section>
 
-<section class="page" id="page-settings">
- <h1>Paramètres</h1><p class="muted">Personnalise ton espace et gère tes données.</p>
- <div class="grid g2" style="margin-top:18px">
-  <div class="card"><h2>Mes objectifs</h2><label>Date de l'examen</label><input type="date" id="examDate"><label>Objectif quotidien (minutes)</label><input type="number" id="dailyGoal" min="5" max="600"><label>Prénom ou pseudo</label><input id="userName" placeholder="Ton prénom"><button class="btn" id="saveSettings" style="margin-top:15px">Enregistrer</button></div>
-  <div class="card"><h2>Sauvegarde des données</h2><p class="muted">Télécharge une copie de tes cours, fiches, résultats et progression.</p><button class="btn secondary" id="exportData">Exporter mes données</button><label>Restaurer une sauvegarde JSON</label><input type="file" id="importFile" accept=".json,application/json"><p class="muted">La restauration remplace les données actuelles. Fais un export avant si nécessaire.</p></div>
- </div>
- <div class="card" style="margin-top:17px"><h2>Connexion au générateur IA</h2><p class="muted">Le générateur utilise ton Worker Cloudflare déjà configuré.</p><div class="notice">Adresse configurée : cap-revisions-ai.sltfilsdepinguoin.workers.dev. Si le service IA est indisponible, les quiz manuels restent utilisables.</div><button class="btn light small" id="testWorker" style="margin-top:12px">Tester la connexion</button><p id="workerStatus" class="muted"></p></div>
- </div>
-</section>
+ <section class="page" id="page-exams">
+  <div class="grid">
+   <div class="card span-5">
+    <h2>Préparer un examen blanc</h2>
+    <p class="item-sub">Utilise tes cours pour générer un sujet d'entraînement chronométré.</p>
+    <div class="field"><label>Cours à utiliser</label><select id="examCourse"></select></div>
+    <div class="field"><label>Durée</label><select id="examDuration"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 heure</option></select></div>
+    <button class="btn" data-action="start-exam">Générer le sujet</button>
+   </div>
+   <div class="card span-7"><h2>Historique des examens</h2><div id="examHistory" class="list" style="margin-top:14px"></div></div>
+   <div class="card span-12" id="examPlay" style="display:none"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-focus">
+  <div class="grid">
+   <div class="card span-6">
+    <h2>Session de concentration</h2>
+    <p class="item-sub">Travaille sans distraction pendant une durée définie.</p>
+    <div class="field"><label>Durée de travail</label><select id="focusDuration"><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="40">40 minutes</option><option value="50">50 minutes</option></select></div>
+    <div class="timer" id="timerDisplay">25:00</div>
+    <div class="actions" style="justify-content:center">
+     <button class="btn" data-action="timer-start">Démarrer</button>
+     <button class="btn secondary" data-action="timer-pause">Pause</button>
+     <button class="btn light" data-action="timer-reset">Réinitialiser</button>
+    </div>
+   </div>
+   <div class="card span-6">
+    <h2>Conseil de travail</h2>
+    <p style="font-size:13px;line-height:1.7;color:var(--muted)">Choisis un objectif précis avant de commencer. Par exemple : comprendre un chapitre, mémoriser dix définitions ou refaire un exercice difficile.</p>
+    <div class="tag green">Méthode recommandée</div>
+    <p style="font-size:13px;line-height:1.7">Après chaque session, prends quelques minutes pour vérifier ce que tu as réellement retenu sans regarder ton cours.</p>
+    <div class="stat" id="focusTotal">0 min</div><div class="stat-label">Temps total enregistré</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="page-stats">
+  <div class="grid">
+   <div class="card span-3"><div class="stat" id="statXp">0</div><div class="stat-label">XP gagnés</div></div>
+   <div class="card span-3"><div class="stat" id="statMinutes">0</div><div class="stat-label">Minutes travaillées</div></div>
+   <div class="card span-3"><div class="stat" id="statQuizzes">0</div><div class="stat-label">Évaluations réalisées</div></div>
+   <div class="card span-3"><div class="stat" id="statAccuracy">—</div><div class="stat-label">Réussite moyenne</div></div>
+   <div class="card span-7"><h2>Activité des 7 derniers jours</h2><div id="weeklyChart" class="chart-bars"></div></div>
+   <div class="card span-5"><h2>Progression par matière</h2><div id="subjectStats" class="list" style="margin-top:15px"></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-settings">
+  <div class="grid">
+   <div class="card span-6">
+    <h2>Objectifs personnels</h2>
+    <div class="field"><label>Date de ton examen</label><input type="date" id="settingExamDate"></div>
+    <div class="field"><label>Objectif quotidien (minutes)</label><input type="number" min="10" max="600" id="settingGoal"></div>
+    <button class="btn" data-action="save-settings">Enregistrer les paramètres</button>
+   </div>
+   <div class="card span-6">
+    <h2>Sauvegarde des données</h2>
+    <p class="item-sub">Conserve une copie de tes cours, fiches, résultats et paramètres.</p>
+    <div class="actions" style="margin-top:18px">
+     <button class="btn" data-action="export">Exporter mes données</button>
+     <button class="btn secondary" data-action="import">Importer une sauvegarde</button>
+     <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="footer-note">La sauvegarde automatique est effectuée sur cet appareil. Exporte régulièrement tes données pour éviter de les perdre.</p>
+   </div>
+   <div class="card span-12">
+    <h2>À propos de Cap Révisions</h2>
+    <p class="item-sub">Une plateforme de travail personnel pour organiser tes révisions, apprendre activement et suivre tes progrès.</p>
+    <div class="tag green">Version 6.0</div>
+   </div>
+  </div>
+ </section>
 </main>
-</div>
-
-<div class="modal-back" id="modal">
- <div class="modal"><div class="modal-head"><h2 id="modalTitle">Ajouter</h2><button class="close" id="modalClose">×</button></div><div id="modalBody"></div></div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-(function(){
 "use strict";
-const $=id=>document.getElementById(id);
-const STORE="cap-revisions-v6";
-const OLD_KEYS=["cap-revisions-v5","cap-revisions-v1","cap-revisions-courses-v1","cap-revisions-flashcards-v1","cap-revisions-difficulties-v1","cap-revisions-study-sessions-v1","cap-revisions-quiz-results-v1","cap-revisions-errors-v3","cap-revisions-exams-v3"];
-const today=()=>new Date().toISOString().slice(0,10);
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeParse=s=>{try{return JSON.parse(s)}catch(e){return null}};
-const defaults=()=>({
- version:6,name:"",examDate:"",goal:30,xp:0,
- courses:[],notes:[],tasks:[],homeworks:[],questions:[],flashcards:[],
- errors:[],sessions:[],scores:[],exams:[],assessments:{},activePage:"home"
-});
-let data=loadData();
-let currentQuiz=null,placement=null,exam=null,flashCurrent=null;
-let timerInterval=null,timerRemaining=1500,timerInitial=1500,timerRunning=false;
-let selectedMinutes=25;
 
+/* CAP RÉVISIONS V6 — stockage, navigation et interactions */
+const KEY="cap-revisions-v6";
+const WORKER="https://cap-revisions-ai.sltfilsdepinguoin.workers.dev";
+
+const defaults={
+ courses:[],tasks:[],cards:[],errors:[],sessions:[],results:[],exams:[],
+ xp:0,goal:45,examDate:"",daily:{},lastActive:""
+};
+
+function safeParse(value,fallback){
+ try{return value?JSON.parse(value):fallback}catch(e){return fallback}
+}
 function loadData(){
- let d=safeParse(localStorage.getItem(STORE));
- if(d&&d.version===6)return normalize(d);
- let n=defaults();
- // Migration prudente des structures précédentes.
- for(const key of OLD_KEYS){
-  const old=safeParse(localStorage.getItem(key));
-  if(!old)continue;
-  if(Array.isArray(old)){
-   if(key.includes("courses"))n.courses=old;
-   if(key.includes("flashcards"))n.flashcards=old;
-   if(key.includes("study-sessions"))n.sessions=old;
-   if(key.includes("quiz-results"))n.scores=old;
-   if(key.includes("difficulties"))n.assessments=old;
-   if(key.includes("errors"))n.errors=old;
-   if(key.includes("exams"))n.exams=old;
-   continue;
-  }
-  if(typeof old==="object"){
-   n.name=old.name||old.userName||n.name;
-   n.examDate=old.examDate||n.examDate;
-   n.goal=Number(old.goal||old.dailyGoal)||n.goal;
-   n.xp=Number(old.xp)||n.xp;
-   for(const k of ["courses","notes","tasks","homeworks","questions","flashcards","errors","sessions","scores","exams"])
-    if(Array.isArray(old[k])&&old[k].length)n[k]=old[k];
-   if(old.assessments&&typeof old.assessments==="object")n.assessments=old.assessments;
-   if(old.settings){n.name=old.settings.name||n.name;n.goal=Number(old.settings.goal)||n.goal;n.examDate=old.settings.examDate||n.examDate}
-  }
+ const current=safeParse(localStorage.getItem(KEY),null);
+ if(current && typeof current==="object") return {...defaults,...current};
+ const old=safeParse(localStorage.getItem("cap-revisions-v5"),null);
+ if(old && typeof old==="object"){
+  const migrated={...defaults};
+  migrated.courses=Array.isArray(old.courses)?old.courses:[];
+  migrated.tasks=Array.isArray(old.tasks)?old.tasks:[];
+  migrated.cards=Array.isArray(old.cards)?old.cards:[];
+  migrated.errors=Array.isArray(old.errors)?old.errors:[];
+  migrated.sessions=Array.isArray(old.sessions)?old.sessions:[];
+  migrated.results=Array.isArray(old.results)?old.results:[];
+  migrated.exams=Array.isArray(old.exams)?old.exams:[];
+  migrated.xp=Number(old.xp)||0;
+  migrated.goal=Number(old.goal)||45;
+  migrated.examDate=old.examDate||"";
+  return migrated;
  }
- const date=localStorage.getItem("cap-exam-date");if(date)n.examDate=date;
- n.activePage=localStorage.getItem("cap-revisions-active-tab")||"home";
- return normalize(n);
+ return {...defaults};
 }
-function normalize(d){
- const n=defaults();
- Object.keys(n).forEach(k=>{if(d[k]!==undefined)n[k]=d[k]});
- ["courses","notes","tasks","homeworks","questions","flashcards","errors","sessions","scores","exams"].forEach(k=>{if(!Array.isArray(n[k]))n[k]=[]});
- if(!n.assessments||typeof n.assessments!=="object")n.assessments={};
- n.goal=Math.max(5,Math.min(600,Number(n.goal)||30));n.xp=Math.max(0,Number(n.xp)||0);
- return n;
-}
+let db=loadData();
+let currentPage="home";
+let activeQuiz=null;
+let activeExam=null;
+let diagnosticState=null;
+let timerInterval=null;
+let timerRemaining=25*60;
+let timerRunning=false;
+let reviewIndex=0;
+let reviewCards=[];
+let reviewFlipped=false;
+
 function save(){
- try{localStorage.setItem(STORE,JSON.stringify(data));localStorage.setItem("cap-exam-date",data.examDate||"")}
- catch(e){toast("Sauvegarde impossible : espace de stockage insuffisant")}
+ try{localStorage.setItem(KEY,JSON.stringify(db))}
+ catch(e){notify("Impossible de sauvegarder : espace de stockage insuffisant.")}
 }
-function toast(msg){
- const el=$("toast");el.textContent=msg;el.style.display="block";
- clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",2600);
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmtDate(d){
+ if(!d)return "Date non définie";
+ const x=new Date(d+"T12:00:00");
+ return isNaN(x)?"Date non définie":x.toLocaleDateString("fr-FR");
+}
+function notify(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.style.display="block";
+ clearTimeout(notify.timeout);
+ notify.timeout=setTimeout(()=>t.style.display="none",2800);
+}
+function byId(id){return document.getElementById(id)}
+function setText(id,value){const e=byId(id);if(e)e.textContent=value}
+function safeArray(a){return Array.isArray(a)?a:[]}
+function subjectNames(){
+ return [...new Set(db.courses.map(c=>c.subject).filter(Boolean))].sort();
+}
+function xpLevel(){return Math.floor(Math.max(0,db.xp)/250)+1}
+function xpForNext(){return Math.max(0,250-(db.xp%250))}
+function addXP(n,reason){
+ db.xp=Math.max(0,Number(db.xp)||0)+n;
+ save();notify("+"+n+" XP · "+reason);renderAll();
+}
+function getDailyTasks(){
+ const key=today();
+ if(!db.daily[key]) db.daily[key]={completed:[]};
+ return db.daily[key];
+}
+function completedToday(){return getDailyTasks().completed.length}
+function allMinutes(){return db.sessions.reduce((s,x)=>s+(Number(x.minutes)||0),0)}
+function avgScore(){
+ const scores=db.results.map(r=>Number(r.score)).filter(Number.isFinite);
+ return scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
+}
+function subjectScore(subject){
+ const scores=db.results.filter(r=>r.subject===subject).map(r=>Number(r.score)).filter(Number.isFinite);
+ return scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
+}
+function getPriority(c){
+ const score=subjectScore(c.subject);
+ if(score===null)return 1;
+ return Math.max(.1,(100-score)/100);
+}
+function pageNames(){
+ return {
+ home:["Tableau de bord","Ton espace de travail pour progresser efficacement."],
+ path:["Mon parcours","Les prochaines étapes de ta progression."],
+ courses:["Mes cours","Centralise tes chapitres et tes supports."],
+ planning:["Planning","Organise tes séances de travail."],
+ diagnostic:["Diagnostic","Identifie tes points forts et tes lacunes."],
+ quiz:["Quiz IA","Teste tes connaissances à partir de tes cours."],
+ flashcards:["Flashcards","Mémorise grâce à la répétition espacée."],
+ errors:["Carnet d'erreurs","Transforme tes erreurs en axes de progression."],
+ exams:["Examens blancs","Entraîne-toi dans des conditions chronométrées."],
+ focus:["Concentration","Travaille avec des sessions structurées."],
+ stats:["Statistiques","Mesure ton travail et tes progrès."],
+ settings:["Paramètres","Gère tes objectifs et tes sauvegardes."]
+ };
 }
 function go(page){
- if(!$("page-"+page))page="home";
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
- $("page-"+page).classList.add("active");data.activePage=page;
- localStorage.setItem("cap-revisions-active-tab",page);save();
- renderPage(page);window.scrollTo({top:0,behavior:"smooth"});
+ if(!byId("page-"+page))return;
+ currentPage=page;
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const meta=pageNames()[page]||["Cap Révisions",""];
+ setText("pageTitle",meta[0]);setText("pageSubtitle",meta[1]);
+ byId("sidebar").classList.remove("open");
+ localStorage.setItem("cap-revisions-active-tab",page);
+ renderAll();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function openModal(title,html,callback){
- $("modalTitle").textContent=title;$("modalBody").innerHTML=html;
- $("modal").classList.add("open");modalCallback=callback||null;
-}
-let modalCallback=null;
-function closeModal(){$("modal").classList.remove("open");modalCallback=null}
-function xp(amount){data.xp+=amount;save();renderTop()}
-function level(){return Math.floor(data.xp/100)+1}
-function renderTop(){
- $("levelPill").textContent="Niveau "+level()+" · "+data.xp+" XP";
- const h=new Date().getHours();
- $("greeting").textContent=(data.name?"Bonjour "+data.name:"Prêt à progresser ?")+(h<12?"":"");
- $("todayLabel").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
-}
-function subjectNames(){
- return [...new Set(data.courses.map(c=>c.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
-}
-function fillSelect(id,includeAll){
- const el=$(id);if(!el)return;
- const old=el.value;
- const names=subjectNames();
- el.innerHTML=(includeAll?'<option value="">Toutes les matières</option>':"")+
-  names.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
- if(names.includes(old))el.value=old;
-}
-function addSession(subject,minutes){
- data.sessions.push({id:uid(),subject:subject||"Non précisée",minutes,date:today(),created:Date.now()});
- save();
-}
-function dueCards(){return data.flashcards.filter(c=>!c.nextReview||c.nextReview<=today())}
-function mastery(subject){
- const a=data.assessments[subject];
- if(a&&Number.isFinite(Number(a.score)))return Math.max(0,Math.min(100,Number(a.score)));
- const relevant=data.scores.filter(s=>s.subject===subject&&Number.isFinite(Number(s.percent)));
- if(!relevant.length)return null;
- return Math.round(relevant.reduce((sum,s)=>sum+Number(s.percent),0)/relevant.length);
-}
-function prioritySubjects(){
- return subjectNames().map(subject=>({subject,score:mastery(subject)}))
- .sort((a,b)=>(a.score===null?-1:a.score)-(b.score===null?-1:b.score));
+function renderSelects(){
+ const options=db.courses.map(c=>`<option value="${esc(c.id)}">${esc(c.subject)} — ${esc(c.title)}</option>`).join("");
+ ["quizCourse","examCourse"].forEach(id=>{
+  const el=byId(id);if(!el)return;
+  const previous=el.value;
+  el.innerHTML=options||'<option value="">Ajoute d’abord un cours</option>';
+  if([...el.options].some(o=>o.value===previous))el.value=previous;
+ });
+ const sub=byId("diagnosticSubject");
+ if(sub){
+  const subjects=subjectNames();
+  sub.innerHTML=subjects.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")||'<option value="">Aucune matière</option>';
+ }
 }
 function renderHome(){
- const minutes=data.sessions.filter(s=>s.date===today()).reduce((a,s)=>a+(Number(s.minutes)||0),0);
- const tasks=data.tasks.filter(t=>t.date===today()&&!t.done);
- const due=dueCards().length;
- $("homeStats").innerHTML=[
-  ["◷",minutes+" min","Temps aujourd'hui"],["▤",data.courses.length,"Cours enregistrés"],
-  ["▱",due,"Flashcards à revoir"],["✳",data.scores.length,"Évaluations réalisées"]
- ].map(x=>`<div class="card"><div class="stat-icon">${x[0]}</div><div class="stat">${x[1]}</div><div class="stat-label">${x[2]}</div></div>`).join("");
- const pct=Math.min(100,Math.round(minutes/data.goal*100));
- $("goalPercent").textContent=pct+"%";$("goalBar").style.width=pct+"%";
- $("goalText").textContent=minutes+" / "+data.goal+" minutes aujourd'hui";
- $("todayTasks").innerHTML=tasks.length?tasks.map(t=>`<div class="item"><div class="item-main"><div class="item-title">${esc(t.title)}</div><div class="item-sub">${esc(t.subject||"Sans matière")}</div></div><button class="btn success small" data-action="done-task" data-id="${esc(t.id)}">Terminer</button></div>`).join(""):'<div class="empty"><strong>Aucune tâche prévue aujourd’hui</strong>Ajoute une tâche à ton planning pour organiser ta journée.</div>';
- $("dailyCount").textContent=tasks.length+" tâche(s)";
- const p=prioritySubjects().slice(0,3);
- $("homePriority").innerHTML=p.length?p.map(x=>`<div class="item"><div class="item-main"><div class="item-title">${esc(x.subject)}</div><div class="item-sub">${x.score===null?"Pas encore évaluée":"Maîtrise évaluée : "+x.score+"%"}</div></div><button class="btn secondary small" data-action="subject-test" data-subject="${esc(x.subject)}">Évaluer</button></div>`).join(""):'<div class="empty">Ajoute un cours pour commencer ton parcours.</div>';
+ const xp=db.xp||0;
+ setText("homeXp",xp);setText("homeMinutes",allMinutes()+" min");
+ setText("homeTasks",db.tasks.filter(t=>t.done).length);
+ const due=db.cards.filter(c=>!c.nextReview||c.nextReview<=today()).length;
+ setText("homeCards",due);
+ setText("levelPill","Niveau "+xpLevel()+" · "+xp+" XP");
+ const missions=[
+  {id:"review",title:"Réviser 5 flashcards",sub:"Entretiens ta mémoire active."},
+  {id:"focus",title:"Faire une session de concentration",sub:"Travaille sur une seule priorité."},
+  {id:"test",title:"Tester tes connaissances",sub:"Un quiz ou un diagnostic."}
+ ];
+ const completed=getDailyTasks().completed;
+ setText("dailyProgress",completed.length+" / 3");
+ byId("homeMission").innerHTML=missions.map(m=>`
+  <div class="task ${completed.includes(m.id)?"done":""}">
+   <input type="checkbox" data-mission="${m.id}" ${completed.includes(m.id)?"checked":""}>
+   <div class="item-main"><div class="item-title">${esc(m.title)}</div><div class="item-sub">${esc(m.sub)}</div></div>
+  </div>`).join("");
+ const rec=db.courses.length===0?
+  ["Ajoute ton premier cours","Commence par enregistrer un chapitre pour utiliser les outils de révision.","courses"]:
+  due>0?["Révise tes flashcards",due+" fiche(s) sont à revoir aujourd'hui.","flashcards"]:
+  db.errors.length?["Retravaille tes erreurs",db.errors.length+" notion(s) restent à consolider.","errors"]:
+  ["Évalue ton niveau","Fais un diagnostic pour identifier tes priorités.","diagnostic"];
+ byId("recommendation").innerHTML=`<div class="item-title">${esc(rec[0])}</div><p class="item-sub">${esc(rec[1])}</p><button class="btn secondary small" data-page="${rec[2]}">Commencer →</button>`;
+ const subjects=subjectNames();
+ byId("homeSubjects").innerHTML=subjects.length?subjects.slice(0,5).map(s=>{
+  const score=subjectScore(s);
+  return `<div style="margin:12px 0"><div class="section-head"><span class="item-title">${esc(s)}</span><span class="tag">${score===null?"Non évalué":score+"%"}</span></div><div class="progress"><span style="width:${score??0}%"></span></div></div>`;
+ }).join(""):'<div class="empty"><strong>Aucune matière pour le moment</strong>Ajoute un cours pour commencer.</div>';
+ const recent=[...db.sessions].reverse().slice(0,4);
+ byId("homeActivity").innerHTML=recent.length?recent.map(s=>`<div class="item"><div class="item-main"><div class="item-title">Session de concentration</div><div class="item-sub">${fmtDate(s.date)} · ${Number(s.minutes)||0} minutes</div></div><span class="tag green">Terminée</span></div>`).join(""):'<div class="empty">Tes activités apparaîtront ici.</div>';
 }
 function renderPath(){
- const subjects=prioritySubjects(),evaluated=subjects.filter(x=>x.score!==null);
- const avg=evaluated.length?Math.round(evaluated.reduce((a,x)=>a+x.score,0)/evaluated.length):null;
- $("pathStats").innerHTML=[
-  ["Matières",subjects.length],["Matières évaluées",evaluated.length],["Maîtrise moyenne",avg===null?"—":avg+"%"]
- ].map(x=>`<div class="card"><div class="stat-label">${x[0]}</div><div class="stat">${x[1]}</div></div>`).join("");
- $("subjectProgress").innerHTML=subjects.length?subjects.map(x=>`<div class="item"><div class="item-main"><div class="item-title">${esc(x.subject)}</div><div class="item-sub">${x.score===null?"Non évaluée":x.score+"% de maîtrise"}</div><div class="progress"><span style="width:${x.score===null?0:x.score}%"></span></div></div><button class="btn secondary small" data-action="subject-test" data-subject="${esc(x.subject)}">${x.score===null?"Évaluer":"Refaire"}</button></div>`).join(""):'<div class="empty">Aucune matière. Commence par ajouter un cours.</div>';
- const rec=[];
- if(!subjects.length)rec.push("Ajoute tes matières et tes cours.");
- subjects.filter(x=>x.score===null).forEach(x=>rec.push("Évalue tes connaissances en "+x.subject+"."));
- subjects.filter(x=>x.score!==null&&x.score<70).forEach(x=>rec.push("Revois les notions de "+x.subject+" et refais un quiz."));
- if(dueCards().length)rec.push("Révise tes "+dueCards().length+" flashcards arrivées à échéance.");
- if(data.errors.length)rec.push("Retravaille les "+data.errors.length+" erreurs de ton carnet.");
- $("pathRecommendations").innerHTML=rec.length?rec.map((x,i)=>`<div class="item"><span class="pill">${i+1}</span><div class="item-main item-title">${esc(x)}</div></div>`).join(""):'<div class="empty">Aucune priorité urgente. Continue tes révisions.</div>';
+ const subjects=subjectNames();
+ const evaluated=subjects.filter(s=>subjectScore(s)!==null).length;
+ const total=subjects.length;
+ const steps=[
+  ["1","Ajouter tes cours","Enregistre les chapitres que tu dois maîtriser.",db.courses.length>0,"courses"],
+  ["2","Faire un diagnostic","Évalue ton niveau dans tes matières.",db.results.length>0,"diagnostic"],
+  ["3","Réviser tes erreurs","Retravaille les notions que tu ne maîtrises pas.",db.errors.length===0&&db.results.length>0,"errors"],
+  ["4","T'entraîner régulièrement","Utilise les quiz et les flashcards.",db.results.length>=3,"quiz"],
+  ["5","Faire un examen blanc","Vérifie ta capacité à mobiliser tes connaissances.",db.exams.length>0,"exams"]
+ ];
+ byId("pathContent").innerHTML=`
+ <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:17px">
+  <div><div class="stat">${steps.filter(s=>s[3]).length} / 5</div><div class="stat-label">Étapes validées</div></div>
+  <div><div class="stat">${evaluated} / ${total}</div><div class="stat-label">Matières évaluées</div></div>
+ </div>
+ <div class="progress"><span style="width:${steps.filter(s=>s[3]).length/5*100}%"></span></div>
+ <div class="list" style="margin-top:17px">${steps.map(s=>`
+  <div class="item"><div class="item-main"><div class="item-title">${s[3]?"✓":"○"} ${esc(s[1])}</div><div class="item-sub">${esc(s[2])}</div></div>
+  <button class="btn ${s[3]?"success":"secondary"} small" data-page="${s[4]}">${s[3]?"Revoir":"Accéder"}</button></div>`).join("")}</div>`;
+ const ranked=subjects.map(s=>({s,score:subjectScore(s)})).sort((a,b)=>(a.score??-1)-(b.score??-1));
+ byId("priorities").innerHTML=ranked.length?ranked.map(x=>`<div class="item"><div class="item-main"><div class="item-title">${esc(x.s)}</div><div class="item-sub">${x.score===null?"Aucune évaluation": "Réussite moyenne : "+x.score+"%"}</div></div><span class="tag ${x.score===null?"orange":x.score<60?"red":"green"}">${x.score===null?"À évaluer":x.score+"%"}</span></div>`).join(""):'<div class="empty">Ajoute des cours pour créer tes priorités.</div>';
+ if(db.examDate){
+  const days=Math.ceil((new Date(db.examDate+"T12:00:00")-new Date(today()+"T12:00:00"))/86400000);
+  byId("examCountdown").innerHTML=days>=0?`<div class="stat">${days}</div><div class="stat-label">jours avant ton examen (${fmtDate(db.examDate)})</div>`:`<div class="item-title">La date renseignée est passée.</div>`;
+ }else byId("examCountdown").innerHTML='<div class="empty">Ajoute une date d’examen dans les paramètres.</div>';
 }
 function renderCourses(){
- $("courseList").innerHTML=data.courses.length?data.courses.map(c=>`<div class="card"><div class="section-head" style="margin-top:0"><span class="pill">${esc(c.subject)}</span><div class="actions"><button class="btn light small" data-action="edit-course" data-id="${esc(c.id)}">Modifier</button><button class="btn danger small" data-action="delete-course" data-id="${esc(c.id)}">×</button></div></div><h3>${esc(c.title)}</h3><p class="muted">${esc(c.content||"Aucun contenu ajouté.")}</p><div class="item-sub">${(c.content||"").length} caractères</div></div>`).join(""):'<div class="card empty"><strong>Aucun cours enregistré</strong>Ajoute ton premier cours pour créer ton parcours.</div>';
-}
-function renderNotes(){
- $("noteList").innerHTML=data.notes.length?data.notes.map(n=>`<div class="card"><div class="section-head" style="margin-top:0"><span class="pill">${esc(n.subject||"Fiche")}</span><div class="actions"><button class="btn light small" data-action="edit-note" data-id="${esc(n.id)}">Modifier</button><button class="btn danger small" data-action="delete-note" data-id="${esc(n.id)}">×</button></div></div><h3>${esc(n.title)}</h3><p class="muted">${esc(n.content)}</p></div>`).join(""):'<div class="card empty">Aucune fiche créée.</div>';
+ setText("courseCount",db.courses.length+" cours");
+ byId("courseList").innerHTML=db.courses.length?db.courses.map(c=>`
+  <div class="item"><div class="item-main"><div class="item-title">${esc(c.title)}</div><div class="item-sub">${esc(c.subject)} · ${String(c.content||"").length} caractères</div></div>
+  <div class="actions"><button class="btn secondary small" data-action="course-quiz" data-id="${esc(c.id)}">Quiz</button><button class="btn light small" data-action="course-view" data-id="${esc(c.id)}">Voir</button><button class="btn danger small" data-action="course-delete" data-id="${esc(c.id)}">×</button></div></div>`).join(""):'<div class="empty"><strong>Ta bibliothèque est vide</strong>Ajoute ton premier cours avec le formulaire.</div>';
 }
 function renderTasks(){
- const list=[...data.tasks].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
- $("taskCount").textContent=list.filter(t=>!t.done).length+" à faire";
- $("taskList").innerHTML=list.length?list.map(t=>`<div class="item"><div class="item-main"><div class="item-title" style="${t.done?"text-decoration:line-through;color:#999":""}">${esc(t.title)}</div><div class="item-sub">${esc(t.subject||"Sans matière")} · ${esc(t.date||"Sans date")} · ${Number(t.minutes)||0} min</div></div><div class="actions">${t.done?'<span class="pill green">Terminée</span>':`<button class="btn success small" data-action="done-task" data-id="${esc(t.id)}">Terminer</button>`}<button class="btn danger small" data-action="delete-task" data-id="${esc(t.id)}">×</button></div></div>`).join(""):'<div class="empty">Aucune tâche planifiée.</div>';
+ const tasks=[...db.tasks].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+ byId("taskList").innerHTML=tasks.length?tasks.map(t=>`
+  <div class="item"><div class="item-main"><div class="item-title">${esc(t.title)}</div><div class="item-sub">${esc(t.subject||"Sans matière")} · ${fmtDate(t.date)} · ${Number(t.minutes)||30} min</div></div>
+  <div class="actions"><button class="btn ${t.done?"success":"secondary"} small" data-action="task-toggle" data-id="${esc(t.id)}">${t.done?"Terminée":"Terminer"}</button><button class="btn danger small" data-action="task-delete" data-id="${esc(t.id)}">×</button></div></div>`).join(""):'<div class="empty">Aucune tâche planifiée.</div>';
 }
-function renderHomework(){
- $("homeworkList").innerHTML=data.homeworks.length?data.homeworks.map(h=>`<div class="card"><div class="section-head" style="margin-top:0"><span class="pill ${h.done?"green":"orange"}">${h.done?"Terminé":"À faire"}</span><button class="btn danger small" data-action="delete-homework" data-id="${esc(h.id)}">×</button></div><h3>${esc(h.title)}</h3><p class="muted">${esc(h.subject||"Sans matière")}</p><p class="muted">Échéance : ${esc(h.date||"Non définie")}</p>${h.done?"":`<button class="btn success small" data-action="done-homework" data-id="${esc(h.id)}">Marquer terminé</button>`}</div>`).join(""):'<div class="card empty">Aucun devoir enregistré.</div>';
+function renderCards(){
+ setText("cardCount",db.cards.length+" fiches");
+ byId("cardList").innerHTML=db.cards.length?db.cards.map(c=>`
+  <div class="item"><div class="item-main"><div class="item-title">${esc(c.front)}</div><div class="item-sub">${esc(c.subject)} · ${c.nextReview&&c.nextReview>today()?"Prochaine révision : "+fmtDate(c.nextReview):"À réviser"}</div></div>
+  <button class="btn danger small" data-action="card-delete" data-id="${esc(c.id)}">×</button></div>`).join(""):'<div class="empty">Crée ta première flashcard.</div>';
+ renderReview();
 }
-function renderQuestionBank(){
- $("questionCount").textContent=data.questions.length;
- $("questionBank").innerHTML=data.questions.length?data.questions.map(q=>`<div class="item"><div class="item-main"><div class="item-title">${esc(q.question)}</div><div class="item-sub">${esc(q.subject||"Sans matière")}</div></div><button class="btn danger small" data-action="delete-question" data-id="${esc(q.id)}">×</button></div>`).join(""):'<div class="empty">Aucune question enregistrée.</div>';
+function renderReview(){
+ reviewCards=db.cards.filter(c=>!c.nextReview||c.nextReview<=today());
+ const box=byId("reviewBox");
+ if(!reviewCards.length){box.innerHTML="<h2>Révision du jour</h2><div class='empty'>Aucune fiche en attente. Tu peux revenir plus tard.</div>";return}
+ reviewIndex=Math.min(reviewIndex,reviewCards.length-1);
+ const c=reviewCards[reviewIndex];
+ box.innerHTML=`<div class="section-head"><div><h2>Révision du jour</h2><p>Carte ${reviewIndex+1} sur ${reviewCards.length}</p></div><span class="tag">${esc(c.subject)}</span></div>
+ <div style="background:#f8f7ff;border-radius:14px;padding:25px;margin:15px 0;min-height:115px">
+ <div class="stat-label">${reviewFlipped?"RÉPONSE":"QUESTION"}</div>
+ <div class="question">${esc(reviewFlipped?c.back:c.front)}</div>
+ </div>
+ <div class="actions">${reviewFlipped?`
+ <button class="btn danger" data-action="card-rating" data-rating="again" data-id="${esc(c.id)}">À revoir</button>
+ <button class="btn secondary" data-action="card-rating" data-rating="hard" data-id="${esc(c.id)}">Difficile</button>
+ <button class="btn success" data-action="card-rating" data-rating="good" data-id="${esc(c.id)}">Acquis</button>`:
+ `<button class="btn" data-action="card-flip">Afficher la réponse</button>`}</div>`;
 }
 function renderErrors(){
- $("errorCount").textContent=data.errors.length+" erreur(s)";
- $("errorList").innerHTML=data.errors.length?data.errors.map(e=>`<div class="item"><div class="item-main"><div class="item-title">${esc(e.question||e.title||"Notion à retravailler")}</div><div class="item-sub">${esc(e.subject||"Sans matière")} · ${esc(e.date||"")}</div><div class="muted">Réponse attendue : ${esc(e.answer||e.correctAnswer||"À compléter")}</div></div><div class="actions"><button class="btn success small" data-action="resolve-error" data-id="${esc(e.id)}">Maîtrisé</button><button class="btn danger small" data-action="delete-error" data-id="${esc(e.id)}">×</button></div></div>`).join(""):'<div class="empty">Ton carnet est vide. Les réponses incorrectes aux quiz y seront ajoutées.</div>';
+ setText("errorCount",db.errors.length+" erreurs");
+ byId("errorList").innerHTML=db.errors.length?db.errors.map(e=>`
+ <div class="item"><div class="item-main"><div class="item-title">${esc(e.question||e.title||"Notion à retravailler")}</div><div class="item-sub">${esc(e.subject||"Matière inconnue")} · ${esc(e.answer||"Réponse à revoir")}</div></div>
+ <button class="btn success small" data-action="error-resolve" data-id="${esc(e.id)}">Maîtrisé</button></div>`).join(""):'<div class="empty"><strong>Aucune erreur enregistrée</strong>Les réponses incorrectes de tes évaluations apparaîtront ici.</div>';
 }
-function renderFlash(){
- const due=dueCards();
- $("flashSession").innerHTML=flashCurrent?flashCardHTML(flashCurrent):due.length?`<div class="big-number">${due.length}</div><p class="muted" style="text-align:center">cartes à réviser aujourd'hui</p><button class="btn" id="beginFlash" style="width:100%">Commencer la révision</button>`:'<div class="empty"><strong>Tout est à jour</strong>Aucune carte à réviser pour le moment.</div>';
- $("flashList").innerHTML=data.flashcards.length?data.flashcards.map(c=>`<div class="item"><div class="item-main"><div class="item-title">${esc(c.front)}</div><div class="item-sub">${esc(c.subject||"Sans matière")} · ${c.nextReview&&c.nextReview>today()?"Prochaine révision : "+esc(c.nextReview):"À réviser"}</div></div><button class="btn danger small" data-action="delete-flash" data-id="${esc(c.id)}">×</button></div>`).join(""):'<div class="empty">Aucune flashcard.</div>';
-}
-function flashCardHTML(c){
- return `<div class="pill">${esc(c.subject||"Révision")}</div><div class="question">${esc(c.front)}</div><div id="flashAnswer" style="display:none;padding:15px;background:#f5f4ff;border-radius:12px;margin:12px 0">${esc(c.back)}</div><button class="btn secondary" id="revealFlash">Afficher la réponse</button><div id="flashRating" style="display:none" class="form-actions"><button class="btn danger small" data-rate="0">Difficile</button><button class="btn light small" data-rate="1">Moyen</button><button class="btn success small" data-rate="2">Facile</button></div>`;
-}
-function renderExams(){
- $("examHistory").innerHTML=data.exams.length?[...data.exams].reverse().slice(0,10).map(e=>`<div class="item"><div class="item-main"><div class="item-title">${esc(e.subject)}</div><div class="item-sub">${esc(e.date)} · ${e.percent}%</div></div><span class="pill">${e.correct}/${e.total}</span></div>`).join(""):'<div class="empty">Aucun examen effectué.</div>';
+function renderHistory(){
+ const q=[...db.results].reverse().slice(0,8);
+ byId("quizHistory").innerHTML=q.length?q.map(r=>`<div class="item"><div class="item-main"><div class="item-title">${esc(r.type||"Évaluation")} · ${esc(r.subject||"")}</div><div class="item-sub">${fmtDate(r.date)} · ${r.correct??"—"} / ${r.total??"—"} bonnes réponses</div></div><span class="tag ${r.score>=70?"green":r.score<50?"red":"orange"}">${Number(r.score)||0}%</span></div>`).join(""):'<div class="empty">Aucun résultat pour le moment.</div>';
+ byId("diagnosticHistory").innerHTML=q.length?q.map(r=>`<div class="item"><div class="item-main"><div class="item-title">${esc(r.subject||"Évaluation")}</div><div class="item-sub">${fmtDate(r.date)}</div></div><span class="tag">${Number(r.score)||0}%</span></div>`).join(""):'<div class="empty">Tes diagnostics apparaîtront ici.</div>';
+ byId("examHistory").innerHTML=db.exams.length?[...db.exams].reverse().slice(0,8).map(e=>`<div class="item"><div class="item-main"><div class="item-title">${esc(e.title||"Examen blanc")}</div><div class="item-sub">${fmtDate(e.date)} · ${e.minutes} min</div></div><span class="tag">${e.score??"Terminé"}${e.score!==undefined?"%":""}</span></div>`).join(""):'<div class="empty">Aucun examen blanc effectué.</div>';
 }
 function renderStats(){
- const total=data.sessions.reduce((a,s)=>a+(Number(s.minutes)||0),0);
- const avg=data.scores.length?Math.round(data.scores.reduce((a,s)=>a+(Number(s.percent)||0),0)/data.scores.length):null;
- $("statsOverview").innerHTML=[["Temps total",total+" min"],["Sessions",data.sessions.length],["Quiz réalisés",data.scores.length],["XP accumulés",data.xp]].map(x=>`<div class="card"><div class="stat-label">${x[0]}</div><div class="stat">${x[1]}</div></div>`).join("");
- const subs=subjectNames();
- $("timeBySubject").innerHTML=subs.length?subs.map(s=>{const m=data.sessions.filter(x=>x.subject===s).reduce((a,x)=>a+(Number(x.minutes)||0),0);return `<div class="item"><div class="item-main"><div class="item-title">${esc(s)}</div><div class="progress"><span style="width:${total?m/total*100:0}%"></span></div></div><b>${m} min</b></div>`}).join(""):'<div class="empty">Aucune session enregistrée.</div>';
- $("scoreHistory").innerHTML=avg===null?'<div class="empty">Aucun résultat disponible.</div>':`<div class="big-number">${avg}%</div><p class="muted" style="text-align:center">Moyenne des évaluations enregistrées</p>`+[...data.scores].reverse().slice(0,7).map(s=>`<div class="item"><div class="item-main"><div class="item-title">${esc(s.subject||"Évaluation")}</div><div class="item-sub">${esc(s.date||"")}</div></div><b>${s.percent}%</b></div>`).join("");
-}
-function renderOral(){
- fillSelect("oralCourse");
-}
-function renderPage(page){
- const map={home:renderHome,path:renderPath,courses:renderCourses,cards:renderNotes,planning:renderTasks,homework:renderHomework,quiz:renderQuestionBank,errors:renderErrors,flash:renderFlash,exams:renderExams,stats:renderStats,oral:renderOral};
- if(map[page])map[page]();
- if(page==="placement")fillSelect("placementSubject",true);
+ setText("statXp",db.xp);setText("statMinutes",allMinutes());
+ setText("statQuizzes",db.results.length);
+ const a=avgScore();setText("statAccuracy",a===null?"—":a+"%");
+ setText("focusTotal",allMinutes()+" min");
+ const days=[];
+ for(let i=6;i>=0;i--){
+  const d=new Date();d.setDate(d.getDate()-i);
+  const key=d.toISOString().slice(0,10);
+  const mins=db.sessions.filter(s=>s.date===key).reduce((s,x)=>s+(Number(x.minutes)||0),0);
+  days.push({label:d.toLocaleDateString("fr-FR",{weekday:"short"}),mins});
+ }
+ const max=Math.max(30,...days.map(d=>d.mins));
+ byId("weeklyChart").innerHTML=days.map(d=>`<div class="bar-col"><div class="bar" style="height:${Math.max(3,d.mins/max*110)}px"></div><div class="bar-label">${esc(d.label)}<br>${d.mins}m</div></div>`).join("");
+ const subjects=subjectNames();
+ byId("subjectStats").innerHTML=subjects.length?subjects.map(s=>{
+  const score=subjectScore(s);
+  return `<div><div class="section-head"><span class="item-title">${esc(s)}</span><span class="tag">${score===null?"Non évalué":score+"%"}</span></div><div class="progress"><span style="width:${score??0}%"></span></div></div>`;
+ }).join(""):'<div class="empty">Aucune matière enregistrée.</div>';
 }
 function renderAll(){
- renderTop();
- ["quizCourse","placementSubject","examSubject","focusSubject","oralCourse"].forEach(id=>fillSelect(id,id==="placementSubject"));
- renderPage(data.activePage||"home");
+ renderSelects();renderHome();renderPath();renderCourses();renderTasks();
+ renderCards();renderErrors();renderHistory();renderStats();
+ if(byId("settingGoal"))byId("settingGoal").value=db.goal;
+ if(byId("settingExamDate"))byId("settingExamDate").value=db.examDate||"";
 }
-function addCourseForm(course){
- const c=course||{};
- openModal(c.id?"Modifier le cours":"Ajouter un cours",`
- <label>Matière</label><input id="fSubject" value="${esc(c.subject||"")}" placeholder="Ex. Histoire-Géographie">
- <label>Titre du chapitre</label><input id="fTitle" value="${esc(c.title||"")}" placeholder="Titre du cours">
- <label>Contenu du cours</label><textarea id="fContent" placeholder="Colle ici ton cours...">${esc(c.content||"")}</textarea>
- <div class="form-actions"><button class="btn" id="saveCourse">Enregistrer</button></div>`,()=>{
-  const subject=$("fSubject").value.trim(),title=$("fTitle").value.trim(),content=$("fContent").value.trim();
-  if(!subject||!title){toast("Indique une matière et un titre");return}
-  if(c.id)Object.assign(c,{subject,title,content});else data.courses.push({id:uid(),subject,title,content,created:Date.now()});
-  save();closeModal();renderAll();toast("Cours enregistré");
+function markMission(id){
+ const d=getDailyTasks();
+ if(!d.completed.includes(id)){
+  d.completed.push(id);db.xp+=10;save();notify("Mission validée · +10 XP");
+ }else{
+  d.completed=d.completed.filter(x=>x!==id);save();
+ }
+ renderAll();
+}
+function addResult(type,subject,correct,total,wrongQuestions=[]){
+ const score=total?Math.round(correct/total*100):0;
+ db.results.push({id:uid(),type,subject,correct,total,score,date:today()});
+ wrongQuestions.forEach(q=>{
+  db.errors.push({id:uid(),question:q.question,answer:q.explanation||q.answer||"",subject,date:today()});
  });
+ db.xp+=Math.max(5,correct*5);
+ save();renderAll();
+ return score;
 }
-function addNoteForm(note){
- const n=note||{};
- openModal(n.id?"Modifier la fiche":"Créer une fiche",`
- <label>Matière</label><input id="nSubject" value="${esc(n.subject||"")}">
- <label>Titre</label><input id="nTitle" value="${esc(n.title||"")}">
- <label>Contenu</label><textarea id="nContent">${esc(n.content||"")}</textarea>
- <div class="form-actions"><button class="btn" id="saveNote">Enregistrer</button></div>`,()=>{
-  const title=$("nTitle").value.trim(),content=$("nContent").value.trim();
-  if(!title||!content){toast("Complète le titre et le contenu");return}
-  const obj={subject:$("nSubject").value.trim(),title,content};
-  if(n.id)Object.assign(n,obj);else data.notes.push({id:uid(),...obj});
-  save();closeModal();renderNotes();toast("Fiche enregistrée");
+
+/* Questions manuelles de diagnostic à partir du contenu du cours.
+   Elles vérifient la compréhension du texte, sans inventer de corrigé. */
+function makeDiagnosticQuestions(subject,count){
+ const courses=db.courses.filter(c=>c.subject===subject);
+ const lines=courses.flatMap(c=>String(c.content||"").split(/\n+/).map(x=>x.trim()).filter(x=>x.length>35).map(x=>({line:x,title:c.title})));
+ if(lines.length<2)return null;
+ const shuffled=[...lines].sort(()=>Math.random()-.5).slice(0,count);
+ return shuffled.map((x,i)=>({
+  question:"Dans le chapitre « "+x.title+" », explique avec tes propres mots cette idée :\n\n"+x.line,
+  answers:["Je sais expliquer cette idée sans regarder le cours.","Je comprends partiellement cette idée.","Je ne sais pas encore expliquer cette idée."],
+  correct:0,
+  explanation:"Compare ta réponse avec ton cours. Cette auto-évaluation ne remplace pas une correction par un enseignant."
+ }));
+}
+function startDiagnostic(){
+ const subject=byId("diagnosticSubject").value;
+ if(!subject){notify("Ajoute d'abord un cours.");return}
+ const qs=makeDiagnosticQuestions(subject,Number(byId("diagnosticCount").value));
+ if(!qs){notify("Ajoute davantage de contenu à tes cours pour créer le diagnostic.");return}
+ diagnosticState={subject,questions:qs,index:0,answers:[]};
+ renderDiagnosticQuestion();
+}
+function renderDiagnosticQuestion(){
+ const box=byId("diagnosticPlay");box.style.display="block";
+ const q=diagnosticState.questions[diagnosticState.index];
+ box.innerHTML=`<div class="section-head"><h2>Question ${diagnosticState.index+1} / ${diagnosticState.questions.length}</h2><span class="tag">Auto-évaluation</span></div>
+ <div class="question">${esc(q.question).replace(/\n/g,"<br>")}</div>
+ ${q.answers.map((a,i)=>`<button class="answer ${diagnosticState.answers[diagnosticState.index]===i?"selected":""}" data-action="diagnostic-answer" data-index="${i}">${esc(a)}</button>`).join("")}
+ <div class="actions" style="margin-top:14px"><button class="btn" data-action="diagnostic-next">${diagnosticState.index===diagnosticState.questions.length-1?"Terminer":"Question suivante"}</button></div>
+ <p class="footer-note">Choisis le niveau qui correspond réellement à ta capacité à expliquer cette notion sans aide.</p>`;
+}
+function diagnosticNext(){
+ if(!diagnosticState)return;
+ if(diagnosticState.answers[diagnosticState.index]===undefined){notify("Choisis une réponse.");return}
+ if(diagnosticState.index<diagnosticState.questions.length-1){diagnosticState.index++;renderDiagnosticQuestion();return}
+ const answers=diagnosticState.answers;
+ const correct=answers.filter(x=>x===0).length;
+ const subject=diagnosticState.subject;
+ const score=Math.round(answers.reduce((s,x)=>s+(x===0?100:x===1?50:0),0)/answers.length);
+ db.results.push({id:uid(),type:"Diagnostic",subject,correct,total:answers.length,score,date:today()});
+ diagnosticState.questions.forEach((q,i)=>{
+  if(answers[i]!==0)db.errors.push({id:uid(),question:q.question,answer:q.explanation,subject,date:today()});
  });
+ db.xp+=correct*5;save();
+ byId("diagnosticPlay").innerHTML=`<h2>Diagnostic terminé</h2><div class="stat">${score}%</div><p class="item-sub">${correct} notion(s) considérée(s) acquise(s) sur ${answers.length}. Les autres sont ajoutées au carnet d'erreurs.</p><button class="btn" data-action="diagnostic-close">Voir mes résultats</button>`;
+ diagnosticState=null;renderAll();
 }
-function addTaskForm(){
- openModal("Ajouter une tâche",`
- <label>Nom de la tâche</label><input id="tTitle" placeholder="Ex. Revoir le chapitre 3">
- <label>Matière</label><input id="tSubject" list="subjectsList" placeholder="Matière">
- <datalist id="subjectsList">${subjectNames().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
- <div class="form-row"><div><label>Date</label><input id="tDate" type="date" value="${today()}"></div><div><label>Durée (min)</label><input id="tMinutes" type="number" value="30" min="5"></div></div>
- <div class="form-actions"><button class="btn" id="saveTask">Ajouter</button></div>`,()=>{
-  const title=$("tTitle").value.trim();if(!title){toast("Indique un titre");return}
-  data.tasks.push({id:uid(),title,subject:$("tSubject").value.trim(),date:$("tDate").value,minutes:Number($("tMinutes").value)||30,done:false});
-  save();closeModal();renderTasks();renderHome();toast("Tâche ajoutée");
- });
+
+/* Quiz IA : plusieurs formats de réponses du Worker sont acceptés. */
+function normalizeQuestions(data){
+ let arr=Array.isArray(data)?data:(data.questions||data.quiz||data.items||data.data?.questions||[]);
+ return arr.map(q=>{
+  const choices=q.options||q.answers||q.choices||[];
+  let correct=q.correctIndex;
+  if(correct===undefined)correct=q.correctAnswerIndex;
+  if(correct===undefined&&typeof q.correct==="number")correct=q.correct;
+  if(correct===undefined&&typeof q.answer==="number")correct=q.answer;
+  if(correct===undefined&&typeof q.correctAnswer==="string")correct=choices.findIndex(x=>String(x)===q.correctAnswer);
+  return {
+   question:q.question||q.prompt||q.text||"Question",
+   options:choices.map(x=>typeof x==="string"?x:(x.text||x.label||JSON.stringify(x))),
+   correct:Number.isInteger(correct)?correct:0,
+   explanation:q.explanation||q.correction||q.justification||""
+  };
+ }).filter(q=>q.options.length>=2);
 }
-function addHomeworkForm(){
- openModal("Ajouter un devoir",`
- <label>Nom du devoir</label><input id="hTitle">
- <label>Matière</label><input id="hSubject">
- <label>Date limite</label><input id="hDate" type="date">
- <div class="form-actions"><button class="btn" id="saveHomework">Enregistrer</button></div>`,()=>{
-  const title=$("hTitle").value.trim();if(!title){toast("Indique un titre");return}
-  data.homeworks.push({id:uid(),title,subject:$("hSubject").value.trim(),date:$("hDate").value,done:false});
-  save();closeModal();renderHomework();toast("Devoir ajouté");
- });
+async function requestAI(course,count,difficulty){
+ const payloads=[
+  {courseText:course.content,course:course.content,subject:course.subject,level:"Terminale",difficulty,count},
+  {course:course.content,subject:course.subject,level:"Terminale",difficulty,count},
+  {text:course.content,subject:course.subject,difficulty,count}
+ ];
+ let lastError=null;
+ for(const payload of payloads){
+  try{
+   const response=await fetch(WORKER+"/quiz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   const raw=await response.text();
+   let data=safeParse(raw,{message:raw});
+   if(!response.ok)throw new Error(data.error||data.message||"Erreur serveur "+response.status);
+   const questions=normalizeQuestions(data);
+   if(questions.length)return questions;
+   throw new Error(data.error||data.message||"Le service n'a pas renvoyé de questions exploitables.");
+  }catch(e){lastError=e}
+ }
+ throw lastError||new Error("Service indisponible");
 }
-function addFlashForm(){
- openModal("Créer une flashcard",`
- <label>Matière</label><input id="fcSubject">
- <label>Recto — question</label><textarea id="fcFront"></textarea>
- <label>Verso — réponse</label><textarea id="fcBack"></textarea>
- <div class="form-actions"><button class="btn" id="saveFlash">Créer la carte</button></div>`,()=>{
-  const front=$("fcFront").value.trim(),back=$("fcBack").value.trim();
-  if(!front||!back){toast("Complète la question et la réponse");return}
-  data.flashcards.push({id:uid(),subject:$("fcSubject").value.trim(),front,back,interval:0,nextReview:today()});
-  save();closeModal();renderFlash();toast("Flashcard créée");
- });
+async function generateQuiz(){
+ const course=db.courses.find(c=>c.id===byId("quizCourse").value);
+ if(!course){notify("Ajoute ou sélectionne un cours.");return}
+ const button=byId("generateQuizBtn");button.disabled=true;button.textContent="Génération...";
+ try{
+  const questions=await requestAI(course,Number(byId("quizCount").value),byId("quizDifficulty").value);
+  activeQuiz={course,questions,index:0,answers:[]};
+  go("quiz");renderQuizQuestion();
+ }catch(e){
+  notify("Génération impossible : "+String(e.message).slice(0,120));
+ }finally{button.disabled=false;button.textContent="Générer mon quiz"}
 }
-function recordError(q,subject){
- data.errors.push({id:uid(),question:q.question||q.prompt||"Question incorrecte",answer:q.answer||q.correctAnswer||"",subject:subject||q.subject||"",date:today()});
-}
-function startQuiz(questions,subject,mode){
- if(!questions.length){toast("Aucune question disponible");return}
- currentQuiz={questions,index:0,correct:0,answers:[],subject,mode:mode||"quiz",started:Date.now()};
- if(mode==="placement")placement=currentQuiz;
- if(mode==="exam")exam=currentQuiz;
- showQuestion();
-}
-function showQuestion(){
- const q=currentQuiz.questions[currentQuiz.index],box=currentQuiz.mode==="exam"?$("examPlayer"):currentQuiz.mode==="placement"?$("placementPlayer"):$("quizPlayer");
- box.style.display="block";
- const options=(q.options||[]).map((o,i)=>({text:String(o),index:i}));
- box.innerHTML=`<div class="section-head"><span class="pill">Question ${currentQuiz.index+1}/${currentQuiz.questions.length}</span><span class="muted">${currentQuiz.correct} bonne(s) réponse(s)</span></div><div class="progress"><span style="width:${(currentQuiz.index/currentQuiz.questions.length)*100}%"></span></div><div class="question">${esc(q.question||q.prompt)}</div><div id="answerChoices">${options.map((o,i)=>`<button class="choice" data-choice="${i}">${esc(o.text)}</button>`).join("")}</div><div class="form-actions"><button class="btn" id="submitAnswer" disabled>Valider la réponse</button></div><p class="muted" id="answerFeedback"></p>`;
- currentQuiz.selected=null;
-}
-function chooseAnswer(index){
- currentQuiz.selected=index;
- document.querySelectorAll("#answerChoices .choice").forEach((b,i)=>b.classList.toggle("selected",i===index));
- $("submitAnswer").disabled=false;
-}
-function submitAnswer(){
- if(currentQuiz.selected===null)return;
- const q=currentQuiz.questions[currentQuiz.index];
- const options=q.options||[];
- const correctIndex=Number.isInteger(q.correctIndex)?q.correctIndex:options.findIndex(x=>String(x)===String(q.answer||q.correctAnswer));
- const good=currentQuiz.selected===correctIndex;
- if(good)currentQuiz.correct++;
- else if(currentQuiz.mode!=="placement")recordError(q,currentQuiz.subject);
- currentQuiz.answers.push({good,selected:currentQuiz.selected,correctIndex});
- $("answerFeedback").textContent=good?"Bonne réponse.": "Réponse incorrecte. Réponse attendue : "+(options[correctIndex]||q.answer||q.correctAnswer||"");
- $("answerFeedback").style.color=good?"#13845f":"#d34c61";
- document.querySelectorAll("#answerChoices .choice").forEach((b,i)=>{b.disabled=true;if(i===correctIndex)b.classList.add("correct");else if(i===currentQuiz.selected)b.classList.add("wrong")});
- $("submitAnswer").textContent=currentQuiz.index===currentQuiz.questions.length-1?"Voir le résultat":"Question suivante";
- $("submitAnswer").onclick=nextQuestion;
-}
-function nextQuestion(){
- currentQuiz.index++;
- if(currentQuiz.index<currentQuiz.questions.length){showQuestion();return}
- finishQuiz();
+function renderQuizQuestion(){
+ if(!activeQuiz)return;
+ const q=activeQuiz.questions[activeQuiz.index];
+ const box=byId("quizPlay");box.style.display="block";
+ box.innerHTML=`<div class="section-head"><h2>Question ${activeQuiz.index+1} / ${activeQuiz.questions.length}</h2><span class="tag">${esc(activeQuiz.course.subject)}</span></div>
+ <div class="progress"><span style="width:${(activeQuiz.index+1)/activeQuiz.questions.length*100}%"></span></div>
+ <div class="question">${esc(q.question)}</div>
+ ${q.options.map((o,i)=>`<button class="answer ${activeQuiz.answers[activeQuiz.index]===i?"selected":""}" data-action="quiz-answer" data-index="${i}">${esc(o)}</button>`).join("")}
+ <div class="actions" style="margin-top:15px"><button class="btn" data-action="quiz-next">${activeQuiz.index===activeQuiz.questions.length-1?"Terminer le quiz":"Suivant"}</button></div>`;
 }
 function finishQuiz(){
- const q=currentQuiz,percent=Math.round(q.correct/q.questions.length*100);
- const result={id:uid(),subject:q.subject||"Non précisée",correct:q.correct,total:q.questions.length,percent,date:today(),mode:q.mode};
- if(q.mode==="placement"){
-  data.assessments[q.subject]={score:percent,date:today(),correct:q.correct,total:q.questions.length};
-  $("placementPlayer").style.display="none";$("placementResult").style.display="block";
-  $("placementResult").innerHTML=`<h2>Résultat du positionnement</h2><div class="big-number">${percent}%</div><p class="muted">${q.correct} bonnes réponses sur ${q.questions.length}.</p><p>${percent>=80?"Très bonne maîtrise. Entretiens tes connaissances avec des exercices réguliers.":percent>=50?"Des bases sont acquises. Revois les notions manquantes et entraîne-toi.":"Cette matière mérite un travail prioritaire. Reprends les cours progressivement."}</p><button class="btn" data-go="path">Voir mon parcours</button>`;
-  }else{
-  data.scores.push(result);xp(Math.max(5,q.correct*10));
-  if(q.mode==="exam"){
-   data.exams.push(result);$("examPlayer").style.display="none";renderExams();
-  }else{$("quizPlayer").innerHTML=`<h2>Résultat du quiz</h2><div class="big-number">${percent}%</div><p class="muted" style="text-align:center">${q.correct} bonne(s) réponse(s) sur ${q.questions.length}</p><button class="btn" data-go="errors">Voir mon carnet d'erreurs</button>`;}
- }
- save();renderTop();renderPath();renderHome();renderStats();
- if(q.mode==="placement")toast("Positionnement enregistré");
- else toast("Résultat enregistré : "+percent+"%");
- currentQuiz=null;placement=null;exam=null;
-}
-function localQuestions(subject,count){
- const courses=data.courses.filter(c=>!subject||c.subject===subject);
- const qs=[];
- courses.forEach(c=>{
-  const sentences=(c.content||"").split(/[.!?\n]+/).map(x=>x.trim()).filter(x=>x.length>35);
-  sentences.forEach(s=>{
-   const words=s.split(/\s+/);
-   if(words.length>=6){
-    const answer=words.slice(0,Math.min(8,words.length)).join(" ");
-    qs.push({question:"Quelle proposition reprend le début de cette notion du cours « "+c.title+" » ?",options:[answer, "Aucune de ces propositions", "Une notion sans rapport avec le chapitre", "Une information non présente dans le cours"],correctIndex:0,answer,subject:c.subject});
-   }
-  });
+ if(!activeQuiz)return;
+ const a=activeQuiz;
+ const wrong=[];
+ let correct=0;
+ a.questions.forEach((q,i)=>{
+  if(a.answers[i]===q.correct)correct++;
+  else wrong.push({question:q.question,answer:q.options[q.correct]||"",explanation:q.explanation});
  });
- return qs.slice(0,count);
+ const score=addResult("Quiz IA",a.course.subject,correct,a.questions.length,wrong);
+ byId("quizPlay").innerHTML=`<h2>Quiz terminé</h2><div class="stat">${score}%</div><p class="item-sub">${correct} bonne(s) réponse(s) sur ${a.questions.length}. Tes erreurs ont été ajoutées au carnet.</p><button class="btn" data-action="quiz-close">Fermer le résultat</button>`;
+ activeQuiz=null;markMission("test");
 }
-function normalizeAIQuestions(raw){
- const arr=Array.isArray(raw)?raw:raw.questions||raw.quiz||raw.data?.questions||[];
- return arr.map(q=>{
-  let options=q.options||q.choices||q.answers||[];
-  if(!Array.isArray(options))options=Object.values(options);
-  let ci=Number.isInteger(q.correctIndex)?q.correctIndex:Number.isInteger(q.correct_index)?q.correct_index:-1;
-  const answer=q.answer||q.correctAnswer||q.correct_answer||"";
-  if(ci<0&&answer)ci=options.findIndex(o=>String(o).trim().toLowerCase()===String(answer).trim().toLowerCase());
-  return {question:q.question||q.prompt||q.text,options,correctIndex:ci,answer,subject:q.subject};
- }).filter(q=>q.question&&q.options.length>=2&&q.correctIndex>=0&&q.correctIndex<q.options.length);
+
+/* Flashcards : intervalle progressif indicatif. */
+function rateCard(id,rating){
+ const c=db.cards.find(x=>x.id===id);if(!c)return;
+ const intervals={again:1,hard:2,good:5};
+ c.interval=rating==="again"?1:Math.min(60,(Number(c.interval)||1)*intervals[rating]);
+ const d=new Date();d.setDate(d.getDate()+c.interval);
+ c.nextReview=d.toISOString().slice(0,10);
+ reviewIndex=0;reviewFlipped=false;
+ save();addXP(rating==="good"?5:2,"flashcard révisée");
 }
-async function generateAIQuiz(){
- const courseId=$("quizCourse").value,c=data.courses.find(x=>x.id===courseId);
- if(!c){toast("Ajoute ou sélectionne un cours");return}
- const btn=$("generateQuiz");btn.disabled=true;btn.textContent="Génération...";
- $("quizStatus").textContent="L'IA prépare tes questions...";
+
+/* Examens blancs chronométrés */
+async function startExam(){
+ const course=db.courses.find(c=>c.id===byId("examCourse").value);
+ if(!course){notify("Ajoute un cours avant de commencer.");return}
  try{
-  const response=await fetch("https://cap-revisions-ai.sltfilsdepinguoin.workers.dev/quiz",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({course:c.content,courseText:c.content,subject:c.subject,level:"Terminale",difficulty:$("quizDifficulty").value,count:Number($("quizCount").value)})
-  });
-  const raw=await response.json();
-  if(!response.ok)throw new Error(raw.error||"Erreur serveur "+response.status);
-  const qs=normalizeAIQuestions(raw);
-  if(!qs.length)throw new Error("Le service n'a pas renvoyé de questions exploitables.");
-  startQuiz(qs.slice(0,Number($("quizCount").value)),c.subject,"quiz");
-  $("quizStatus").textContent="";
- }catch(e){
-  $("quizStatus").textContent="Génération IA indisponible : "+e.message;
-  toast("Impossible de générer le quiz IA");
- }finally{btn.disabled=false;btn.textContent="Générer le quiz IA"}
+  const questions=await requestAI(course,10,"Difficile");
+  activeExam={course,questions,index:0,answers:[],end:Date.now()+Number(byId("examDuration").value)*60000,minutes:Number(byId("examDuration").value)};
+  renderExamQuestion();startExamClock();
+ }catch(e){notify("Impossible de créer le sujet : "+String(e.message).slice(0,100))}
 }
-function startPlacement(){
- const subject=$("placementSubject").value;
- if(!subject){toast("Sélectionne une matière");return}
- const qs=data.questions.filter(q=>q.subject===subject).map(q=>({question:q.question,options:q.options,correctIndex:q.correctIndex,answer:q.answer}));
- if(qs.length>=3){$("placementIntro").style.display="none";$("placementResult").style.display="none";startQuiz(qs.slice(0,Math.min(10,qs.length)),subject,"placement");return}
- const course=data.courses.find(c=>c.subject===subject&&c.content);
- if(!course){toast("Ajoute du contenu de cours ou des questions pour cette matière");return}
- $("placementIntro").style.display="none";$("placementResult").style.display="none";
- $("placementPlayer").style.display="block";
- $("placementPlayer").innerHTML=`<h2>Préparation du test</h2><p class="muted">Pour mesurer réellement ton niveau, un test doit contenir des questions avec des réponses vérifiables. Génère d'abord un quiz IA sur ce cours, puis lance le positionnement.</p><button class="btn" data-go="quiz">Aller au quiz</button>`;
-}
-function startExam(){
- const subject=$("examSubject").value;
- const qs=data.questions.filter(q=>!subject||q.subject===subject).map(q=>({question:q.question,options:q.options,correctIndex:q.correctIndex,answer:q.answer}));
- if(qs.length<3){toast("Il faut au moins 3 questions enregistrées pour lancer un examen.");go("quiz");return}
- const mins=Number($("examDuration").value);
- $("examPlayer").style.display="block";
- startQuiz(qs.slice(0,Number($("examCount").value)),subject,"exam");
- examDeadline=Date.now()+mins*60000;
- clearInterval(examInterval);
- examInterval=setInterval(()=>{
-  if(!currentQuiz||currentQuiz.mode!=="exam"){clearInterval(examInterval);return}
-  const left=Math.max(0,Math.ceil((examDeadline-Date.now())/1000));
-  const el=$("examPlayer").querySelector(".exam-clock");
+let examClock=null;
+function startExamClock(){
+ clearInterval(examClock);
+ examClock=setInterval(()=>{
+  if(!activeExam){clearInterval(examClock);return}
+  const left=Math.max(0,Math.ceil((activeExam.end-Date.now())/1000));
+  const el=byId("examClock");
   if(el)el.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
-  if(left===0){clearInterval(examInterval);finishExamByTimeout()}
+  if(left<=0)finishExam();
  },500);
 }
-let examDeadline=0,examInterval=null;
-function finishExamByTimeout(){
- if(!currentQuiz||currentQuiz.mode!=="exam")return;
- const q=currentQuiz;
- // Les questions non répondues sont comptées comme fausses.
- q.correct=Math.max(0,q.correct);
- const percent=Math.round(q.correct/q.questions.length*100);
- data.scores.push({id:uid(),subject:q.subject,correct:q.correct,total:q.questions.length,percent,date:today(),mode:"exam"});
- data.exams.push({id:uid(),subject:q.subject,correct:q.correct,total:q.questions.length,percent,date:today()});
- xp(q.correct*10);save();currentQuiz=null;$("examPlayer").style.display="none";clearInterval(examInterval);renderAll();toast("Temps écoulé. Résultat enregistré : "+percent+"%");
+function renderExamQuestion(){
+ if(!activeExam)return;
+ const q=activeExam.questions[activeExam.index];
+ const box=byId("examPlay");box.style.display="block";
+ box.innerHTML=`<div class="section-head"><h2>Examen blanc · ${activeExam.index+1}/${activeExam.questions.length}</h2><span class="tag red" id="examClock">--:--</span></div>
+ <div class="question">${esc(q.question)}</div>
+ ${q.options.map((o,i)=>`<button class="answer ${activeExam.answers[activeExam.index]===i?"selected":""}" data-action="exam-answer" data-index="${i}">${esc(o)}</button>`).join("")}
+ <div class="actions" style="margin-top:15px"><button class="btn" data-action="exam-next">${activeExam.index===activeExam.questions.length-1?"Rendre ma copie":"Question suivante"}</button><button class="btn light" data-action="exam-abort">Abandonner</button></div>`;
+}
+function finishExam(){
+ if(!activeExam)return;
+ clearInterval(examClock);
+ const a=activeExam;activeExam=null;
+ let correct=0;const wrong=[];
+ a.questions.forEach((q,i)=>{
+  if(a.answers[i]===q.correct)correct++;
+  else wrong.push({question:q.question,answer:q.options[q.correct]||"",explanation:q.explanation});
+ });
+ const score=addResult("Examen blanc",a.course.subject,correct,a.questions.length,wrong);
+ db.exams.push({id:uid(),title:a.course.title,subject:a.course.subject,date:today(),minutes:a.minutes,score});
+ save();
+ byId("examPlay").innerHTML=`<h2>Examen terminé</h2><div class="stat">${score}%</div><p class="item-sub">${correct} bonne(s) réponse(s) sur ${a.questions.length}. Tes erreurs ont été ajoutées au carnet.</p><button class="btn" data-action="exam-close">Fermer</button>`;
+ renderAll();
+}
+
+/* Concentration */
+function updateTimer(){
+ const m=Math.floor(timerRemaining/60),s=timerRemaining%60;
+ setText("timerDisplay",m+":"+String(s).padStart(2,"0"));
 }
 function startTimer(){
  if(timerRunning)return;
- timerRunning=true;$("timerStart").disabled=true;$("timerPause").disabled=false;$("timerStatus").textContent="Session en cours";
+ timerRunning=true;
+ if(timerRemaining<=0)timerRemaining=Number(byId("focusDuration").value)*60;
  timerInterval=setInterval(()=>{
   timerRemaining--;updateTimer();
-  if(timerRemaining<=0){finishTimer(true)}
+  if(timerRemaining<=0)finishTimer();
  },1000);
 }
-function pauseTimer(){
- if(!timerRunning)return;
- clearInterval(timerInterval);timerRunning=false;$("timerStart").disabled=false;$("timerPause").disabled=true;$("timerStatus").textContent="En pause";
+function pauseTimer(){timerRunning=false;clearInterval(timerInterval)}
+function resetTimer(){
+ pauseTimer();timerRemaining=Number(byId("focusDuration").value)*60;updateTimer();
 }
-function updateTimer(){
- $("timerDisplay").textContent=Math.floor(timerRemaining/60)+":"+String(timerRemaining%60).padStart(2,"0");
+function finishTimer(){
+ pauseTimer();timerRemaining=0;updateTimer();
+ const minutes=Number(byId("focusDuration").value);
+ db.sessions.push({id:uid(),date:today(),minutes});
+ db.xp+=minutes;save();markMission("focus");renderAll();
+ notify("Session terminée · +"+minutes+" XP");
 }
-function finishTimer(completed){
- clearInterval(timerInterval);timerRunning=false;
- $("timerStart").disabled=false;$("timerPause").disabled=true;
- const elapsed=Math.max(0,Math.round((timerInitial-timerRemaining)/60));
- if(elapsed>0){addSession($("focusSubject").value,elapsed);xp(completed?20:Math.min(10,elapsed));}
- $("timerStatus").textContent=completed?"Session terminée.":"Session arrêtée.";
- if(completed){toast("Session terminée : +20 XP");}
- timerRemaining=timerInitial;updateTimer();renderHome();renderStats();
-}
-function startFlash(){
- const due=dueCards();flashCurrent=due[0]||null;renderFlash();
-}
-function rateFlash(rating){
- if(!flashCurrent)return;
- const intervals=[1,3,7,14,30],i=rating===0?0:rating===1?1:Math.min(4,(flashCurrent.interval||0)+1);
- flashCurrent.interval=intervals[i];
- const d=new Date();d.setDate(d.getDate()+flashCurrent.interval);
- flashCurrent.nextReview=d.toISOString().slice(0,10);
- flashCurrent=null;xp(2);save();renderFlash();renderHome();
-}
+
+/* Actions et formulaires : délégation unique pour fiabiliser les boutons. */
+document.addEventListener("click",async event=>{
+ const pageButton=event.target.closest("[data-page]");
+ if(pageButton){event.preventDefault();go(pageButton.dataset.page);return}
+ const b=event.target.closest("[data-action]");
+ if(!b)return;
+ event.preventDefault();
+ const id=b.dataset.id;
+ switch(b.dataset.action){
+  case "menu":byId("sidebar").classList.toggle("open");break;
+  case "generate-plan":{
+   if(!db.courses.length){notify("Ajoute d'abord un cours.");break}
+   const start=new Date();
+   db.courses.slice(0,7).forEach((c,i)=>{
+    const d=new Date(start);d.setDate(d.getDate()+i);
+    db.tasks.push({id:uid(),title:"Réviser : "+c.title,subject:c.subject,date:d.toISOString().slice(0,10),minutes:30,done:false});
+   });
+   save();renderAll();notify("Planning créé à partir de tes cours.");break;
+  }
+  case "course-view":{
+   const c=db.courses.find(x=>x.id===id);if(!c)break;
+   alert(c.subject+" — "+c.title+"\n\n"+c.content);break;
+  }
+  case "course-delete":
+   if(confirm("Supprimer ce cours ?")){
+    db.courses=db.courses.filter(x=>x.id!==id);save();renderAll();notify("Cours supprimé.");
+   }break;
+  case "course-quiz":
+   go("quiz");byId("quizCourse").value=id;break;
+  case "task-toggle":{
+   const t=db.tasks.find(x=>x.id===id);if(!t)break;
+   t.done=!t.done;if(t.done)db.xp+=10;save();renderAll();break;
+  }
+  case "task-delete":
+   db.tasks=db.tasks.filter(x=>x.id!==id);save();renderAll();break;
+  case "start-diagnostic":startDiagnostic();break;
+  case "diagnostic-answer":
+   if(diagnosticState){diagnosticState.answers[diagnosticState.index]=Number(b.dataset.index);renderDiagnosticQuestion()}break;
+  case "diagnostic-next":diagnosticNext();break;
+  case "diagnostic-close":byId("diagnosticPlay").style.display="none";renderAll();break;
+  case "generate-quiz":await generateQuiz();break;
+  case "quiz-answer":
+   if(activeQuiz){activeQuiz.answers[activeQuiz.index]=Number(b.dataset.index);renderQuizQuestion()}break;
+  case "quiz-next":
+   if(!activeQuiz)break;
+   if(activeQuiz.answers[activeQuiz.index]===undefined){notify("Sélectionne une réponse.");break}
+   if(activeQuiz.index<activeQuiz.questions.length-1){activeQuiz.index++;renderQuizQuestion()}else finishQuiz();
+   break;
+  case "quiz-close":byId("quizPlay").style.display="none";renderAll();break;
+  case "card-delete":
+   db.cards=db.cards.filter(x=>x.id!==id);save();renderAll();break;
+  case "card-flip":reviewFlipped=true;renderReview();break;
+  case "card-rating":rateCard(id,b.dataset.rating);break;
+  case "error-resolve":
+   db.errors=db.errors.filter(x=>x.id!==id);db.xp+=5;save();renderAll();notify("Notion validée · +5 XP");break;
+  case "start-exam":await startExam();break;
+  case "exam-answer":
+   if(activeExam){activeExam.answers[activeExam.index]=Number(b.dataset.index);renderExamQuestion()}break;
+  case "exam-next":
+   if(!activeExam)break;
+   if(activeExam.answers[activeExam.index]===undefined){notify("Sélectionne une réponse.");break}
+   if(activeExam.index<activeExam.questions.length-1){activeExam.index++;renderExamQuestion()}else finishExam();
+   break;
+  case "exam-abort":
+   if(confirm("Abandonner cet examen ?")){activeExam=null;clearInterval(examClock);byId("examPlay").style.display="none"}break;
+  case "exam-close":byId("examPlay").style.display="none";renderAll();break;
+  case "timer-start":startTimer();break;
+  case "timer-pause":pauseTimer();break;
+  case "timer-reset":resetTimer();break;
+  case "save-settings":
+   db.goal=Math.max(10,Math.min(600,Number(byId("settingGoal").value)||45));
+   db.examDate=byId("settingExamDate").value||"";save();renderAll();notify("Paramètres enregistrés.");break;
+  case "export":exportData();break;
+  case "import":byId("importFile").click();break;
+ }
+});
+document.addEventListener("change",event=>{
+ if(event.target.matches("[data-mission]"))markMission(event.target.dataset.mission);
+ if(event.target.id==="focusDuration")resetTimer();
+});
+document.addEventListener("submit",event=>{
+ event.preventDefault();
+ const form=event.target,data=new FormData(form);
+ if(form.id==="courseForm"){
+  const subject=String(data.get("subject")||"").trim();
+  const title=String(data.get("title")||"").trim();
+  const content=String(data.get("content")||"").trim();
+  if(!subject||!title||!content)return;
+  db.courses.push({id:uid(),subject,title,content,created:today()});
+  form.reset();save();renderAll();notify("Cours enregistré.");
+ }
+ if(form.id==="taskForm"){
+  db.tasks.push({id:uid(),title:String(data.get("title")).trim(),subject:String(data.get("subject")||"").trim(),date:String(data.get("date")||today()),minutes:Number(data.get("minutes"))||30,done:false});
+  form.reset();save();renderAll();notify("Tâche ajoutée au planning.");
+ }
+ if(form.id==="cardForm"){
+  db.cards.push({id:uid(),subject:String(data.get("subject")).trim(),front:String(data.get("front")).trim(),back:String(data.get("back")).trim(),interval:1,nextReview:today()});
+  form.reset();save();renderAll();notify("Flashcard créée.");
+ }
+});
 function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="cap-revisions-sauvegarde-"+today()+".json";a.click();URL.revokeObjectURL(url);
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="cap-revisions-sauvegarde.json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-function importData(file){
- const reader=new FileReader();
- reader.onload=()=>{
-  const obj=safeParse(reader.result);
-  if(!obj||typeof obj!=="object"){toast("Fichier de sauvegarde invalide");return}
-  if(!confirm("Remplacer toutes les données actuelles par cette sauvegarde ?"))return;
-  data=normalize(obj);save();renderAll();go("home");toast("Sauvegarde restaurée");
- };
- reader.readAsText(file);
-}
-function bind(id,event,fn){const el=$(id);if(el)el.addEventListener(event,fn)}
-// Navigation déléguée : fonctionne aussi sur les éléments ajoutés dynamiquement.
-document.addEventListener("click",e=>{
- const nav=e.target.closest("[data-page]");
- if(nav){e.preventDefault();go(nav.dataset.page);return}
- const dest=e.target.closest("[data-go]");
- if(dest){e.preventDefault();go(dest.dataset.go);return}
- const action=e.target.closest("[data-action]");
- if(action){handleAction(action.dataset.action,action.dataset.id,action.dataset.subject);return}
- const choice=e.target.closest("[data-choice]");
- if(choice){chooseAnswer(Number(choice.dataset.choice));return}
- const rate=e.target.closest("[data-rate]");
- if(rate){rateFlash(Number(rate.dataset.rate));return}
- const min=e.target.closest("[data-minutes]");
- if(min){
-  selectedMinutes=Number(min.dataset.minutes);timerInitial=timerRemaining=selectedMinutes*60;
-  document.querySelectorAll("[data-minutes]").forEach(b=>b.classList.toggle("active",b===min));updateTimer();return;
- }
- if(e.target.id==="beginFlash"){startFlash();return}
- if(e.target.id==="revealFlash"){$("flashAnswer").style.display="block";$("flashRating").style.display="flex";e.target.style.display="none";return}
- if(e.target.id==="submitAnswer"){submitAnswer();return}
- if(e.target.id==="saveCourse"&&modalCallback){modalCallback();return}
- if(e.target.id==="saveNote"&&modalCallback){modalCallback();return}
- if(e.target.id==="saveTask"&&modalCallback){modalCallback();return}
- if(e.target.id==="saveHomework"&&modalCallback){modalCallback();return}
- if(e.target.id==="saveFlash"&&modalCallback){modalCallback();return}
+byId("importFile").addEventListener("change",async event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  const imported=JSON.parse(await file.text());
+  if(!imported||typeof imported!=="object"||!Array.isArray(imported.courses))throw new Error("Fichier invalide");
+  if(!confirm("Remplacer les données actuelles par cette sauvegarde ?"))return;
+  db={...defaults,...imported};
+  ["courses","tasks","cards","errors","sessions","results","exams"].forEach(k=>{db[k]=safeArray(db[k])});
+  save();renderAll();notify("Sauvegarde importée.");
+ }catch(e){notify("Fichier de sauvegarde invalide.")}
+ event.target.value="";
 });
-function handleAction(action,id,subject){
- const idx=(arr)=>arr.findIndex(x=>x.id===id);
- switch(action){
- case"done-task":{const t=data.tasks[idx(data.tasks)];if(t&&!t.done){t.done=true;xp(5);save();renderTasks();renderHome()}break}
- case"delete-task":data.tasks=data.tasks.filter(x=>x.id!==id);save();renderTasks();break;
- case"done-homework":{const h=data.homeworks[idx(data.homeworks)];if(h){h.done=true;xp(5);save();renderHomework()}break}
- case"delete-homework":data.homeworks=data.homeworks.filter(x=>x.id!==id);save();renderHomework();break;
- case"edit-course":{const c=data.courses.find(x=>x.id===id);if(c)addCourseForm(c);break}
- case"delete-course":if(confirm("Supprimer ce cours ?")){data.courses=data.courses.filter(x=>x.id!==id);save();renderAll()}break;
- case"edit-note":{const n=data.notes.find(x=>x.id===id);if(n)addNoteForm(n);break}
- case"delete-note":data.notes=data.notes.filter(x=>x.id!==id);save();renderNotes();break;
- case"delete-question":data.questions=data.questions.filter(x=>x.id!==id);save();renderQuestionBank();break;
- case"resolve-error":data.errors=data.errors.filter(x=>x.id!==id);xp(3);save();renderErrors();break;
- case"delete-error":data.errors=data.errors.filter(x=>x.id!==id);save();renderErrors();break;
- case"delete-flash":data.flashcards=data.flashcards.filter(x=>x.id!==id);save();renderFlash();break;
- case"subject-test":$("placementSubject").value=subject;go("placement");break;
- }
-}
-bind("addCourse","click",()=>addCourseForm());
-bind("addNote","click",()=>addNoteForm());
-bind("addTask","click",addTaskForm);
-bind("addHomework","click",addHomeworkForm);
-bind("addFlash","click",addFlashForm);
-bind("modalClose","click",closeModal);
-bind("modal","click",e=>{if(e.target===$("modal"))closeModal()});
-bind("generateQuiz","click",generateAIQuiz);
-bind("startPlacement","click",startPlacement);
-bind("startExam","click",startExam);
-bind("addManualQuestion","click",()=>{
- const question=$("manualQuestion").value.trim(),answer=$("manualAnswer").value.trim();
- const wrong=$("manualWrong").value.split(";").map(x=>x.trim()).filter(Boolean);
- if(!question||!answer||wrong.length<1){toast("Ajoute une question, la bonne réponse et au moins une mauvaise réponse");return}
- const options=[answer,...wrong].sort(()=>Math.random()-.5);
- data.questions.push({id:uid(),subject:"",question,options,correctIndex:options.indexOf(answer),answer});
- save();$("manualQuestion").value="";$("manualAnswer").value="";$("manualWrong").value="";renderQuestionBank();toast("Question ajoutée");
-});
-bind("oralPrompt","click",()=>{
- const c=data.courses.find(x=>x.id===$("oralCourse").value);
- if(!c){toast("Sélectionne un cours");return}
- const prompts=["Présente les idées principales de ce chapitre et explique leur importance.","Définis les notions essentielles et illustre-les avec des exemples.","Explique le lien entre les différentes parties de ce cours.","Présente ce chapitre comme si tu devais l'enseigner à un camarade."];
- $("oralOutput").innerHTML=`<div class="notice"><b>${esc(c.title)}</b><p>${esc(prompts[Math.floor(Math.random()*prompts.length)])}</p><p>Prépare une réponse de 2 à 3 minutes, puis compare-la à ton cours.</p></div><textarea placeholder="Écris ici les points importants de ta réponse..."></textarea>`;
-});
-bind("timerStart","click",startTimer);
-bind("timerPause","click",pauseTimer);
-bind("timerStop","click",()=>{if(timerRunning)pauseTimer();finishTimer(false)});
-bind("saveSettings","click",()=>{
- data.examDate=$("examDate").value;data.goal=Math.max(5,Math.min(600,Number($("dailyGoal").value)||30));data.name=$("userName").value.trim();save();renderTop();toast("Paramètres enregistrés");
-});
-bind("exportData","click",exportData);
-bind("importFile","change",e=>{if(e.target.files&&e.target.files[0])importData(e.target.files[0]);e.target.value=""});
-bind("testWorker","click",async()=>{
- $("workerStatus").textContent="Test en cours...";
- try{const r=await fetch("https://cap-revisions-ai.sltfilsdepinguoin.workers.dev/quiz",{method:"OPTIONS"});$("workerStatus").textContent="Le serveur répond (HTTP "+r.status+")."}
- catch(e){$("workerStatus").textContent="Connexion non confirmée. Le navigateur ou le serveur peut bloquer cette requête."}
-});
+
+/* Initialisation protégée : une erreur de rendu ne bloque pas la navigation. */
 function init(){
- $("examDate").value=data.examDate||"";$("dailyGoal").value=data.goal;$("userName").value=data.name||"";
- renderAll();
- const page=data.activePage;
- go(page&&$("page-"+page)?page:"home");
+ try{
+  const stored=localStorage.getItem("cap-revisions-active-tab");
+  const valid=stored&&byId("page-"+stored)?stored:"home";
+  if(!byId("taskForm").elements.date.value)byId("taskForm").elements.date.value=today();
+  renderAll();go(valid);updateTimer();
+ }catch(e){
+  console.error("Erreur d'initialisation Cap Révisions :",e);
+  notify("Une erreur est survenue pendant le chargement. Recharge la page.");
+ }
 }
 init();
-})();
 </script>
 </body>
 </html>
