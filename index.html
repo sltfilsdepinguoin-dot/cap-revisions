@@ -3,548 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#635bdb">
-<title>Cap Révisions — Réussir autrement</title>
+<meta name="theme-color" content="#625bd8">
+<title>Cap Révisions — Version 7</title>
 <style>
-:root{
- --primary:#635bdb;--primary2:#5148c7;--bg:#f5f6fb;--surface:#fff;
- --text:#25263a;--muted:#85879a;--border:#e9eaf2;--green:#20a77a;
- --red:#e45d70;--orange:#e99b45;--blue:#4b91df;--shadow:0 8px 30px #25263a0b;
- --radius:17px
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#fff;border-right:1px solid var(--border);padding:24px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px}
-.logo{width:39px;height:39px;border-radius:13px;background:var(--primary);color:white;display:grid;place-items:center;font-weight:900;font-size:20px}
-.brand strong{font-size:18px;letter-spacing:-.5px}
-.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.nav-label{font-size:10px;font-weight:800;color:#a1a2b1;letter-spacing:1.2px;padding:15px 11px 8px}
-.nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#77798c;padding:11px 12px;border-radius:11px;text-align:left;font-size:13px;font-weight:600;margin:2px 0}
-.nav:hover{background:#f5f4ff;color:var(--primary)}
-.nav.active{background:#efeeff;color:var(--primary);font-weight:800}
-.nav .ico{width:20px;text-align:center;font-size:16px}
-.sidebar-bottom{margin-top:25px;padding:14px;background:#f7f6ff;border-radius:14px}
-.sidebar-bottom strong{font-size:12px}
-.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.5}
-.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
-.topbar{height:72px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}
-.top-left{display:flex;align-items:center;gap:13px}
-.topbar h2{font-size:15px;margin:0}
-.top-right{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px}
-.avatar{width:35px;height:35px;border-radius:50%;background:#eeedff;color:var(--primary);display:grid;place-items:center;font-weight:800}
-.mobile-menu{display:none;border:0;background:none;font-size:22px}
-.content{padding:30px 34px 60px;max-width:1450px;margin:auto}
-.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:25px}
-.page-head h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px}
-.page-head p{margin:0;color:var(--muted);font-size:13px}
-.grid{display:grid;gap:17px}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);min-width:0}
-.card h3{font-size:14px;margin:0 0 15px}
-.stat-label{font-size:12px;color:var(--muted)}
-.stat-value{font-size:28px;font-weight:850;letter-spacing:-1px;margin:9px 0 5px}
-.stat-foot{font-size:11px;color:var(--muted)}
-.stat-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;margin-bottom:13px}
-.purple{background:#efeeff;color:var(--primary)}
-.green{background:#e8f8f1;color:var(--green)}
-.orange{background:#fff4e7;color:var(--orange)}
-.blue{background:#eaf3ff;color:var(--blue)}
-.red{background:#fff0f2;color:var(--red)}
-.progress{height:8px;background:#eeeef4;border-radius:20px;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--primary);border-radius:20px}
-.progress.greenbar span{background:var(--green)}
-.progress.orangebar span{background:var(--orange)}
-.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--primary);color:white;font-size:12px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.btn:hover{background:var(--primary2)}
-.btn.secondary{background:#f0efff;color:var(--primary)}
-.btn.secondary:hover{background:#e5e3ff}
-.btn.outline{background:#fff;border:1px solid var(--border);color:var(--text)}
-.btn.danger{background:#fff0f2;color:var(--red)}
-.btn.small{padding:7px 10px;font-size:11px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
-.field label{font-size:12px;font-weight:700;color:#55566a}
-.field input,.field textarea,.field select,input,textarea,select{width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 12px;background:#fff;color:var(--text);outline:none;font-size:13px}
-.field textarea{min-height:115px;resize:vertical;line-height:1.5}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #635bdb15}
-.muted{color:var(--muted)}
-.smalltext{font-size:11px;color:var(--muted)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.stack{display:flex;flex-direction:column;gap:12px}
-.item{border:1px solid var(--border);border-radius:12px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.item strong{font-size:13px}
-.item p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.tag{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;background:#f0efff;color:var(--primary);font-size:10px;font-weight:800}
-.tag.green-tag{background:#e8f8f1;color:var(--green)}
-.tag.orange-tag{background:#fff4e7;color:#bd7a25}
-.tag.red-tag{background:#fff0f2;color:var(--red)}
-.hero{background:linear-gradient(120deg,#5d56d4,#8179ec);color:white;border-radius:20px;padding:27px 29px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px;overflow:hidden;position:relative}
-.hero h1{font-size:25px;margin:0 0 8px;letter-spacing:-.7px}
-.hero p{font-size:12px;color:#e3e1ff;margin:0 0 18px}
-.hero .btn{background:white;color:var(--primary)}
-.hero-graphic{font-size:76px;opacity:.8;padding-right:25px}
-.section-title{font-size:15px;font-weight:850;margin:27px 0 14px}
-.subject-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--primary);margin-right:7px}
-.empty{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px}
-.empty b{display:block;font-size:28px;margin-bottom:10px}
-.lesson{padding:15px;border:1px solid var(--border);border-radius:13px;margin:10px 0}
-.lesson h4{margin:0 0 8px;font-size:14px}
-.lesson p{white-space:pre-wrap;font-size:12px;line-height:1.65;color:#66687b;margin:0}
-.flashcard{background:linear-gradient(135deg,#625bd8,#8b82ee);color:#fff;border-radius:18px;min-height:210px;padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer}
-.flashcard .fc-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;opacity:.7;margin-bottom:17px}
-.flashcard .fc-content{font-size:20px;font-weight:750;line-height:1.4}
-.quiz-option{border:1px solid var(--border);border-radius:11px;padding:13px;margin:9px 0;cursor:pointer;font-size:13px}
-.quiz-option:hover{border-color:var(--primary);background:#f8f7ff}
-.quiz-option.selected{border-color:var(--primary);background:#efeeff;color:var(--primary);font-weight:750}
-.quiz-option.correct{border-color:var(--green);background:#e8f8f1}
-.quiz-option.wrong{border-color:var(--red);background:#fff0f2}
-.timer{font-size:48px;font-weight:850;letter-spacing:-2px;text-align:center;margin:15px 0}
-.chart-bars{display:flex;align-items:flex-end;gap:12px;height:145px;padding-top:15px}
-.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px}
-.chart-bar{width:100%;max-width:36px;border-radius:7px 7px 2px 2px;background:#8179ec;min-height:3px}
-.chart-col small{font-size:10px;color:var(--muted)}
-.notice{background:#f5f4ff;border:1px solid #e8e6ff;color:#5a54bd;padding:13px;border-radius:11px;font-size:12px;line-height:1.5;margin:12px 0}
-.toast{position:fixed;bottom:22px;right:22px;background:#292a3d;color:#fff;padding:13px 18px;border-radius:11px;font-size:12px;z-index:100;box-shadow:var(--shadow);display:none;max-width:340px}
-.toast.show{display:block}
-.modal-backdrop{position:fixed;inset:0;background:#17172a80;display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
-.modal-backdrop.open{display:flex}
-.modal{background:white;border-radius:18px;padding:23px;width:min(520px,100%);max-height:90vh;overflow-y:auto}
-.modal h3{margin:0 0 15px}
-.mobile-nav{display:none}
+:root{--p:#625bd8;--p2:#5048bd;--bg:#f5f6fb;--white:#fff;--ink:#25263a;--muted:#85879a;--line:#e9eaf2;--green:#20a77a;--red:#df5c70;--orange:#e99b45;--blue:#4b91df;--shadow:0 7px 25px #20203a0a;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#fff;border-right:1px solid var(--line);padding:22px 14px;overflow:auto;z-index:20}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 24px}.logo{height:39px;width:39px;border-radius:13px;background:var(--p);color:white;display:grid;place-items:center;font-size:20px;font-weight:900}.brand strong{font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.nav-label{font-size:10px;font-weight:850;letter-spacing:1.2px;color:#a1a2b1;padding:15px 11px 7px}.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#77798c;padding:10px 12px;border-radius:10px;text-align:left;font-size:12px;font-weight:650;margin:2px 0}.nav:hover,.nav.active{background:#efeeff;color:var(--p)}.nav.active{font-weight:850}.nav .ico{width:20px;text-align:center;font-size:16px}.side-note{margin-top:24px;padding:14px;background:#f7f6ff;border-radius:13px;font-size:11px;color:var(--muted);line-height:1.5}.side-note strong{color:var(--ink)}
+.main{margin-left:245px;min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:10}.topbar h2{font-size:15px;margin:0}.top-right{display:flex;align-items:center;gap:15px;color:var(--muted);font-size:12px}.avatar{height:34px;width:34px;border-radius:50%;background:#efeeff;color:var(--p);display:grid;place-items:center;font-weight:850}.mobile-menu{display:none;border:0;background:none;font-size:22px}.content{max-width:1450px;margin:auto;padding:28px 32px 60px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:23px}.page-head h1{font-size:25px;letter-spacing:-.7px;margin:0 0 7px}.page-head p{font-size:12px;color:var(--muted);margin:0}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}.card h3{font-size:14px;margin:0 0 14px}.stat-label{font-size:11px;color:var(--muted)}.stat-value{font-size:27px;font-weight:900;letter-spacing:-1px;margin:8px 0 4px}.stat-foot,.smalltext{font-size:11px;color:var(--muted)}.stat-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;font-size:18px}.purple{background:#efeeff;color:var(--p)}.green{background:#e8f8f1;color:var(--green)}.orange{background:#fff4e7;color:var(--orange)}.blue{background:#eaf3ff;color:var(--blue)}.red{background:#fff0f2;color:var(--red)}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--p);color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{background:var(--p2)}.btn.secondary{background:#efeeff;color:var(--p)}.btn.outline{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#fff0f2;color:var(--red)}.btn.small{padding:7px 10px;font-size:11px}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:12px;font-weight:750;color:#55566a}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);font-size:13px;outline:none}.field textarea{min-height:105px;resize:vertical;line-height:1.5}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--p);box-shadow:0 0 0 3px #625bd817}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:flex;flex-direction:column;gap:10px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.item strong{font-size:12px}.item p{font-size:11px;color:var(--muted);margin:5px 0 0}.tag{display:inline-flex;padding:5px 9px;border-radius:30px;background:#efeeff;color:var(--p);font-size:10px;font-weight:850}.tag.green-tag{background:#e8f8f1;color:var(--green)}.tag.orange-tag{background:#fff4e7;color:#bd7a25}.tag.red-tag{background:#fff0f2;color:var(--red)}.progress{height:8px;border-radius:20px;background:#eeeef4;overflow:hidden}.progress span{height:100%;display:block;background:var(--p);border-radius:20px}.progress.greenbar span{background:var(--green)}.progress.orangebar span{background:var(--orange)}.hero{background:linear-gradient(120deg,#5d56d4,#8179ec);color:#fff;border-radius:19px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px}.hero h1{font-size:24px;margin:0 0 8px}.hero p{font-size:12px;color:#e3e1ff;margin:0 0 17px}.hero .btn{background:white;color:var(--p)}.hero-symbol{font-size:65px;opacity:.8;padding-right:20px}.section-title{font-size:15px;font-weight:900;margin:26px 0 13px}.notice{background:#f4f3ff;border:1px solid #e8e6ff;color:#5a54bd;padding:12px;border-radius:11px;font-size:12px;line-height:1.5;margin:12px 0}.empty{text-align:center;padding:27px 12px;color:var(--muted);font-size:12px}.empty b{display:block;font-size:26px;margin-bottom:8px}.muted{color:var(--muted)}.bar-chart{display:flex;align-items:flex-end;gap:12px;height:135px;padding-top:15px}.bar-col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}.bar{width:100%;max-width:35px;background:#8179ec;border-radius:6px 6px 2px 2px;min-height:3px}.bar-col small{font-size:10px;color:var(--muted)}.quiz-option{padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;font-size:12px}.quiz-option:hover,.quiz-option.selected{border-color:var(--p);background:#f2f1ff;color:var(--p)}.quiz-option.correct{border-color:var(--green);background:#e8f8f1;color:#16845f}.quiz-option.wrong{border-color:var(--red);background:#fff0f2;color:#c64c61}.timer{font-size:46px;font-weight:900;letter-spacing:-2px;text-align:center;margin:15px 0}.flashcard{background:linear-gradient(135deg,#625bd8,#8b82ee);color:white;border-radius:17px;min-height:200px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer}.flashcard strong{font-size:20px;line-height:1.4}.flashcard small{font-size:10px;opacity:.75;margin-bottom:15px;text-transform:uppercase;letter-spacing:1px}.toast{position:fixed;bottom:20px;right:20px;background:#292a3d;color:#fff;padding:13px 17px;border-radius:10px;font-size:12px;z-index:100;display:none;max-width:340px}.toast.show{display:block}.modal-backdrop{position:fixed;inset:0;background:#17172a80;display:none;align-items:center;justify-content:center;padding:18px;z-index:60}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:17px;padding:22px;width:min(540px,100%);max-height:90vh;overflow:auto}.modal h3{margin:0 0 14px}.mobile-nav{display:none}
 @media(max-width:1050px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
- .sidebar{transform:translateX(-100%);transition:.2s;width:260px;box-shadow:var(--shadow)}
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0;width:100%}.topbar{padding:0 17px;height:62px}
- .mobile-menu{display:block}.content{padding:22px 15px 85px}
- .hero{padding:22px}.hero h1{font-size:21px}.hero-graphic{font-size:45px;padding:0}
- .g4,.g3,.g2{grid-template-columns:1fr}
- .page-head h1{font-size:22px}
- .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:30;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
- .mobile-nav button{border:0;background:none;color:#85879a;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
- .mobile-nav button.active{color:var(--primary);font-weight:800}
- .mobile-nav span{font-size:18px}
- .top-right .date-label{display:none}
-}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s;width:260px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:60px;padding:0 15px}.mobile-menu{display:block}.content{padding:20px 14px 90px}.hero{padding:20px}.hero h1{font-size:20px}.hero-symbol{font-size:42px;padding:0}.g4,.g3,.g2{grid-template-columns:1fr}.page-head h1{font-size:21px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:none;color:#85879a;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.mobile-nav button.active{color:var(--p);font-weight:850}.mobile-nav span{font-size:18px}.top-right .date-label{display:none}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
+<div class="sidebar" id="sidebar">
  <div class="brand"><div class="logo">C</div><div><strong>Cap Révisions</strong><small>Ton espace de réussite</small></div></div>
- <div class="nav-label">ESPACE PERSONNEL</div>
- <button class="nav active" data-page="home"><span class="ico">⌂</span> Tableau de bord</button>
- <button class="nav" data-page="parcours"><span class="ico">◉</span> Mon parcours</button>
- <button class="nav" data-page="planning"><span class="ico">▦</span> Planning</button>
- <button class="nav" data-page="devoirs"><span class="ico">✓</span> Devoirs</button>
- <div class="nav-label">APPRENDRE</div>
- <button class="nav" data-page="cours"><span class="ico">▤</span> Mes cours</button>
- <button class="nav" data-page="fiches"><span class="ico">▧</span> Fiches de révision</button>
- <button class="nav" data-page="flashcards"><span class="ico">▣</span> Flashcards</button>
- <button class="nav" data-page="quiz"><span class="ico">✦</span> Quiz intelligents</button>
- <button class="nav" data-page="examens"><span class="ico">◷</span> Examens blancs</button>
- <button class="nav" data-page="erreurs"><span class="ico">↻</span> Carnet d'erreurs</button>
- <button class="nav" data-page="oral"><span class="ico">◉</span> Entraînement oral</button>
- <div class="nav-label">PERFORMANCE</div>
- <button class="nav" data-page="focus"><span class="ico">◷</span> Concentration</button>
- <button class="nav" data-page="stats"><span class="ico">▥</span> Statistiques</button>
- <button class="nav" data-page="settings"><span class="ico">⚙</span> Paramètres</button>
- <div class="sidebar-bottom"><strong>Un objectif à la fois.</strong><p>Chaque session de travail te rapproche de tes examens.</p></div>
-</aside>
-<main class="main">
- <header class="topbar">
-  <div class="top-left"><button class="mobile-menu" id="menuBtn">☰</button><h2 id="topTitle">Tableau de bord</h2></div>
-  <div class="top-right"><span class="date-label" id="todayLabel"></span><span>◆ <b id="xpTop">0 XP</b></span><div class="avatar" id="avatarTop">É</div></div>
- </header>
- <div class="content" id="content"></div>
-</main>
+ <div class="nav-label">MON ESPACE</div>
+ <button class="nav active" data-page="home"><span class="ico">⌂</span>Tableau de bord</button>
+ <button class="nav" data-page="priorities"><span class="ico">◈</span>Mes priorités</button>
+ <button class="nav" data-page="planning"><span class="ico">▦</span>Planning</button>
+ <button class="nav" data-page="tasks"><span class="ico">✓</span>Devoirs</button>
+ <div class="nav-label">APPRENTISSAGE</div>
+ <button class="nav" data-page="courses"><span class="ico">▤</span>Mes cours</button>
+ <button class="nav" data-page="cards"><span class="ico">▣</span>Flashcards</button>
+ <button class="nav" data-page="review"><span class="ico">↻</span>Révision espacée</button>
+ <button class="nav" data-page="questions"><span class="ico">?</span>Banque de questions</button>
+ <button class="nav" data-page="quiz"><span class="ico">✦</span>Quiz</button>
+ <button class="nav" data-page="exams"><span class="ico">◷</span>Examens blancs</button>
+ <button class="nav" data-page="errors"><span class="ico">⚑</span>Carnet d'erreurs</button>
+ <div class="nav-label">PROGRESSION</div>
+ <button class="nav" data-page="focus"><span class="ico">◴</span>Concentration</button>
+ <button class="nav" data-page="stats"><span class="ico">▥</span>Statistiques</button>
+ <button class="nav" data-page="settings"><span class="ico">⚙</span>Paramètres</button>
+ <div class="side-note"><strong>La régularité fait la différence.</strong><br>Une petite session chaque jour vaut mieux qu'une longue séance improvisée.</div>
 </div>
-<nav class="mobile-nav">
- <button class="active" data-page="home"><span>⌂</span>Accueil</button>
- <button data-page="cours"><span>▤</span>Cours</button>
- <button data-page="quiz"><span>✦</span>Quiz</button>
- <button data-page="planning"><span>▦</span>Planning</button>
- <button data-page="stats"><span>▥</span>Stats</button>
-</nav>
+<div class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="mobile-menu" id="menuBtn">☰</button><h2 id="topTitle">Tableau de bord</h2></div><div class="top-right"><span class="date-label" id="todayLabel"></span><span>◆ <b id="xpTop">0 XP</b></span><div class="avatar" id="avatarTop">É</div></div></header>
+<main class="content" id="content"></main>
+</div>
+<nav class="mobile-nav"><button class="active" data-page="home"><span>⌂</span>Accueil</button><button data-page="courses"><span>▤</span>Cours</button><button data-page="quiz"><span>✦</span>Quiz</button><button data-page="review"><span>↻</span>Réviser</button><button data-page="stats"><span>▥</span>Stats</button></nav>
 <div class="toast" id="toast"></div>
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
-
 <script>
-(function(){
+(()=>{
 "use strict";
-const STORE="cap-revisions-v6";
+const KEY="cap-revisions-v7";
 const AI_URL="https://cap-revisions-ai.sltfilsdepinguoin.workers.dev/quiz";
 const SUBJECTS=["Philosophie","Histoire-Géographie","Enseignement scientifique","Anglais","Mathématiques","Spécialité 1","Spécialité 2","Autre"];
-const TITLES={home:"Tableau de bord",parcours:"Mon parcours",planning:"Planning",devoirs:"Mes devoirs",cours:"Mes cours",fiches:"Fiches de révision",flashcards:"Flashcards",quiz:"Quiz intelligents",examens:"Examens blancs",erreurs:"Carnet d'erreurs",oral:"Entraînement oral",focus:"Concentration",stats:"Statistiques",settings:"Paramètres"};
-const $=s=>document.querySelector(s);
-const $$=s=>Array.from(document.querySelectorAll(s));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const TITLES={home:"Tableau de bord",priorities:"Mes priorités",planning:"Planning",tasks:"Devoirs",courses:"Mes cours",cards:"Flashcards",review:"Révision espacée",questions:"Banque de questions",quiz:"Quiz",exams:"Examens blancs",errors:"Carnet d'erreurs",focus:"Concentration",stats:"Statistiques",settings:"Paramètres"};
+const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
-const dateFR=d=>{if(!d)return "Sans date";return new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})};
-const defaults=()=>({version:6,profile:{name:"Élève",goal:60,examDate:""},courses:[],cards:[],tasks:[],sessions:[],results:[],errors:[],exams:[],xp:0,streak:0,lastStudy:"",settings:{dailyGoal:60,theme:"light"}});
-let state=load(),page="home",timerInterval=null,timerSeconds=25*60,timerRunning=false,flashIndex=0,flashBack=false,quizState=null,examState=null;
+const dateFR=d=>d?new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"Sans date";
+const defaults=()=>({version:7,profile:{name:"Élève",examDate:""},settings:{dailyGoal:60,weeklyGoal:420},courses:[],cards:[],questions:[],tasks:[],sessions:[],results:[],errors:[],exams:[],xp:0,orals:[]});
 function load(){
  try{
-  const raw=localStorage.getItem(STORE);
-  if(raw){const parsed=JSON.parse(raw);return {...defaults(),...parsed,profile:{...defaults().profile,...parsed.profile},settings:{...defaults().settings,...parsed.settings}};}
-  const old=localStorage.getItem("cap-revisions-v5");
-  if(old){const p=JSON.parse(old);const d=defaults();d.courses=Array.isArray(p.courses)?p.courses:[];d.cards=Array.isArray(p.flashcards)?p.flashcards:[];d.tasks=Array.isArray(p.tasks)?p.tasks:[];d.xp=Number(p.xp)||0;return d;}
- }catch(e){console.warn("Données locales illisibles",e);}
+  const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);const d=defaults();return {...d,...p,profile:{...d.profile,...p.profile},settings:{...d.settings,...p.settings}};}
+  for(const oldKey of ["cap-revisions-v6","cap-revisions-v5"]){const rawOld=localStorage.getItem(oldKey);if(rawOld){const p=JSON.parse(rawOld),d=defaults();Object.keys(d).forEach(k=>{if(p[k]!==undefined)d[k]=p[k]});if(Array.isArray(p.flashcards)&&!d.cards.length)d.cards=p.flashcards;return d;}}
+ }catch(e){console.warn("Import local impossible",e)}
  return defaults();
 }
-function save(){try{localStorage.setItem(STORE,JSON.stringify(state));updateTop();}catch(e){toast("Sauvegarde impossible : espace de stockage insuffisant.");}}
-function updateTop(){$("#xpTop").textContent=(state.xp||0)+" XP";$("#avatarTop").textContent=(state.profile.name||"É").trim().charAt(0).toUpperCase()||"É";}
-function toast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),3000);}
-function addXP(n){state.xp=(state.xp||0)+n;save();}
-function navigate(p){if(!TITLES[p])return;page=p;$$(".nav,.mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));$("#topTitle").textContent=TITLES[p];$("#sidebar").classList.remove("open");render();}
-function empty(icon,title,desc){return `<div class="empty"><b>${icon}</b><strong>${esc(title)}</strong><p>${esc(desc)}</p></div>`;}
-function pageHead(title,desc,action=""){return `<div class="page-head"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`;}
-function card(title,content,extra=""){return `<section class="card ${extra}"><h3>${title}</h3>${content}</section>`;}
-function progress(value,color=""){return `<div class="progress ${color}"><span style="width:${Math.max(0,Math.min(100,value))}%"></span></div>`;}
-function subjectOptions(selected=""){return SUBJECTS.map(s=>`<option ${s===selected?"selected":""}>${esc(s)}</option>`).join("");}
+let s=load(),page="home",quiz=null,flashIndex=0,flashBack=false,timer=25*60,timerInitial=25*60,timerRun=null,exam=null,oralSeconds=300,oralRun=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));topUpdate()}catch(e){toast("Impossible de sauvegarder les données.")}}
+function topUpdate(){$("#xpTop").textContent=(s.xp||0)+" XP";$("#avatarTop").textContent=(s.profile.name||"É").trim().charAt(0).toUpperCase()||"É"}
+function xp(n){s.xp=(s.xp||0)+n;save()}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),3000)}
+function go(p){if(!TITLES[p])return;page=p;document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));$("#topTitle").textContent=TITLES[p];$("#sidebar").classList.remove("open");render()}
+function head(t,d,a=""){return `<div class="page-head"><div><h1>${t}</h1><p>${d}</p></div>${a}</div>`}
+function stat(i,l,v,f,c){return `<div class="card"><div class="stat-icon ${c}">${i}</div><div class="stat-label">${l}</div><div class="stat-value">${v}</div><div class="stat-foot">${f}</div></div>`}
+function bar(p,c=""){return `<div class="progress ${c}"><span style="width:${Math.max(0,Math.min(100,p))}%"></span></div>`}
+function empty(i,t,d){return `<div class="empty"><b>${i}</b><strong>${t}</strong><p>${d}</p></div>`}
+function options(sel=""){return SUBJECTS.map(x=>`<option ${x===sel?"selected":""}>${esc(x)}</option>`).join("")}
+function modal(h){$("#modal").innerHTML=h;$("#modalBackdrop").classList.add("open")}
+function close(){ $("#modalBackdrop").classList.remove("open")}
 function render(){
- const c=$("#content");if(!c)return;
- const pages={home:homePage,parcours:parcoursPage,planning:planningPage,devoirs:devoirsPage,cours:coursesPage,fiches:fichesPage,flashcards:flashcardsPage,quiz:quizPage,examens:examsPage,erreurs:errorsPage,oral:oralPage,focus:focusPage,stats:statsPage,settings:settingsPage};
- c.innerHTML=(pages[page]||homePage)();
- if(page==="flashcards")renderFlashcard();
- if(page==="focus")updateTimerDisplay();
+ const pages={home,priorities,planning,tasks,courses,cards,review,questions,quizPage,exams,errors,focus,stats,settings};
+ $("#content").innerHTML=(pages[page]||home)();
+ if(page==="cards")showCard();
+ if(page==="focus")showTimer();
 }
-function homePage(){
- const done=state.tasks.filter(t=>t.done).length,total=state.tasks.length;
- const minutes=state.sessions.filter(s=>s.date===today()).reduce((a,s)=>a+(s.minutes||0),0);
- const goal=state.settings.dailyGoal||60,pct=Math.min(100,Math.round(minutes/goal*100));
- const upcoming=state.tasks.filter(t=>!t.done).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).slice(0,4);
- const recent=state.courses.slice(-4).reverse();
- return `<div class="hero"><div><h1>Bonjour ${esc(state.profile.name||"")}, prêt à progresser ?</h1><p>Organise tes révisions et avance vers tes objectifs.</p><button class="btn" data-action="go" data-page="focus">Commencer une session →</button></div><div class="hero-graphic">✦</div></div>
- <div class="grid g4">
- ${stat("▤","Cours enregistrés",state.courses.length,"Tes supports de travail","purple")}
- ${stat("✓","Devoirs terminés",done+"/"+total,"Ton travail effectué","green")}
- ${stat("◷","Temps aujourd'hui",minutes+" min","Objectif : "+goal+" min","orange")}
- ${stat("◆","Expérience",state.xp+" XP","Continue à apprendre","blue")}
- </div>
- <div class="grid g2" style="margin-top:18px">
- ${card("Objectif quotidien",`<div class="row"><strong style="font-size:25px">${pct}%</strong><span class="smalltext">${minutes} / ${goal} minutes</span></div>${progress(pct)}<p class="smalltext">Les sessions de concentration sont ajoutées automatiquement.</p><button class="btn secondary small" data-action="go" data-page="focus">Lancer le minuteur</button>`)}
- ${card("Tes prochaines échéances",upcoming.length?`<div class="stack">${upcoming.map(t=>`<div class="item"><div><strong>${esc(t.title)}</strong><p>${esc(t.subject)} · ${dateFR(t.date)}</p></div><span class="tag ${t.date&&t.date<today()?"red-tag":"orange-tag"}">${t.date&&t.date<today()?"En retard":"À faire"}</span></div>`).join("")}</div>`:empty("✓","Aucune échéance","Ajoute tes devoirs pour organiser ton travail.")+`<button class="btn secondary small" data-action="go" data-page="devoirs">Ajouter un devoir</button>`)}
- </div>
- <div class="section-title">Accès rapide</div>
- <div class="grid g3">
- ${quick("▤","Ajouter un cours","Enregistre tes supports","courses")}
- ${quick("✦","Créer un quiz","Teste tes connaissances","quiz")}
- ${quick("▣","Réviser avec des cartes","Mémorise efficacement","flashcards")}
- </div>
- <div class="section-title">Derniers cours ajoutés</div>
- ${recent.length?`<div class="grid g2">${recent.map(courseTile).join("")}</div>`:empty("▤","Ton espace de cours est vide","Ajoute ton premier cours pour commencer à construire tes révisions.")}
- `;
+function home(){
+ const mins=s.sessions.filter(x=>x.date===today()).reduce((a,x)=>a+x.minutes,0);
+ const due=s.cards.filter(c=>!c.nextReview||c.nextReview<=today()).length;
+ const pending=s.tasks.filter(x=>!x.done).length;
+ const avg=s.results.length?Math.round(s.results.reduce((a,x)=>a+x.score,0)/s.results.length):null;
+ const urgent=priorityItems().slice(0,3);
+ return `<div class="hero"><div><h1>Bonjour ${esc(s.profile.name)}.</h1><p>Voici les actions les plus utiles pour avancer aujourd'hui.</p><button class="btn" data-action="go" data-page="priorities">Voir mes priorités →</button></div><div class="hero-symbol">✦</div></div>
+ <div class="grid g4">${stat("▤","Cours",s.courses.length,"Supports enregistrés","purple")}${stat("◷","Aujourd'hui",mins+" min","Objectif : "+s.settings.dailyGoal+" min","orange")}${stat("↻","Cartes à revoir",due,"Révisions dues","blue")}${stat("✓","Devoirs à faire",pending,"Tâches en attente","green")}</div>
+ <div class="grid g2" style="margin-top:17px">
+ <div class="card"><h3>Objectif quotidien</h3><div class="row"><strong style="font-size:24px">${Math.min(100,Math.round(mins/s.settings.dailyGoal*100))}%</strong><span class="smalltext">${mins} / ${s.settings.dailyGoal} min</span></div>${bar(mins/s.settings.dailyGoal*100)}<p class="smalltext">Une session terminée est automatiquement comptabilisée.</p><button class="btn secondary small" data-action="go" data-page="focus">Lancer une session</button></div>
+ <div class="card"><h3>Résultats aux quiz</h3><div class="stat-value">${avg===null?"—":avg+"%"}</div>${bar(avg||0,avg>=70?"greenbar":"")}<p class="smalltext">${s.results.length} quiz enregistrés. Les erreurs sont ajoutées au carnet.</p><button class="btn secondary small" data-action="go" data-page="quiz">Faire un quiz</button></div>
+ </div><div class="section-title">Tes trois prochaines priorités</div>${urgent.length?`<div class="stack">${urgent.map(priorityRow).join("")}</div>`:empty("✓","Aucune priorité urgente","Ajoute un cours, une tâche ou des flashcards pour organiser ton travail.")}
+ <div class="section-title">Accès rapide</div><div class="grid g3"><div class="card"><strong>Créer un cours</strong><p class="smalltext">Ajoute un chapitre à ta bibliothèque.</p><button class="btn secondary small" data-action="add-course">Ajouter</button></div><div class="card"><strong>Créer des cartes</strong><p class="smalltext">Mémorise les notions importantes.</p><button class="btn secondary small" data-action="add-card">Ajouter</button></div><div class="card"><strong>Planifier un devoir</strong><p class="smalltext">Garde le contrôle des échéances.</p><button class="btn secondary small" data-action="add-task">Ajouter</button></div></div>`;
 }
-function stat(icon,label,value,foot,color){return `<div class="card"><div class="stat-icon ${color}">${icon}</div><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-foot">${foot}</div></div>`;}
-function quick(icon,title,desc,p){return `<div class="card row"><div><div style="font-size:22px;margin-bottom:9px">${icon}</div><strong style="font-size:13px">${title}</strong><p class="smalltext">${desc}</p></div><button class="btn secondary small" data-action="go" data-page="${p}">Ouvrir</button></div>`;}
-function courseTile(c){return `<div class="item"><div><strong>${esc(c.title)}</strong><p>${esc(c.subject)} · ${dateFR(c.created)}</p></div><button class="btn secondary small" data-action="view-course" data-id="${c.id}">Ouvrir</button></div>`;}
-function parcoursPage(){
- const subjects=[...new Set([...SUBJECTS,...state.courses.map(c=>c.subject)])];
- return `${pageHead("Mon parcours","Visualise ton travail et identifie les matières à renforcer.")}
- <div class="grid g3">
- ${stat("▤","Matières travaillées",new Set(state.courses.map(c=>c.subject)).size,"Avec au moins un cours","purple")}
- ${stat("✦","Quiz réalisés",state.results.length,"Évaluations enregistrées","blue")}
- ${stat("↻","Erreurs à revoir",state.errors.filter(e=>!e.done).length,"Notions à retravailler","orange")}
- </div><div class="section-title">Progression par matière</div><div class="grid g2">${subjects.map(s=>{const courses=state.courses.filter(c=>c.subject===s).length;const results=state.results.filter(r=>r.subject===s);const avg=results.length?Math.round(results.reduce((a,r)=>a+r.score,0)/results.length):null;return `<div class="card"><div class="row"><strong>${esc(s)}</strong><span class="tag">${courses} cours</span></div><div style="margin:15px 0 8px" class="row"><span class="smalltext">Résultats aux quiz</span><strong>${avg===null?"Non évalué":avg+"%"}</strong></div>${progress(avg||0,avg>=70?"greenbar":"")}<p class="smalltext">${results.length?results.length+" quiz réalisés":"Aucun quiz enregistré pour cette matière."}</p></div>`}).join("")}</div>
- <div class="notice">La progression est calculée à partir de tes résultats réels aux quiz. Une matière sans évaluation reste indiquée comme non évaluée.</div>`;
+function priorityItems(){
+ const a=[];
+ s.cards.filter(c=>!c.nextReview||c.nextReview<=today()).forEach(c=>a.push({type:"card",title:"Réviser : "+c.front,subject:c.subject,priority:1,id:c.id,detail:"Flashcard à revoir"}));
+ s.errors.filter(e=>!e.done).forEach(e=>a.push({type:"error",title:e.title,subject:e.subject,priority:2,id:e.id,detail:"Erreur à retravailler"}));
+ s.tasks.filter(t=>!t.done).forEach(t=>a.push({type:"task",title:t.title,subject:t.subject,priority:t.date&&t.date<today()?0:3,id:t.id,detail:t.date&&t.date<today()?"En retard":"Échéance : "+dateFR(t.date)}));
+ return a.sort((x,y)=>x.priority-y.priority);
 }
-function planningPage(){
- const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d.toISOString().slice(0,10);});
- return `${pageHead("Planning","Organise tes prochaines révisions.",`<button class="btn" data-action="add-task">＋ Ajouter</button>`)}
- <div class="grid g2">${days.map(d=>{const tasks=state.tasks.filter(t=>t.date===d);return `<div class="card"><div class="row"><strong>${d===today()?"Aujourd'hui":new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</strong><span class="tag">${tasks.length} tâche(s)</span></div>${tasks.length?tasks.map(taskRow).join(""):`<p class="smalltext">Aucune tâche prévue.</p>`}</div>`}).join("")}</div>
- <div class="section-title">Toutes les tâches</div>${state.tasks.length?`<div class="stack">${state.tasks.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(taskRow).join("")}</div>`:empty("▦","Planning vide","Ajoute tes devoirs et tes sessions de révision.")}`;
+function priorityRow(x){return `<div class="item"><div><strong>${esc(x.title)}</strong><p>${esc(x.subject)} · ${esc(x.detail)}</p></div><span class="tag ${x.priority===0?"red-tag":x.priority===1?"orange-tag":"green-tag"}">${x.priority===0?"Urgent":x.priority===1?"À réviser":"À faire"}</span></div>`}
+function priorities(){
+ const list=priorityItems();
+ return `${head("Mes priorités","Cap Révisions rassemble ici les tâches qui méritent ton attention.")}<div class="grid g3">${stat("↻","Révisions dues",s.cards.filter(c=>!c.nextReview||c.nextReview<=today()).length,"Flashcards programmées","orange")}${stat("⚑","Erreurs",s.errors.filter(e=>!e.done).length,"Notions à retravailler","red")}${stat("✓","Tâches",s.tasks.filter(t=>!t.done).length,"Travaux non terminés","blue")}</div><div class="section-title">Ordre de travail recommandé</div>${list.length?`<div class="stack">${list.map(priorityRow).join("")}</div>`:empty("✓","Tout est à jour","Aucune priorité enregistrée.")}<div class="notice">Les révisions arrivées à échéance et les devoirs en retard sont affichés en premier.</div>`;
 }
-function taskRow(t){return `<div class="item"><div><strong style="${t.done?"text-decoration:line-through;color:#999":""}">${esc(t.title)}</strong><p>${esc(t.subject)} · ${dateFR(t.date)}</p></div><div class="actions"><button class="btn small ${t.done?"secondary":"outline"}" data-action="task-done" data-id="${t.id}">${t.done?"Annuler":"Terminé"}</button><button class="btn danger small" data-action="delete-task" data-id="${t.id}">×</button></div></div>`;}
-function devoirsPage(){
- const pending=state.tasks.filter(t=>!t.done),done=state.tasks.filter(t=>t.done);
- return `${pageHead("Mes devoirs","Suis les travaux à rendre et les échéances.",`<button class="btn" data-action="add-task">＋ Nouveau devoir</button>`)}
- <div class="grid g3">${stat("○","À faire",pending.length,"Travaux en attente","orange")}${stat("✓","Terminés",done.length,"Travaux réalisés","green")}${stat("▦","Total",state.tasks.length,"Devoirs enregistrés","purple")}</div>
- <div class="section-title">À faire</div>${pending.length?`<div class="stack">${pending.sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(taskRow).join("")}</div>`:empty("✓","Tout est à jour","Aucun devoir en attente.")}
- <div class="section-title">Terminés</div>${done.length?`<div class="stack">${done.map(taskRow).join("")}</div>`:empty("✓","Aucun devoir terminé","Tes travaux terminés apparaîtront ici.")}`;
+function planning(){
+ const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d.toISOString().slice(0,10)});
+ return `${head("Planning","Organise tes tâches sur les sept prochains jours.",`<button class="btn" data-action="add-task">＋ Ajouter</button>`)}<div class="grid g2">${days.map(d=>{const list=s.tasks.filter(t=>t.date===d);return `<div class="card"><div class="row"><strong>${d===today()?"Aujourd'hui":dateFR(d)}</strong><span class="tag">${list.length}</span></div>${list.length?list.map(taskRow).join(""):'<p class="smalltext">Aucune tâche prévue.</p>'}</div>`}).join("")}</div>`;
 }
-function coursesPage(){
- return `${pageHead("Mes cours","Centralise tes cours pour les retrouver et les réviser.",`<button class="btn" data-action="add-course">＋ Ajouter un cours</button>`)}
- <div class="grid g3">${stat("▤","Cours",state.courses.length,"Supports enregistrés","purple")}${stat("▧","Fiches",state.courses.filter(c=>c.note).length,"Cours avec notes","blue")}${stat("✦","Matières",new Set(state.courses.map(c=>c.subject)).size,"Matières représentées","green")}</div>
- <div class="section-title">Bibliothèque de cours</div>${state.courses.length?`<div class="grid g2">${state.courses.slice().reverse().map(c=>`<div class="card"><div class="row"><span class="tag">${esc(c.subject)}</span><span class="smalltext">${dateFR(c.created)}</span></div><h3 style="margin-top:15px">${esc(c.title)}</h3><p class="smalltext">${esc((c.content||"").slice(0,150))}${(c.content||"").length>150?"…":""}</p><div class="actions"><button class="btn secondary small" data-action="view-course" data-id="${c.id}">Consulter</button><button class="btn outline small" data-action="course-to-quiz" data-id="${c.id}">Créer un quiz</button><button class="btn danger small" data-action="delete-course" data-id="${c.id}">Supprimer</button></div></div>`).join("")}</div>`:empty("▤","Aucun cours enregistré","Ajoute un cours pour alimenter ta bibliothèque.")}`;
+function taskRow(t){return `<div class="item"><div><strong>${esc(t.title)}</strong><p>${esc(t.subject)} · ${dateFR(t.date)}</p></div><div class="actions"><button class="btn secondary small" data-action="task-done" data-id="${t.id}">${t.done?"Annuler":"Terminé"}</button><button class="btn danger small" data-action="delete-task" data-id="${t.id}">×</button></div></div>`}
+function tasks(){const a=s.tasks.filter(t=>!t.done),b=s.tasks.filter(t=>t.done);return `${head("Mes devoirs","Suis les travaux à rendre et les échéances.",`<button class="btn" data-action="add-task">＋ Nouveau devoir</button>`)}<div class="grid g3">${stat("○","À faire",a.length,"En attente","orange")}${stat("✓","Terminés",b.length,"Réalisés","green")}${stat("▦","Total",s.tasks.length,"Enregistrés","purple")}</div><div class="section-title">À faire</div>${a.length?`<div class="stack">${a.map(taskRow).join("")}</div>`:empty("✓","Tout est à jour","Aucun devoir en attente.")}<div class="section-title">Terminés</div>${b.length?`<div class="stack">${b.map(taskRow).join("")}</div>`:empty("✓","Aucun devoir terminé","Tes travaux terminés apparaîtront ici.")}`}
+function courses(){return `${head("Mes cours","Centralise tes chapitres et tes supports.",`<button class="btn" data-action="add-course">＋ Ajouter un cours</button>`)}<div class="grid g3">${stat("▤","Cours",s.courses.length,"Supports enregistrés","purple")}${stat("✦","Questions",s.questions.length,"Dans ta banque","blue")}${stat("▣","Flashcards",s.cards.length,"Cartes mémorisées","green")}</div><div class="section-title">Bibliothèque</div>${s.courses.length?`<div class="grid g2">${s.courses.slice().reverse().map(c=>`<div class="card"><span class="tag">${esc(c.subject)}</span><h3 style="margin-top:12px">${esc(c.title)}</h3><p class="smalltext">${esc(c.content.slice(0,170))}${c.content.length>170?"…":""}</p><div class="actions"><button class="btn secondary small" data-action="view-course" data-id="${c.id}">Lire</button><button class="btn outline small" data-action="course-questions" data-id="${c.id}">Créer des questions</button><button class="btn danger small" data-action="delete-course" data-id="${c.id}">×</button></div></div>`).join("")}</div>`:empty("▤","Aucun cours","Ajoute ton premier chapitre.")}`}
+function cards(){return `${head("Flashcards","Crée des cartes de mémorisation.",`<button class="btn" data-action="add-card">＋ Nouvelle carte</button>`)}<div class="grid g3">${stat("▣","Total",s.cards.length,"Cartes","purple")}${stat("↻","À réviser",s.cards.filter(c=>!c.nextReview||c.nextReview<=today()).length,"Échéance atteinte","orange")}${stat("✓","Maîtrisées",s.cards.filter(c=>c.interval>=21).length,"Intervalle supérieur à 21 jours","green")}</div>${s.cards.length?`<div class="card" style="max-width:700px;margin:18px auto"><div class="row"><span class="tag">${esc(s.cards[flashIndex%s.cards.length].subject)}</span><span class="smalltext">${flashIndex%s.cards.length+1} / ${s.cards.length}</span></div><div id="flashArea"></div><div class="actions" style="justify-content:center;margin-top:15px"><button class="btn outline" data-action="flash-prev">←</button><button class="btn secondary" data-action="flash-flip">Retourner</button><button class="btn outline" data-action="flash-next">→</button></div><div class="actions" style="justify-content:center;margin-top:12px"><button class="btn danger small" data-action="flash-grade" data-grade="0">Difficile</button><button class="btn secondary small" data-action="flash-grade" data-grade="1">Correct</button><button class="btn small" data-action="flash-grade" data-grade="2">Facile</button></div></div>`:empty("▣","Aucune carte","Crée une question et sa réponse.")}<div class="section-title">Bibliothèque des cartes</div>${s.cards.length?`<div class="stack">${s.cards.map(c=>`<div class="item"><div><strong>${esc(c.front)}</strong><p>${esc(c.subject)} · ${c.nextReview? "Prochaine révision : "+dateFR(c.nextReview):"À réviser maintenant"}</p></div><button class="btn danger small" data-action="delete-card" data-id="${c.id}">×</button></div>`).join("")}</div>`:""}`}
+function showCard(){const el=$("#flashArea");if(!el||!s.cards.length)return;const c=s.cards[flashIndex%s.cards.length];el.innerHTML=`<div class="flashcard" data-action="flash-flip"><small>${flashBack?"Réponse":"Question"} · Cliquer pour retourner</small><strong>${esc(flashBack?c.back:c.front)}</strong></div>`}
+function review(){const due=s.cards.filter(c=>!c.nextReview||c.nextReview<=today());return `${head("Révision espacée","Revois tes cartes au moment où cela devient utile.")}<div class="grid g3">${stat("↻","À réviser",due.length,"Cartes dues aujourd'hui","orange")}${stat("▣","Total",s.cards.length,"Cartes créées","purple")}${stat("✓","Bien mémorisées",s.cards.filter(c=>c.interval>=21).length,"Intervalle de 21 jours ou plus","green")}</div><div class="section-title">Session de révision</div>${due.length?`<div class="card"><p class="smalltext">Les cartes ci-dessous sont arrivées à échéance. Ouvre les flashcards pour les travailler.</p><div class="stack">${due.map(c=>`<div class="item"><div><strong>${esc(c.front)}</strong><p>${esc(c.subject)}</p></div><button class="btn secondary small" data-action="open-card" data-id="${c.id}">Réviser</button></div>`).join("")}</div><button class="btn" style="margin-top:14px" data-action="go" data-page="cards">Commencer la session</button></div>`:empty("✓","Aucune révision due","Tes cartes sont à jour. Crée-en de nouvelles ou reviens demain.")}<div class="notice">Le calendrier utilise des intervalles progressifs : 1, 3, 7, 14 puis 30 jours selon la facilité de mémorisation.</div>`}
+function questions(){return `${head("Banque de questions","Construis tes propres questions et utilise-les pour t'entraîner.",`<button class="btn" data-action="add-question">＋ Ajouter</button>`)}<div class="grid g3">${stat("?","Questions",s.questions.length,"Dans ta banque","purple")}${stat("▤","Matières",new Set(s.questions.map(q=>q.subject)).size,"Représentées","blue")}${stat("✦","Questions utilisées",s.questions.filter(q=>q.uses>0).length,"Déjà travaillées","green")}</div><div class="section-title">Mes questions</div>${s.questions.length?`<div class="stack">${s.questions.map(q=>`<div class="card"><div class="row"><span class="tag">${esc(q.subject)}</span><span class="smalltext">${q.uses||0} utilisation(s)</span></div><h3 style="margin-top:12px">${esc(q.question)}</h3><p class="smalltext">Réponse : ${esc(q.answer)}</p><div class="actions"><button class="btn secondary small" data-action="question-edit" data-id="${q.id}">Modifier</button><button class="btn danger small" data-action="question-delete" data-id="${q.id}">Supprimer</button></div></div>`).join("")}</div>`:empty("?","Banque vide","Ajoute des questions pour constituer ton propre entraînement.")}<button class="btn" data-action="start-bank-quiz" ${s.questions.length?"":"disabled"}>Lancer un quiz avec ma banque</button>`}
+function quizPage(){return `${head("Quiz","Entraîne-toi avec tes propres questions ou avec l'IA.")}<div class="grid g2"><div class="card"><h3>Quiz à partir de ma banque</h3><p class="smalltext">Utilise tes questions enregistrées pour tester tes connaissances.</p><div class="field"><label>Matière</label><select id="bankSubject"><option value="">Toutes les matières</option>${options()}</select></div><div class="field"><label>Nombre de questions</label><select id="bankCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div><button class="btn" data-action="start-bank-quiz" ${s.questions.length?"":"disabled"}>Démarrer</button></div><div class="card"><h3>Génération par IA</h3><p class="smalltext">Crée un questionnaire à partir de ton cours.</p><div class="field"><label>Matière</label><select id="aiSubject">${options()}</select></div><div class="field"><label>Choisir un cours</label><select id="aiCourse"><option value="">Coller le cours manuellement</option>${s.courses.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("")}</select></div><div class="field"><label>Contenu du cours</label><textarea id="aiContent" placeholder="Colle ton cours ici..."></textarea></div><div class="field"><label>Nombre de questions</label><select id="aiCount"><option>5</option><option selected>10</option><option>15</option></select></div><button class="btn" id="aiGenerate">Générer avec l'IA</button><p class="smalltext" id="aiMessage">Connexion Internet nécessaire.</p></div></div><div id="quizArea"></div><div class="section-title">Historique</div>${s.results.length?`<div class="stack">${s.results.slice().reverse().slice(0,10).map(r=>`<div class="item"><div><strong>${esc(r.subject)}</strong><p>${dateFR(r.date)} · ${r.correct}/${r.total} bonnes réponses</p></div><span class="tag ${r.score>=70?"green-tag":"orange-tag"}">${r.score}%</span></div>`).join("")}</div>`:empty("✦","Aucun résultat","Tes résultats apparaîtront ici.")}`}
+function exams(){return `${head("Examens blancs","Entraîne-toi en temps limité.")}<div class="grid g3">${stat("◷","Examens",s.exams.length,"Terminés","purple")}${stat("▥","Meilleur score",s.exams.length?Math.max(...s.exams.map(x=>x.score))+"%":"—","Résultat","green")}${stat("◆","XP",s.exams.length*20,"Gagnés","blue")}</div><div class="card" style="margin-top:18px"><h3>Créer un examen</h3><p class="smalltext">Choisis une matière, une durée et un cours pour générer un questionnaire.</p><div class="field"><label>Matière</label><select id="examSubject">${options()}</select></div><div class="field"><label>Durée</label><select id="examDuration"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="field"><label>Contenu du cours</label><select id="examCourse"><option value="">Sélectionner un cours</option>${s.courses.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("")}</select></div><button class="btn" data-action="exam-generate">Préparer l'examen</button></div><div id="examArea"></div><div class="section-title">Historique</div>${s.exams.map(e=>`<div class="item"><strong>${esc(e.subject)} · ${dateFR(e.date)}</strong><span class="tag">${e.score}%</span></div>`).join("")||empty("◷","Aucun examen","Ton historique apparaîtra ici.")}`}
+function errors(){return `${head("Carnet d'erreurs","Reprends les notions que tu n'as pas encore assimilées.",`<button class="btn" data-action="add-error">＋ Ajouter</button>`)}<div class="grid g3">${stat("⚑","À revoir",s.errors.filter(e=>!e.done).length,"En attente","orange")}${stat("✓","Compris",s.errors.filter(e=>e.done).length,"Corrigés","green")}${stat("▤","Total",s.errors.length,"Enregistrés","purple")}</div><div class="section-title">À retravailler</div>${s.errors.filter(e=>!e.done).map(errorRow).join("")||empty("✓","Aucune erreur","Tu peux ajouter une notion à retravailler.")}<div class="section-title">Compris</div>${s.errors.filter(e=>e.done).map(errorRow).join("")}`}
+function errorRow(e){return `<div class="item"><div><strong>${esc(e.title)}</strong><p>${esc(e.subject)} · ${esc(e.note||"")}</p></div><div class="actions"><button class="btn secondary small" data-action="error-toggle" data-id="${e.id}">${e.done?"À revoir":"Compris"}</button><button class="btn danger small" data-action="error-delete" data-id="${e.id}">×</button></div></div>`}
+function focus(){return `${head("Concentration","Travaille par sessions structurées.")}<div class="grid g2"><div class="card" style="text-align:center"><span class="tag">MINUTEUR</span><div class="timer" id="timerDisplay">25:00</div><p class="smalltext" id="timerStatus">Prêt à commencer.</p><div class="actions" style="justify-content:center"><button class="btn" id="timerToggle">Démarrer</button><button class="btn outline" data-action="timer-reset">Réinitialiser</button></div><div class="actions" style="justify-content:center;margin-top:12px"><button class="btn secondary small" data-action="timer-set" data-min="15">15 min</button><button class="btn secondary small" data-action="timer-set" data-min="25">25 min</button><button class="btn secondary small" data-action="timer-set" data-min="45">45 min</button></div></div><div class="card"><h3>Objectifs de travail</h3><div class="field"><label>Objectif quotidien (minutes)</label><input id="goalDaily" type="number" min="5" max="600" value="${s.settings.dailyGoal}"></div><div class="field"><label>Objectif hebdomadaire (minutes)</label><input id="goalWeekly" type="number" min="30" max="3000" value="${s.settings.weeklyGoal}"></div><button class="btn secondary" data-action="save-goals">Enregistrer</button><div class="notice">Une session terminée rapporte 10 XP et alimente tes statistiques.</div></div></div>`}
+function showTimer(){const e=$("#timerDisplay");if(e)e.textContent=fmt(timer)}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function stopTimer(){if(timerRun)clearInterval(timerRun);timerRun=null}
+function startTimer(){if(timerRun)return;timerRun=setInterval(()=>{timer--;showTimer();if(timer<=0){stopTimer();const m=Math.round(timerInitial/60);s.sessions.push({id:uid(),date:today(),minutes:m});xp(10);toast("Session terminée : +10 XP.");render()}},1000);$("#timerToggle").textContent="Pause"}
+function stats(){const total=s.sessions.reduce((a,x)=>a+x.minutes,0),week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const iso=d.toISOString().slice(0,10);return{label:d.toLocaleDateString("fr-FR",{weekday:"short"}),m:s.sessions.filter(x=>x.date===iso).reduce((a,x)=>a+x.minutes,0)}}),max=Math.max(30,...week.map(x=>x.m)),avg=s.results.length?Math.round(s.results.reduce((a,x)=>a+x.score,0)/s.results.length):null;return `${head("Statistiques","Mesure ton travail et tes progrès.")}<div class="grid g4">${stat("◷","Temps total",Math.floor(total/60)+" h "+total%60+" min","Sessions enregistrées","purple")}${stat("✦","XP",s.xp,"Expérience totale","blue")}${stat("▥","Moyenne quiz",avg===null?"—":avg+"%","Résultats","green")}${stat("▣","Cartes",s.cards.length,"Dans ta bibliothèque","orange")}</div><div class="grid g2" style="margin-top:18px"><div class="card"><h3>Temps de travail sur 7 jours</h3><div class="bar-chart">${week.map(x=>`<div class="bar-col"><div class="bar" style="height:${Math.max(3,x.m/max*100)}%"></div><small>${x.label}</small></div>`).join("")}</div></div><div class="card"><h3>Objectif hebdomadaire</h3><div class="stat-value">${Math.round(week.reduce((a,x)=>a+x.m,0))} min</div>${bar(week.reduce((a,x)=>a+x.m,0)/s.settings.weeklyGoal*100)}<p class="smalltext">Objectif : ${s.settings.weeklyGoal} minutes.</p></div></div>`}
+function settings(){return `${head("Paramètres","Gère ton profil et tes sauvegardes.")}<div class="grid g2"><div class="card"><h3>Profil</h3><div class="field"><label>Prénom ou pseudo</label><input id="profileName" value="${esc(s.profile.name)}"></div><div class="field"><label>Date de l'examen</label><input type="date" id="profileExam" value="${esc(s.profile.examDate)}"></div><button class="btn" data-action="save-profile">Enregistrer</button></div><div class="card"><h3>Mes données</h3><p class="smalltext">Tes informations sont stockées dans ton navigateur.</p><div class="stack"><button class="btn secondary" data-action="export">Exporter une sauvegarde JSON</button><label class="btn outline">Importer une sauvegarde<input type="file" id="importFile" accept=".json,application/json" hidden></label><button class="btn danger" data-action="reset">Réinitialiser les données</button></div></div></div><div class="notice">Pense à exporter régulièrement tes données pour ne pas les perdre si tu changes d'appareil ou de navigateur.</div>`}
+function addCourse(){modal(`<h3>Ajouter un cours</h3><div class="field"><label>Titre</label><input id="fTitle" placeholder="Titre du chapitre"></div><div class="field"><label>Matière</label><select id="fSubject">${options()}</select></div><div class="field"><label>Contenu du cours</label><textarea id="fContent" placeholder="Colle ton cours ici..."></textarea></div><button class="btn" data-action="course-save">Enregistrer</button>`)}
+function addCard(){modal(`<h3>Créer une flashcard</h3><div class="field"><label>Matière</label><select id="fSubject">${options()}</select></div><div class="field"><label>Question</label><textarea id="fFront" placeholder="Question ou notion à mémoriser"></textarea></div><div class="field"><label>Réponse</label><textarea id="fBack" placeholder="Réponse à retenir"></textarea></div><button class="btn" data-action="card-save">Créer</button>`)}
+function addTask(){modal(`<h3>Ajouter un devoir</h3><div class="field"><label>Intitulé</label><input id="fTitle" placeholder="Travail à réaliser"></div><div class="field"><label>Matière</label><select id="fSubject">${options()}</select></div><div class="field"><label>Date limite</label><input id="fDate" type="date" value="${today()}"></div><button class="btn" data-action="task-save">Ajouter</button>`)}
+function addError(){modal(`<h3>Ajouter une erreur</h3><div class="field"><label>Notion à retravailler</label><input id="fTitle"></div><div class="field"><label>Matière</label><select id="fSubject">${options()}</select></div><div class="field"><label>Correction</label><textarea id="fNote"></textarea></div><button class="btn" data-action="error-save">Enregistrer</button>`)}
+function addQuestion(){modal(`<h3>Ajouter une question</h3><div class="field"><label>Matière</label><select id="fSubject">${options()}</select></div><div class="field"><label>Question</label><textarea id="fQuestion"></textarea></div><div class="field"><label>Réponse correcte</label><input id="fAnswer"></div><div class="field"><label>Réponse incorrecte 1</label><input id="fWrong1"></div><div class="field"><label>Réponse incorrecte 2</label><input id="fWrong2"></div><div class="field"><label>Explication</label><textarea id="fExplanation"></textarea></div><button class="btn" data-action="question-save">Enregistrer</button>`)}
+function val(id){return document.getElementById(id)?.value?.trim()||""}
+function saveCourse(){const title=val("fTitle"),content=val("fContent");if(!title||!content)return toast("Complète le titre et le contenu.");s.courses.push({id:uid(),title,subject:val("fSubject"),content,created:today()});save();close();go("courses");toast("Cours enregistré.")}
+function saveCard(){const front=val("fFront"),back=val("fBack");if(!front||!back)return toast("Complète la question et la réponse.");s.cards.push({id:uid(),front,back,subject:val("fSubject"),interval:0,ease:2.5,repetitions:0,nextReview:today()});save();close();go("cards");toast("Carte créée.")}
+function saveTask(){const title=val("fTitle");if(!title)return toast("Indique un intitulé.");s.tasks.push({id:uid(),title,subject:val("fSubject"),date:val("fDate"),done:false});save();close();go("tasks");toast("Devoir ajouté.")}
+function saveError(){const title=val("fTitle");if(!title)return toast("Indique une notion.");s.errors.push({id:uid(),title,subject:val("fSubject"),note:val("fNote"),done:false});save();close();go("errors")}
+function saveQuestion(){const question=val("fQuestion"),answer=val("fAnswer"),wrong=[val("fWrong1"),val("fWrong2")].filter(Boolean);if(!question||!answer||!wrong.length)return toast("Il faut une question, une réponse correcte et au moins une réponse incorrecte.");s.questions.push({id:uid(),subject:val("fSubject"),question,answer,options:[answer,...wrong],correct:0,explanation:val("fExplanation"),uses:0});save();close();go("questions");toast("Question ajoutée.")}
+function viewCourse(id){const c=s.courses.find(x=>x.id===id);if(!c)return;modal(`<span class="tag">${esc(c.subject)}</span><h3 style="margin-top:12px">${esc(c.title)}</h3><div style="white-space:pre-wrap;font-size:13px;line-height:1.7">${esc(c.content)}</div><button class="btn" style="margin-top:15px" data-action="course-questions" data-id="${id}">Créer des questions</button>`)}
+function addCourseQuestions(id){const c=s.courses.find(x=>x.id===id);if(!c)return;close();go("quiz");$("#aiSubject").value=c.subject;$("#aiContent").value=c.content;toast("Cours chargé dans le générateur IA.")}
+function gradeCard(grade){const c=s.cards[flashIndex%s.cards.length];if(!c)return;const gaps=[1,3,7,14,30,60];if(grade===0){c.repetitions=0;c.interval=1;c.ease=Math.max(1.3,(c.ease||2.5)-.2)}else{c.repetitions=(c.repetitions||0)+1;if(c.repetitions===1)c.interval=1;else if(c.repetitions===2)c.interval=3;else c.interval=Math.min(60,Math.round((c.interval||3)*(c.ease||2.5)*(grade===2?1.3:.8)));c.ease=Math.min(3,Math.max(1.3,(c.ease||2.5)+(grade===2?.15:grade===1?0:-.15)))}const d=new Date();d.setDate(d.getDate()+c.interval);c.nextReview=d.toISOString().slice(0,10);if(grade===2)xp(2);save();flashIndex=(flashIndex+1)%s.cards.length;flashBack=false;render()}
+function startBankQuiz(){
+ let qs=s.questions.slice();const subject=$("#bankSubject")?.value||"";if(subject)qs=qs.filter(q=>q.subject===subject);if(!qs.length)return toast("Aucune question disponible pour cette matière.");
+ const count=Number($("#bankCount")?.value||10);qs.sort(()=>Math.random()-.5);qs=qs.slice(0,count);
+ quiz={subject:subject||"Toutes les matières",questions:qs.map(q=>({...q,options:[...q.options].sort(()=>Math.random()-.5),answer:q.options.indexOf(q.answer)})).map(q=>({...q,answer:q.options.indexOf(q.answer)})),index:0,answers:[]};
+ // Les réponses sont remélangées en conservant leur position correcte.
+ quiz.questions=qs.map(q=>{const opts=[...q.options];return {...q,options:opts,answer:opts.indexOf(q.answer===undefined?q.options[0]:q.options[q.answer])}});
+ // Reconstruire sans ambiguïté à partir de la réponse enregistrée.
+ quiz.questions=qs.map(q=>{const original=s.questions.find(x=>x.id===q.id);const opts=[...original.options].sort(()=>Math.random()-.5);return {...q,options:opts,answer:opts.indexOf(original.answer)}});
+ quiz.questions.forEach(q=>{const original=s.questions.find(x=>x.id===q.id);if(original)original.uses=(original.uses||0)+1});save();quizRender();
 }
-function fichesPage(){
- return `${pageHead("Fiches de révision","Crée des synthèses courtes et retrouve-les facilement.",`<button class="btn" data-action="add-course">＋ Nouvelle fiche</button>`)}
- <div class="notice">Une fiche est enregistrée comme un cours avec son contenu. Tu peux ensuite l'utiliser pour créer un quiz ou des flashcards.</div>
- ${state.courses.length?`<div class="grid g2">${state.courses.filter(c=>c.type==="fiche"||c.type==="cours").map(c=>`<div class="card"><span class="tag">${esc(c.subject)}</span><h3 style="margin-top:13px">${esc(c.title)}</h3><p class="smalltext">${esc((c.content||"").slice(0,180))}</p><button class="btn secondary small" data-action="view-course" data-id="${c.id}">Lire la fiche</button></div>`).join("")}</div>`:empty("▧","Aucune fiche","Crée ta première fiche de révision.")}`;
+function parseAI(data){
+ let arr=data?.questions||data?.quiz||data?.items||data?.result?.questions;if(typeof arr==="string"){try{arr=JSON.parse(arr)}catch(e){return []}}
+ if(!Array.isArray(arr))return [];
+ return arr.map(x=>{const opts=x.options||x.choices||x.propositions||[];let answer=x.answer??x.correctAnswer??x.correct_index??0;if(typeof answer==="string"&&!Number.isInteger(Number(answer)))answer=opts.indexOf(answer);return{question:String(x.question||x.enonce||x.prompt||""),options:opts.map(String),answer:Number(answer),explanation:String(x.explanation||x.explication||"")}}).filter(q=>q.question&&q.options.length>=2&&q.answer>=0&&q.answer<q.options.length)
 }
-function flashcardsPage(){
- const cards=state.cards;
- return `${pageHead("Flashcards","Mémorise les notions grâce à la répétition active.",`<button class="btn" data-action="add-card">＋ Créer une carte</button>`)}
- <div class="grid g3">${stat("▣","Cartes",cards.length,"Dans ta bibliothèque","purple")}${stat("↻","À réviser",cards.filter(c=>!c.mastered).length,"Cartes non maîtrisées","orange")}${stat("✓","Maîtrisées",cards.filter(c=>c.mastered).length,"Cartes acquises","green")}</div>
- ${cards.length?`<div class="card" style="max-width:700px;margin:20px auto"><div class="row"><span class="tag">${esc(cards[flashIndex%cards.length]?.subject||"Révision")}</span><span class="smalltext">${flashIndex%cards.length+1} / ${cards.length}</span></div><div id="flashcardArea"></div><div class="actions" style="justify-content:center;margin-top:17px"><button class="btn outline" data-action="flash-prev">← Précédente</button><button class="btn secondary" data-action="flash-flip">Retourner</button><button class="btn outline" data-action="flash-next">Suivante →</button></div><div class="actions" style="justify-content:center;margin-top:12px"><button class="btn danger small" data-action="flash-review" data-value="0">À revoir</button><button class="btn small" data-action="flash-review" data-value="1">Je maîtrise</button></div></div>`:empty("▣","Aucune flashcard","Crée des cartes question/réponse pour commencer à mémoriser.")}
- <div class="section-title">Toutes les cartes</div>${cards.length?`<div class="stack">${cards.map(c=>`<div class="item"><div><strong>${esc(c.front)}</strong><p>${esc(c.subject)} · ${c.mastered?"Maîtrisée":"À revoir"}</p></div><button class="btn danger small" data-action="delete-card" data-id="${c.id}">×</button></div>`).join("")}</div>`:""}`;
-}
-function renderFlashcard(){
- const area=$("#flashcardArea");if(!area||!state.cards.length)return;
- const c=state.cards[flashIndex%state.cards.length];
- area.innerHTML=`<div class="flashcard" data-action="flash-flip"><div class="fc-label">${flashBack?"Réponse":"Question"} · Cliquer pour retourner</div><div class="fc-content">${esc(flashBack?c.back:c.front)}</div></div>`;
-}
-function quizPage(){
- return `${pageHead("Quiz intelligents","Teste tes connaissances à partir de tes cours.",`<button class="btn secondary" data-action="quiz-manual">Quiz rapide</button>`)}
- <div class="grid g2">
- <div class="card"><h3>Générer un quiz avec l'IA</h3><p class="smalltext">L'IA crée des questions à partir du contenu de ton cours.</p>
- <div class="field"><label>Matière</label><select id="quizSubject">${subjectOptions()}</select></div>
- <div class="field"><label>Choisir un cours</label><select id="quizCourse"><option value="">Coller un cours manuellement</option>${state.courses.map(c=>`<option value="${c.id}">${esc(c.title)} — ${esc(c.subject)}</option>`).join("")}</select></div>
- <div class="field"><label>Contenu du cours</label><textarea id="quizContent" placeholder="Colle ici ton cours ou tes notes..."></textarea></div>
- <div class="field"><label>Nombre de questions</label><select id="quizCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
- <div class="field"><label>Difficulté</label><select id="quizLevel"><option>Facile</option><option selected>Intermédiaire</option><option>Difficile</option></select></div>
- <button class="btn" id="generateQuiz">✦ Générer mon quiz</button><p class="smalltext" id="quizMessage">La génération nécessite une connexion Internet.</p></div>
- <div class="card"><h3>Comment ça marche ?</h3><div class="stack"><div class="item"><strong>1. Choisis ton cours</strong><span>▤</span></div><div class="item"><strong>2. Génère les questions</strong><span>✦</span></div><div class="item"><strong>3. Réponds sans regarder</strong><span>✓</span></div><div class="item"><strong>4. Analyse tes résultats</strong><span>▥</span></div></div><div class="notice">Tes résultats sont enregistrés pour suivre ta progression par matière.</div></div>
- </div><div id="quizArea"></div>
- <div class="section-title">Historique des quiz</div>${state.results.length?`<div class="stack">${state.results.slice().reverse().slice(0,10).map(r=>`<div class="item"><div><strong>${esc(r.subject)}</strong><p>${dateFR(r.date)} · ${r.correct}/${r.total} bonnes réponses</p></div><span class="tag ${r.score>=70?"green-tag":r.score<40?"red-tag":"orange-tag"}">${r.score}%</span></div>`).join("")}</div>`:empty("✦","Pas encore de résultat","Tes prochains quiz apparaîtront ici.")}`;
-}
-function examsPage(){
- return `${pageHead("Examens blancs","Entraîne-toi dans des conditions proches de l'examen.",`<button class="btn" data-action="start-exam">＋ Nouvel examen</button>`)}
- <div class="notice">Les examens blancs te permettent de t'entraîner avec un temps limité et de conserver tes résultats.</div>
- <div class="grid g3">${stat("◷","Examens réalisés",state.exams.length,"Sessions terminées","purple")}${stat("▥","Meilleur résultat",state.exams.length?Math.max(...state.exams.map(e=>e.score))+"%":"—","Sur tes examens","green")}${stat("◆","XP gagnés",state.exams.length*20,"20 XP par examen terminé","blue")}</div>
- <div class="section-title">Commencer un examen</div><div class="grid g2">
- <div class="card"><h3>Examen personnalisé</h3><p class="smalltext">Choisis une matière et travaille à partir de ton cours.</p><button class="btn" data-action="start-exam">Créer une session</button></div>
- <div class="card"><h3>Conseil de préparation</h3><p class="smalltext">Éloigne les distractions, respecte le temps imparti et prends quelques minutes pour analyser tes erreurs après chaque session.</p></div>
- </div>
- <div class="section-title">Historique</div>${state.exams.length?`<div class="stack">${state.exams.slice().reverse().map(e=>`<div class="item"><div><strong>${esc(e.subject)}</strong><p>${dateFR(e.date)} · ${e.minutes} minutes</p></div><span class="tag">${e.score}%</span></div>`).join("")}</div>`:empty("◷","Aucun examen terminé","Ton historique apparaîtra ici.")}`;
-}
-function errorsPage(){
- const errors=state.errors;
- return `${pageHead("Carnet d'erreurs","Transforme tes erreurs en points de progression.",`<button class="btn" data-action="add-error">＋ Ajouter une erreur</button>`)}
- <div class="grid g3">${stat("↻","À retravailler",errors.filter(e=>!e.done).length,"Notions à revoir","orange")}${stat("✓","Corrigées",errors.filter(e=>e.done).length,"Erreurs comprises","green")}${stat("▤","Total",errors.length,"Dans ton carnet","purple")}</div>
- <div class="section-title">Notions à retravailler</div>${errors.filter(e=>!e.done).length?`<div class="stack">${errors.filter(e=>!e.done).map(errorRow).join("")}</div>`:empty("✓","Aucune erreur en attente","Ajoute les notions que tu souhaites retravailler.")}
- <div class="section-title">Erreurs comprises</div>${errors.filter(e=>e.done).map(errorRow).join("")}`;
-}
-function errorRow(e){return `<div class="item"><div><strong>${esc(e.title)}</strong><p>${esc(e.subject)} · ${esc(e.note||"Aucune explication")}</p></div><div class="actions"><button class="btn secondary small" data-action="error-done" data-id="${e.id}">${e.done?"À revoir":"Compris"}</button><button class="btn danger small" data-action="delete-error" data-id="${e.id}">×</button></div></div>`;}
-function oralPage(){
- return `${pageHead("Entraînement oral","Prépare tes prises de parole et structure tes réponses.")}
- <div class="grid g2"><div class="card"><h3>Préparer un sujet</h3><div class="field"><label>Sujet de ton oral</label><input id="oralTopic" placeholder="Ex. : Les enjeux de la transition énergétique"></div><div class="field"><label>Problématique</label><textarea id="oralProblem" placeholder="Quelle question centrale souhaites-tu traiter ?"></textarea></div><div class="field"><label>Plan en quelques points</label><textarea id="oralPlan" placeholder="I. ...&#10;II. ...&#10;III. ..."></textarea></div><button class="btn" data-action="save-oral">Enregistrer ma préparation</button></div>
- <div class="card"><h3>Simulateur de prise de parole</h3><p class="smalltext">Entraîne-toi à parler sans interruption, puis évalue ta prestation.</p><div class="timer" id="oralTimer">05:00</div><div class="actions" style="justify-content:center"><button class="btn" data-action="oral-start">Démarrer</button><button class="btn outline" data-action="oral-reset">Réinitialiser</button></div><div class="field"><label>Auto-évaluation</label><select id="oralRating"><option value="1">À retravailler</option><option value="2">En progression</option><option value="3">Satisfaisant</option><option value="4">Très bien</option></select></div><div class="field"><label>Remarques</label><textarea id="oralNotes" placeholder="Ce qui a bien fonctionné, les points à améliorer..."></textarea></div></div></div>
- <div class="section-title">Mes préparations</div>${(state.orals||[]).length?`<div class="stack">${state.orals.map(o=>`<div class="item"><div><strong>${esc(o.topic)}</strong><p>${dateFR(o.date)} · Niveau ${o.rating||"non évalué"}/4</p></div></div>`).join("")}</div>`:empty("◉","Aucune préparation","Tes sujets enregistrés apparaîtront ici.")}`;
-}
-let oralInterval=null,oralSeconds=300;
-function focusPage(){
- return `${pageHead("Concentration","Travaille par sessions courtes et régulières.")}
- <div class="grid g2"><div class="card" style="text-align:center"><span class="tag">MINUTEUR DE CONCENTRATION</span><div class="timer" id="timerDisplay">25:00</div><p class="smalltext" id="timerStatus">Prêt pour une session de travail.</p><div class="actions" style="justify-content:center;margin:15px 0"><button class="btn" id="timerToggle">Démarrer</button><button class="btn outline" data-action="timer-reset">Réinitialiser</button></div><div class="actions" style="justify-content:center"><button class="btn secondary small" data-action="timer-set" data-min="15">15 min</button><button class="btn secondary small" data-action="timer-set" data-min="25">25 min</button><button class="btn secondary small" data-action="timer-set" data-min="45">45 min</button></div></div>
- <div class="card"><h3>Ton objectif quotidien</h3><div class="stat-value">${state.settings.dailyGoal} min</div><div class="field"><label>Modifier ton objectif (minutes)</label><input id="dailyGoalInput" type="number" min="5" max="600" value="${state.settings.dailyGoal}"></div><button class="btn secondary" data-action="save-goal">Enregistrer</button><div class="notice">Une session terminée est enregistrée dans tes statistiques et te rapporte 10 XP.</div></div></div>
- <div class="section-title">Dernières sessions</div>${state.sessions.length?`<div class="stack">${state.sessions.slice().reverse().slice(0,8).map(s=>`<div class="item"><div><strong>${s.minutes} minutes de concentration</strong><p>${dateFR(s.date)}</p></div><span class="tag green-tag">+10 XP</span></div>`).join("")}</div>`:empty("◷","Aucune session","Lance ton premier minuteur.")}`;
-}
-function updateTimerDisplay(){const el=$("#timerDisplay");if(el)el.textContent=fmt(timerSeconds);}
-function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
-function stopTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerRunning=false;}
-function startTimer(){if(timerRunning)return;timerRunning=true;$("#timerToggle").textContent="Pause";$("#timerStatus").textContent="Session en cours...";timerInterval=setInterval(()=>{timerSeconds--;updateTimerDisplay();if(timerSeconds<=0){stopTimer();const minutes=Math.max(1,Math.round((timerInitial-timerSeconds)/60));state.sessions.push({id:uid(),date:today(),minutes});addXP(10);save();toast("Session terminée : +10 XP.");render();}},1000);}
-let timerInitial=1500;
-function statsPage(){
- const minutes=state.sessions.reduce((a,s)=>a+s.minutes,0);
- const todayMinutes=state.sessions.filter(s=>s.date===today()).reduce((a,s)=>a+s.minutes,0);
- const avg=state.results.length?Math.round(state.results.reduce((a,r)=>a+r.score,0)/state.results.length):0;
- const last7=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const iso=d.toISOString().slice(0,10);return {label:d.toLocaleDateString("fr-FR",{weekday:"short"}),minutes:state.sessions.filter(s=>s.date===iso).reduce((a,s)=>a+s.minutes,0)};});
- const max=Math.max(30,...last7.map(x=>x.minutes));
- return `${pageHead("Statistiques","Analyse tes habitudes et tes résultats.")}
- <div class="grid g4">${stat("◷","Temps total",Math.floor(minutes/60)+" h "+minutes%60+" min","Toutes tes sessions","purple")}${stat("◷","Aujourd'hui",todayMinutes+" min","Temps de travail","orange")}${stat("✦","Moyenne des quiz",state.results.length?avg+"%":"—",state.results.length+" évaluations","green")}${stat("◆","XP accumulés",state.xp,"Expérience totale","blue")}</div>
- <div class="grid g2" style="margin-top:18px">${card("Temps de travail sur 7 jours",`<div class="chart-bars">${last7.map(d=>`<div class="chart-col"><div class="chart-bar" style="height:${Math.max(3,d.minutes/max*100)}%"></div><small>${d.label}</small></div>`).join("")}</div><p class="smalltext">Temps en minutes par jour.</p>`)}
- ${card("Résultats des quiz",state.results.length?`<div class="stat-value">${avg}%</div>${progress(avg,avg>=70?"greenbar":"")}<p class="smalltext">Moyenne de tes ${state.results.length} quiz enregistrés.</p>`:empty("✦","Pas encore de résultat","Effectue un quiz pour afficher tes performances."))}</div>
- <div class="section-title">Historique récent</div>${state.sessions.length?`<div class="stack">${state.sessions.slice().reverse().slice(0,10).map(s=>`<div class="item"><strong>${s.minutes} minutes</strong><span class="smalltext">${dateFR(s.date)}</span></div>`).join("")}</div>`:empty("◷","Aucune session enregistrée","Tes sessions apparaîtront ici.")}`;
-}
-function settingsPage(){
- return `${pageHead("Paramètres","Personnalise ton espace et protège tes données.")}
- <div class="grid g2"><div class="card"><h3>Profil</h3><div class="field"><label>Ton prénom ou pseudo</label><input id="profileName" value="${esc(state.profile.name)}"></div><div class="field"><label>Date de ton examen</label><input id="examDate" type="date" value="${esc(state.profile.examDate)}"></div><button class="btn" data-action="save-profile">Enregistrer</button></div>
- <div class="card"><h3>Sauvegarde des données</h3><p class="smalltext">Tes cours, cartes, tâches et résultats sont enregistrés sur cet appareil.</p><div class="stack"><button class="btn secondary" data-action="export">Exporter mes données (JSON)</button><label class="btn outline" style="cursor:pointer">Importer une sauvegarde<input type="file" id="importFile" accept=".json,application/json" hidden></label><button class="btn danger" data-action="reset-data">Réinitialiser toutes les données</button></div></div></div>
- <div class="section-title">À propos</div><div class="card"><strong>Cap Révisions V6</strong><p class="smalltext">Plateforme personnelle de révision. Les données sont conservées localement dans ton navigateur. Pense à exporter régulièrement une sauvegarde.</p></div>`;
-}
-function openModal(html){$("#modal").innerHTML=html;$("#modalBackdrop").classList.add("open");}
-function closeModal(){$("#modalBackdrop").classList.remove("open");}
-function addCourse(){
- openModal(`<h3>Ajouter un cours ou une fiche</h3><div class="field"><label>Type</label><select id="newCourseType"><option value="cours">Cours</option><option value="fiche">Fiche de révision</option></select></div><div class="field"><label>Titre</label><input id="newCourseTitle" placeholder="Titre du chapitre"></div><div class="field"><label>Matière</label><select id="newCourseSubject">${subjectOptions()}</select></div><div class="field"><label>Contenu</label><textarea id="newCourseContent" placeholder="Colle ou écris ton cours ici..."></textarea></div><div class="actions"><button class="btn" data-action="confirm-course">Enregistrer</button><button class="btn outline" data-action="close-modal">Annuler</button></div>`);
-}
-function addCard(){
- openModal(`<h3>Créer une flashcard</h3><div class="field"><label>Matière</label><select id="newCardSubject">${subjectOptions()}</select></div><div class="field"><label>Question / Recto</label><textarea id="newCardFront" placeholder="Quelle est la question ?"></textarea></div><div class="field"><label>Réponse / Verso</label><textarea id="newCardBack" placeholder="Quelle est la réponse ?"></textarea></div><button class="btn" data-action="confirm-card">Créer la carte</button>`);
-}
-function addTask(){
- openModal(`<h3>Ajouter une tâche</h3><div class="field"><label>Intitulé</label><input id="newTaskTitle" placeholder="Ex. : Réviser le chapitre 3"></div><div class="field"><label>Matière</label><select id="newTaskSubject">${subjectOptions()}</select></div><div class="field"><label>Date limite</label><input id="newTaskDate" type="date" value="${today()}"></div><button class="btn" data-action="confirm-task">Ajouter au planning</button>`);
-}
-function addError(){
- openModal(`<h3>Ajouter une erreur à retravailler</h3><div class="field"><label>Notion ou question</label><input id="newErrorTitle" placeholder="Ex. : Définition de la croissance"></div><div class="field"><label>Matière</label><select id="newErrorSubject">${subjectOptions()}</select></div><div class="field"><label>Explication / correction</label><textarea id="newErrorNote" placeholder="Note ce que tu dois comprendre ou retenir..."></textarea></div><button class="btn" data-action="confirm-error">Enregistrer</button>`);
-}
-function getVal(id){return document.getElementById(id)?.value?.trim()||"";}
-function confirmCourse(){
- const title=getVal("newCourseTitle"),content=getVal("newCourseContent");
- if(!title||!content){toast("Ajoute un titre et le contenu du cours.");return;}
- state.courses.push({id:uid(),title,subject:getVal("newCourseSubject"),content,type:getVal("newCourseType"),created:today()});save();closeModal();navigate("cours");toast("Cours enregistré.");
-}
-function confirmCard(){
- const front=getVal("newCardFront"),back=getVal("newCardBack");
- if(!front||!back){toast("Complète la question et la réponse.");return;}
- state.cards.push({id:uid(),front,back,subject:getVal("newCardSubject"),mastered:false});save();closeModal();navigate("flashcards");toast("Flashcard créée.");
-}
-function confirmTask(){
- const title=getVal("newTaskTitle");if(!title){toast("Donne un nom à cette tâche.");return;}
- state.tasks.push({id:uid(),title,subject:getVal("newTaskSubject"),date:getVal("newTaskDate"),done:false});save();closeModal();navigate("planning");toast("Tâche ajoutée.");
-}
-function confirmError(){
- const title=getVal("newErrorTitle");if(!title){toast("Indique la notion à retravailler.");return;}
- state.errors.push({id:uid(),title,subject:getVal("newErrorSubject"),note:getVal("newErrorNote"),done:false});save();closeModal();navigate("erreurs");toast("Erreur ajoutée au carnet.");
-}
-function viewCourse(id){
- const c=state.courses.find(x=>x.id===id);if(!c)return;
- openModal(`<span class="tag">${esc(c.subject)}</span><h3 style="margin-top:12px">${esc(c.title)}</h3><div style="white-space:pre-wrap;font-size:13px;line-height:1.7">${esc(c.content)}</div><div class="actions" style="margin-top:18px"><button class="btn" data-action="course-to-quiz" data-id="${c.id}">Créer un quiz</button><button class="btn outline" data-action="close-modal">Fermer</button></div>`);
-}
-function startManualQuiz(){
- openModal(`<h3>Quiz rapide</h3><div class="field"><label>Matière</label><select id="manualSubject">${subjectOptions()}</select></div><div class="field"><label>Question</label><input id="manualQuestion" placeholder="Écris ta question"></div><div class="field"><label>Réponse correcte</label><input id="manualAnswer" placeholder="Réponse"></div><div class="field"><label>Autres réponses possibles</label><input id="manualWrong" placeholder="Réponse incorrecte 1 ; Réponse incorrecte 2 ; Réponse incorrecte 3"></div><button class="btn" data-action="confirm-manual-quiz">Ajouter la question</button>`);
-}
-let manualQuestions=[];
-function startExam(){
- openModal(`<h3>Configurer ton examen blanc</h3><div class="field"><label>Matière</label><select id="examSubject">${subjectOptions()}</select></div><div class="field"><label>Durée</label><select id="examDuration"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">1 heure</option></select></div><div class="field"><label>Contenu du cours</label><select id="examCourse"><option value="">Choisir un cours</option>${state.courses.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("")}</select></div><button class="btn" data-action="confirm-exam">Commencer</button>`);
-}
-function parseQuestions(data){
- let q=data?.questions||data?.quiz||data?.items||data?.result?.questions;
- if(typeof data==="string"){try{return parseQuestions(JSON.parse(data));}catch(e){return null;}}
- if(typeof q==="string"){try{q=JSON.parse(q);}catch(e){return null;}}
- if(!Array.isArray(q))return null;
- return q.map(x=>({question:String(x.question||x.question_text||x.enonce||x.prompt||""),options:Array.isArray(x.options)?x.options.map(String):Array.isArray(x.choices)?x.choices.map(String):Array.isArray(x.propositions)?x.propositions.map(String):[],answer:Number.isInteger(x.answer)?x.answer:Number.isInteger(x.correctAnswer)?x.correctAnswer:Number.isInteger(x.correct_index)?x.correct_index:0,explanation:String(x.explanation||x.explication||"")})).filter(x=>x.question&&x.options.length>=2&&x.answer>=0&&x.answer<x.options.length);
-}
-async function generateAIQuiz(){
- const btn=$("#generateQuiz"),msg=$("#quizMessage");if(!btn)return;
- const courseId=getVal("quizCourse"),course=state.courses.find(c=>c.id===courseId);
- const content=course?.content||getVal("quizContent"),subject=course?.subject||getVal("quizSubject");
- if(!content||content.length<40){toast("Ajoute un cours suffisamment détaillé pour générer un quiz.");return;}
- btn.disabled=true;btn.textContent="Génération en cours...";
- if(msg)msg.textContent="L'IA analyse ton cours et prépare les questions.";
+async function generateAI(){
+ const btn=$("#aiGenerate"),msg=$("#aiMessage");if(!btn)return;const course=s.courses.find(c=>c.id===val("aiCourse")),content=course?.content||val("aiContent"),subject=course?.subject||val("aiSubject");if(content.length<40)return toast("Ajoute un cours suffisamment détaillé.");
+ btn.disabled=true;btn.textContent="Génération...";msg.textContent="Analyse du cours en cours.";
  try{
-  const payload={course:content,content,subject,count:Number(getVal("quizCount")||10),level:getVal("quizLevel")||"Intermédiaire",type:"quiz"};
-  const response=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  const raw=await response.text();let data;
-  try{data=JSON.parse(raw);}catch(e){throw new Error("Le serveur a renvoyé une réponse illisible.");}
-  if(!response.ok)throw new Error(data.error||data.message||"Erreur serveur "+response.status);
-  const questions=parseQuestions(data);
-  if(!questions?.length)throw new Error("Le serveur n'a pas renvoyé de questions au format attendu.");
-  quizState={subject,questions,index:0,answers:[],source:"ai"};renderQuizQuestion();
-  if(msg)msg.textContent="Quiz généré avec succès.";
- }catch(e){if(msg)msg.textContent=e.message;toast(e.message);}
- finally{btn.disabled=false;btn.textContent="✦ Générer mon quiz";}
+ const payload={course:content,content,subject,count:Number(val("aiCount")||10),type:"quiz",level:"Intermédiaire"};
+ const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+ const raw=await r.text();let data;try{data=JSON.parse(raw)}catch(e){throw Error("Réponse serveur illisible.")}if(!r.ok)throw Error(data.error||data.message||"Erreur serveur "+r.status);
+ const qs=parseAI(data);if(!qs.length)throw Error("Aucune question exploitable reçue. Vérifie le format de réponse du service IA.");
+ quiz={subject,questions:qs,index:0,answers:[]};quizRender();msg.textContent="Quiz généré.";
+ }catch(e){msg.textContent=e.message;toast(e.message)}finally{btn.disabled=false;btn.textContent="Générer avec l'IA"}
 }
-function renderQuizQuestion(){
- const area=$("#quizArea");if(!area||!quizState)return;
- const q=quizState.questions[quizState.index];
- if(!q){finishQuiz();return;}
- area.innerHTML=`<div class="card" style="margin-top:20px"><div class="row"><span class="tag">${esc(quizState.subject)}</span><span class="smalltext">Question ${quizState.index+1} / ${quizState.questions.length}</span></div>${progress(quizState.index/quizState.questions.length*100)}<h3 style="font-size:17px;line-height:1.5;margin:20px 0">${esc(q.question)}</h3><div id="quizOptions">${q.options.map((o,i)=>`<div class="quiz-option" data-action="choose-answer" data-index="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</div>`).join("")}</div><div id="quizFeedback"></div><div class="actions" style="justify-content:flex-end;margin-top:15px"><button class="btn" id="quizNext" disabled data-action="quiz-next">${quizState.index===quizState.questions.length-1?"Terminer":"Question suivante"}</button></div></div>`;
+function quizRender(){
+ const area=$("#quizArea");if(!area||!quiz)return;const q=quiz.questions[quiz.index];if(!q){quizFinish();return}
+ area.innerHTML=`<div class="card" style="margin-top:18px"><div class="row"><span class="tag">${esc(quiz.subject)}</span><span class="smalltext">Question ${quiz.index+1}/${quiz.questions.length}</span></div>${bar(quiz.index/quiz.questions.length*100)}<h3 style="font-size:17px;line-height:1.5;margin:18px 0">${esc(q.question)}</h3><div id="quizOptions">${q.options.map((o,i)=>`<div class="quiz-option" data-action="quiz-answer" data-index="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</div>`).join("")}</div><div id="quizFeedback"></div><button class="btn" id="quizNext" data-action="quiz-next" disabled>${quiz.index===quiz.questions.length-1?"Terminer":"Suivant"}</button></div>`;
 }
-function chooseAnswer(index){
- if(!quizState||quizState.answers[quizState.index]!==undefined)return;
- const q=quizState.questions[quizState.index];quizState.answers[quizState.index]=index;
- $$("#quizOptions .quiz-option").forEach((el,i)=>{el.classList.remove("selected");if(i===q.answer)el.classList.add("correct");else if(i===index)el.classList.add("wrong");});
- const correct=index===q.answer;
- $("#quizFeedback").innerHTML=`<div class="notice" style="background:${correct?"#e8f8f1":"#fff0f2"};color:${correct?"#16845f":"#c64c61"}">${correct?"Bonne réponse.":"Réponse incorrecte."} ${esc(q.explanation||"")}</div>`;
- $("#quizNext").disabled=false;
+function answerQuiz(i){if(!quiz||quiz.answers[quiz.index]!==undefined)return;const q=quiz.questions[quiz.index];quiz.answers[quiz.index]=i;document.querySelectorAll("#quizOptions .quiz-option").forEach((el,j)=>{if(j===q.answer)el.classList.add("correct");else if(j===i)el.classList.add("wrong")});$("#quizFeedback").innerHTML=`<div class="notice">${i===q.answer?"Bonne réponse.":"Réponse incorrecte."} ${esc(q.explanation||"")}</div>`;$("#quizNext").disabled=false}
+function quizFinish(){const total=quiz.questions.length,correct=quiz.answers.filter((a,i)=>a===quiz.questions[i].answer).length,score=Math.round(correct/total*100);s.results.push({id:uid(),date:today(),subject:quiz.subject,total,correct,score});quiz.questions.forEach((q,i)=>{if(quiz.answers[i]!==q.answer)s.errors.push({id:uid(),title:q.question,subject:quiz.subject,note:"Réponse attendue : "+q.options[q.answer],done:false})});xp(15);save();quiz=null;$("#quizArea").innerHTML=`<div class="card" style="margin-top:18px;text-align:center"><h2>Quiz terminé</h2><div class="stat-value">${score}%</div><p class="muted">${correct}/${total} bonnes réponses</p>${bar(score,score>=70?"greenbar":"")}<p class="smalltext">Tes erreurs ont été ajoutées à ton carnet.</p><button class="btn" data-action="go" data-page="errors">Voir mon carnet d'erreurs</button></div>`}
+function startExam(){
+ const c=s.courses.find(x=>x.id===val("examCourse"));if(!c)return toast("Sélectionne un cours.");
+ const minutes=Number($("#examDuration").value),subject=$("#examSubject").value;
+ $("#examArea").innerHTML=`<div class="notice">Génération de l'examen à partir du cours sélectionné. Utilise le générateur de quiz IA pour créer les questions, puis lance ton entraînement depuis la banque.</div>`;
+ go("quiz");$("#aiSubject").value=subject;$("#aiContent").value=c.content;toast("Cours chargé dans le générateur de quiz. Choisis ensuite les questions pour ton examen.");
 }
-function finishQuiz(){
- const total=quizState.questions.length,correct=quizState.answers.filter((a,i)=>a===quizState.questions[i].answer).length,score=Math.round(correct/total*100);
- state.results.push({id:uid(),date:today(),subject:quizState.subject,total,correct,score});addXP(15);save();
- const missed=quizState.questions.filter((q,i)=>quizState.answers[i]!==q.answer);
- missed.forEach(q=>state.errors.push({id:uid(),title:q.question,subject:quizState.subject,note:"Réponse attendue : "+q.options[q.answer],done:false}));
- save();
- $("#quizArea").innerHTML=`<div class="card" style="margin-top:20px;text-align:center"><div class="stat-icon ${score>=70?"green":"orange"}" style="margin:0 auto 15px;font-size:26px">✦</div><h2 style="margin:0 0 8px">Quiz terminé</h2><div class="stat-value">${score}%</div><p class="muted">${correct} bonne(s) réponse(s) sur ${total}</p>${progress(score,score>=70?"greenbar":"")}<p class="smalltext">${missed.length?missed.length+" erreur(s) ajoutée(s) à ton carnet.":"Toutes les réponses sont correctes."}</p><div class="actions" style="justify-content:center;margin-top:18px"><button class="btn" data-action="quiz-restart">Nouveau quiz</button><button class="btn secondary" data-action="go" data-page="erreurs">Voir mes erreurs</button></div></div>`;
- quizState=null;
-}
-function confirmExam(){
- const subject=getVal("examSubject"),minutes=Number(getVal("examDuration")),course=state.courses.find(c=>c.id===getVal("examCourse"));
- if(!course){toast("Sélectionne un cours pour préparer cet examen.");return;}
- const questions=parseQuestions(course.questions||[]);
- if(!questions){closeModal();navigate("quiz");$("#quizSubject").value=subject;$("#quizContent").value=course.content;toast("Utilise la génération IA depuis le cours sélectionné pour obtenir les questions.");return;}
- closeModal();examState={subject,minutes,questions,index:0,answers:[],end:Date.now()+minutes*60000};renderExam();
-}
-function renderExam(){
- const c=$("#content");const q=examState.questions[examState.index];
- c.innerHTML=`${pageHead("Examen en cours","Réponds aux questions avant la fin du temps imparti.")}<div class="card"><div class="row"><span class="tag">${esc(examState.subject)}</span><strong id="examClock">${fmt(Math.max(0,Math.ceil((examState.end-Date.now())/1000)))}</strong></div><h3>${esc(q.question)}</h3>${q.options.map((o,i)=>`<div class="quiz-option ${examState.answers[examState.index]===i?"selected":""}" data-action="exam-answer" data-index="${i}">${esc(o)}</div>`).join("")}<div class="actions" style="justify-content:flex-end"><button class="btn" data-action="exam-next">${examState.index===examState.questions.length-1?"Terminer":"Suivant"}</button></div></div>`;
- if(examState.interval)clearInterval(examState.interval);
- examState.interval=setInterval(()=>{const el=$("#examClock");const left=Math.max(0,Math.ceil((examState.end-Date.now())/1000));if(el)el.textContent=fmt(left);if(left<=0)finishExam();},1000);
-}
-function finishExam(){
- if(!examState)return;clearInterval(examState.interval);
- const total=examState.questions.length,correct=examState.answers.filter((a,i)=>a===examState.questions[i].answer).length,score=Math.round(correct/total*100);
- state.exams.push({id:uid(),date:today(),subject:examState.subject,minutes:examState.minutes,score});addXP(20);save();examState=null;navigate("examens");toast("Examen terminé : "+score+"%.");
-}
-function exportData(){
- const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="cap-revisions-sauvegarde-"+today()+".json";a.click();URL.revokeObjectURL(url);toast("Sauvegarde exportée.");
-}
-function importData(file){
- if(!file)return;const reader=new FileReader();
- reader.onload=()=>{try{const p=JSON.parse(reader.result);if(!p||typeof p!=="object"||Array.isArray(p))throw new Error();const base=defaults();const allowed=["courses","cards","tasks","sessions","results","errors","exams"];allowed.forEach(k=>{if(Array.isArray(p[k]))base[k]=p[k];});base.profile={...base.profile,...(p.profile||{})};base.settings={...base.settings,...(p.settings||{})};base.xp=Number(p.xp)||0;base.version=6;state=base;save();toast("Sauvegarde importée.");navigate("home");}catch(e){toast("Fichier invalide : import impossible.");}};
- reader.readAsText(file);
-}
-function action(name,el){
- const id=el.dataset.id;
- switch(name){
- case"go":navigate(el.dataset.page);break;
- case"add-course":addCourse();break;
- case"add-card":addCard();break;
- case"add-task":addTask();break;
- case"add-error":addError();break;
- case"close-modal":closeModal();break;
- case"confirm-course":confirmCourse();break;
- case"confirm-card":confirmCard();break;
- case"confirm-task":confirmTask();break;
- case"confirm-error":confirmError();break;
- case"view-course":viewCourse(id);break;
- case"delete-course":if(confirm("Supprimer ce cours ?")){state.courses=state.courses.filter(x=>x.id!==id);save();render();}break;
- case"course-to-quiz":{const c=state.courses.find(x=>x.id===id);if(c){closeModal();navigate("quiz");$("#quizSubject").value=c.subject;$("#quizContent").value=c.content;toast("Cours chargé dans le générateur de quiz.");}break;}
- case"delete-task":state.tasks=state.tasks.filter(x=>x.id!==id);save();render();break;
- case"task-done":{const t=state.tasks.find(x=>x.id===id);if(t){t.done=!t.done;if(t.done)addXP(3);save();render();}break;}
- case"delete-card":state.cards=state.cards.filter(x=>x.id!==id);save();flashIndex=0;render();break;
- case"flash-flip":flashBack=!flashBack;renderFlashcard();break;
- case"flash-next":flashIndex=(flashIndex+1)%state.cards.length;flashBack=false;renderFlashcard();break;
- case"flash-prev":flashIndex=(flashIndex-1+state.cards.length)%state.cards.length;flashBack=false;renderFlashcard();break;
- case"flash-review":{const c=state.cards[flashIndex%state.cards.length];if(c){c.mastered=el.dataset.value==="1";if(c.mastered)addXP(1);save();flashIndex=(flashIndex+1)%state.cards.length;flashBack=false;render();}break;}
- case"delete-error":state.errors=state.errors.filter(x=>x.id!==id);save();render();break;
- case"error-done":{const e=state.errors.find(x=>x.id===id);if(e){e.done=!e.done;if(e.done)addXP(2);save();render();}break;}
- case"quiz-manual":startManualQuiz();break;
- case"confirm-manual-quiz":{const q=getVal("manualQuestion"),a=getVal("manualAnswer");if(!q||!a){toast("Complète la question et la réponse.");break;}const wrong=getVal("manualWrong").split(";").map(x=>x.trim()).filter(Boolean);const opts=[a,...wrong].slice(0,4);if(opts.length<2){toast("Ajoute au moins une réponse incorrecte.");break;}manualQuestions.push({question:q,options:opts,answer:0,explanation:""});closeModal();toast("Question ajoutée à la banque de questions de cette session.");break;}
- case"choose-answer":chooseAnswer(Number(el.dataset.index));break;
- case"quiz-next":if(quizState){quizState.index++;renderQuizQuestion();}break;
- case"quiz-restart":quizState=null;navigate("quiz");break;
- case"start-exam":startExam();break;
- case"confirm-exam":confirmExam();break;
- case"exam-answer":if(examState)examState.answers[examState.index]=Number(el.dataset.index);renderExam();break;
- case"exam-next":if(examState){if(examState.index>=examState.questions.length-1)finishExam();else{examState.index++;renderExam();}}break;
- case"save-goal":{const n=Number(getVal("dailyGoalInput"));if(!Number.isFinite(n)||n<5||n>600){toast("Choisis un objectif entre 5 et 600 minutes.");break;}state.settings.dailyGoal=n;save();render();toast("Objectif mis à jour.");break;}
- case"timer-reset":stopTimer();timerSeconds=timerInitial;render();break;
- case"timer-set":stopTimer();timerInitial=Number(el.dataset.min)*60;timerSeconds=timerInitial;render();break;
- case"save-profile":state.profile.name=getVal("profileName")||"Élève";state.profile.examDate=getVal("examDate");save();toast("Profil enregistré.");render();break;
+function exportData(){const b=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="cap-revisions-"+today()+".json";a.click();URL.revokeObjectURL(u);toast("Sauvegarde exportée.")}
+function importData(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p||typeof p!=="object"||Array.isArray(p))throw Error();const d=defaults();["courses","cards","questions","tasks","sessions","results","errors","exams","orals"].forEach(k=>{if(Array.isArray(p[k]))d[k]=p[k]});d.profile={...d.profile,...p.profile};d.settings={...d.settings,...p.settings};d.xp=Number(p.xp)||0;s=d;save();go("home");toast("Sauvegarde importée.")}catch(e){toast("Fichier de sauvegarde invalide.")}};r.readAsText(file)}
+function action(a,e){
+ const id=e.dataset.id;
+ switch(a){
+ case"go":go(e.dataset.page);break;
+ case"add-course":addCourse();break;case"add-card":addCard();break;case"add-task":addTask();break;case"add-error":addError();break;case"add-question":addQuestion();break;
+ case"course-save":saveCourse();break;case"card-save":saveCard();break;case"task-save":saveTask();break;case"error-save":saveError();break;case"question-save":saveQuestion();break;
+ case"close":close();break;
+ case"view-course":viewCourse(id);break;case"course-questions":addCourseQuestions(id);break;
+ case"delete-course":if(confirm("Supprimer ce cours ?")){s.courses=s.courses.filter(x=>x.id!==id);save();render()}break;
+ case"task-done":{const t=s.tasks.find(x=>x.id===id);if(t){t.done=!t.done;if(t.done)xp(3);save();render()}break}
+ case"delete-task":s.tasks=s.tasks.filter(x=>x.id!==id);save();render();break;
+ case"delete-card":s.cards=s.cards.filter(x=>x.id!==id);flashIndex=0;save();render();break;
+ case"flash-flip":flashBack=!flashBack;showCard();break;
+ case"flash-next":flashIndex=(flashIndex+1)%s.cards.length;flashBack=false;showCard();break;
+ case"flash-prev":flashIndex=(flashIndex-1+s.cards.length)%s.cards.length;flashBack=false;showCard();break;
+ case"flash-grade":gradeCard(Number(e.dataset.grade));break;
+ case"open-card":flashIndex=Math.max(0,s.cards.findIndex(x=>x.id===id));go("cards");break;
+ case"error-toggle":{const x=s.errors.find(x=>x.id===id);if(x)x.done=!x.done;save();render();break}
+ case"error-delete":s.errors=s.errors.filter(x=>x.id!==id);save();render();break;
+ case"question-delete":s.questions=s.questions.filter(x=>x.id!==id);save();render();break;
+ case"question-edit":{const q=s.questions.find(x=>x.id===id);if(!q)break;modal(`<h3>Modifier la question</h3><div class="field"><label>Question</label><textarea id="editQ">${esc(q.question)}</textarea></div><div class="field"><label>Réponse correcte</label><input id="editA" value="${esc(q.answer)}"></div><div class="field"><label>Explication</label><textarea id="editE">${esc(q.explanation||"")}</textarea></div><button class="btn" data-action="question-update" data-id="${id}">Enregistrer</button>`);break}
+ case"question-update":{const q=s.questions.find(x=>x.id===id);if(q){const old=q.answer,newA=val("editA");q.question=val("editQ");q.answer=newA;q.options=q.options.map(x=>x===old?newA:x);q.explanation=val("editE");save();close();render()}break}
+ case"start-bank-quiz":startBankQuiz();break;
+ case"quiz-answer":answerQuiz(Number(e.dataset.index));break;
+ case"quiz-next":if(quiz){quiz.index++;quizRender()}break;
+ case"exam-generate":startExam();break;
+ case"timer-reset":stopTimer();timer=timerInitial;render();break;
+ case"timer-set":stopTimer();timerInitial=Number(e.dataset.min)*60;timer=timerInitial;render();break;
+ case"save-goals":{const d=Number(val("goalDaily")),w=Number(val("goalWeekly"));if(d<5||d>600||w<30||w>3000)return toast("Valeurs d'objectifs invalides.");s.settings.dailyGoal=d;s.settings.weeklyGoal=w;save();toast("Objectifs enregistrés.");break}
+ case"save-profile":s.profile.name=val("profileName")||"Élève";s.profile.examDate=val("profileExam");save();render();toast("Profil enregistré.");break;
  case"export":exportData();break;
- case"reset-data":if(confirm("Cette action supprimera toutes les données locales de Cap Révisions. As-tu exporté une sauvegarde ?")){state=defaults();save();navigate("home");toast("Données réinitialisées.");}break;
- case"save-oral":{const topic=getVal("oralTopic");if(!topic){toast("Indique le sujet de ton oral.");break;}state.orals=state.orals||[];state.orals.push({id:uid(),topic,problem:getVal("oralProblem"),plan:getVal("oralPlan"),date:today(),rating:0});save();toast("Préparation enregistrée.");render();break;}
- case"oral-start":startOral();break;
- case"oral-reset":stopOral();oralSeconds=300;render();break;
+ case"reset":if(confirm("Supprimer toutes les données ? Exporte une sauvegarde avant de continuer.")){s=defaults();save();go("home")}break;
  }
 }
-function startOral(){if(oralInterval)return;oralInterval=setInterval(()=>{oralSeconds--;const el=$("#oralTimer");if(el)el.textContent=fmt(oralSeconds);if(oralSeconds<=0){stopOral();toast("Temps de prise de parole écoulé.");}},1000);}
-function stopOral(){if(oralInterval)clearInterval(oralInterval);oralInterval=null;}
 document.addEventListener("click",e=>{
- const nav=e.target.closest("[data-page]");if(nav){navigate(nav.dataset.page);return;}
- const el=e.target.closest("[data-action]");if(el){action(el.dataset.action,el);return;}
-});
-$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal();});
-document.addEventListener("click",e=>{
- if(e.target.id==="generateQuiz")generateAIQuiz();
- if(e.target.id==="timerToggle"){if(timerRunning){stopTimer();e.target.textContent="Reprendre";$("#timerStatus").textContent="Session en pause.";}else startTimer();}
+ const nav=e.target.closest("[data-page]");if(nav){go(nav.dataset.page);return}
+ const el=e.target.closest("[data-action]");if(el){action(el.dataset.action,el);return}
+ if(e.target.id==="aiGenerate")generateAI();
+ if(e.target.id==="timerToggle"){if(timerRun){stopTimer();e.target.textContent="Reprendre";$("#timerStatus").textContent="Session en pause."}else startTimer()}
 });
 document.addEventListener("change",e=>{
- if(e.target.id==="quizCourse"){const c=state.courses.find(x=>x.id===e.target.value);if(c){$("#quizSubject").value=c.subject;$("#quizContent").value=c.content;}}
+ if(e.target.id==="aiCourse"){const c=s.courses.find(x=>x.id===e.target.value);if(c){$("#aiSubject").value=c.subject;$("#aiContent").value=c.content}}
  if(e.target.id==="importFile")importData(e.target.files?.[0]);
 });
+$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")close()});
 $("#todayLabel").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
-updateTop();render();
+topUpdate();render();
 })();
 </script>
 </body>
